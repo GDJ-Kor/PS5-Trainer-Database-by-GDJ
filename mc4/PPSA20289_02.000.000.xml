@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Trainer Game="Kong: Survivor Instinct" Moder="GDJ" Cusa="PPSA20289" Version="02.000.000" Process="eboot.bin">
+  <Cheat Text="체력 소모 방지" Description="해당 피해 처리에서 체력이 줄지 않습니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>3146248-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>8078DDB8</Offset>
+      <ValueOn>90-90-90-90</ValueOn>
+      <ValueOff>44-89-60-20</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="아이템 수량 99" Description="탄약을 주우면 예비 탄약이 99발이 됩니다. 기존 아이템 수량 보정도 적용됩니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>3E00-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>838D0200</Offset>
+      <ValueOn>83-F8-63-7D-05-B8-63-00-00-00-42-89-44-E3-10-E9-34-3F-39-FF</ValueOn>
+      <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+    </Cheatline>
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>C6FEBD-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>82C64143</Offset>
+      <ValueOn>E9-B8-C0-C6-00</ValueOn>
+      <ValueOff>42-89-44-E3-10</ValueOff>
+    </Cheatline>
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>2565402-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>8136EBFE</Offset>
+      <ValueOn>45-85-F6-7E-10-44-29-B3-2C-01-00-00-6A-63-41-5E-45-29-FE-EB-07</ValueOn>
+      <ValueOff>45-01-FC-44-2B-60-58-44-89-E0-C1-F8-1F-C4-C2-78-F2-C4-41-29-C6</ValueOff>
+    </Cheatline>
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>2565664-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>8136E99C</Offset>
+      <ValueOn>83-FB-63-0F-9C-C0</ValueOn>
+      <ValueOff>3B-58-58-0F-9C-C0</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="구급상자 소모 방지" Description="구급상자를 사용해도 수량이 줄지 않습니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>3147871-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>8078C78F</Offset>
+      <ValueOn>44-8B-70-3C-5B</ValueOn>
+      <ValueOff>44-89-70-3C-5B</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="탄약 소모 방지" Description="발사해도 장전된 탄약이 줄지 않습니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>314542E-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>8078EBD2</Offset>
+      <ValueOn>90-90-90-90</ValueOn>
+      <ValueOff>44-89-78-44</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="적 환경 피해 4배" Description="함정과 폭발이 적에게 주는 기본 피해를 4배로 올립니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>276FBA0-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>81164460</Offset>
+      <ValueOn>89-F0-C1-E0-02-C3</ValueOn>
+      <ValueOff>55-48-89-E5-41-56</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="한 방 처치" Description="피해가 들어간 일반 적을 한 번에 처치합니다.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>2BDE93E-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>80CF56C2</Offset>
+      <ValueOn>83-A3-B0-02-00-00-00-0F-1F-40-00</ValueOn>
+      <ValueOff>41-8B-44-24-10-29-83-B0-02-00-00</ValueOff>
+    </Cheatline>
+  </Cheat>
+  <Cheat Text="트로피 일괄 획득" Description="ON 후 맵을 열면 트로피를 일괄 획득합니다. 발동 후 OFF 하세요.">
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>3D00-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>838D0300</Offset>
+      <ValueOn>57-53-41-54-41-55-41-56-48-8B-05-79-80-1F-01-48-85-C0-74-73-48-8B-40-20-48-85-C0-74-6A-48-8B-80-C0-00-00-00-48-85-C0-74-5E-48-8B-00-48-85-C0-74-56-48-8B-80-B8-00-00-00-48-85-C0-74-4A-48-8B-00-48-85-C0-74-42-80-78-20-00-74-3C-4C-8B-60-18-4D-85-E4-74-33-45-8B-6C-24-18-45-85-ED-7E-29-45-31-F6-4B-8B-5C-F4-20-48-85-DB-74-14-48-89-DF-E8-BD-59-9E-FD-84-C0-75-08-48-89-DF-E8-F1-5C-9E-FD-41-FF-C6-45-39-EE-7C-DA-41-5E-41-5D-41-5C-5B-5F-55-48-89-E5-41-57-E9-CC-57-7F-FD</ValueOn>
+      <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+    </Cheatline>
+    <Cheatline>
+      <Absolute>True</Absolute>
+      <PS5Offset>280E4A0-Il2CppUserAssemblies.prx[0]-5</PS5Offset>
+      <Section>16</Section>
+      <Offset>810C5B60</Offset>
+      <ValueOn>E9-9B-A7-80-02-90</ValueOn>
+      <ValueOff>55-48-89-E5-41-57</ValueOff>
+    </Cheatline>
+  </Cheat>
+</Trainer>
