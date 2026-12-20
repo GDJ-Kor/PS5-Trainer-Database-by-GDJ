@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T08:13:08Z",
+  "updated_at": "2026-12-20T11:52:22Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -1646,14 +1646,15 @@
       "version": "01.000.000",
       "game_en": "Donkey Kong Bananza",
       "game_ko": "동키콩 바난자",
-      "cheats": "4",
+      "cheats": "5",
       "cheat_titles": [
         "Infinite HP || 체력 유지",
         "Max Gold || 금괴 최대",
         "Max Skill Points || 스킬 포인트 최대",
-        "Max Chips || 칩 최대"
+        "Max Chips || 칩 최대",
+        "Infinite Fossils || 화석 무한"
       ],
-      "uploaded_at": "2026-12-20T08:13:08Z"
+      "uploaded_at": "2026-12-20T11:52:22Z"
     },
     "PPSA99204_01.000.000.mc4": {
       "filename": "PPSA99204_01.000.000.mc4",
