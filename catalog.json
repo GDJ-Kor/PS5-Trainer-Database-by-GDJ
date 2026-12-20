@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T07:57:30Z",
+  "updated_at": "2026-12-20T08:02:28Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -9,22 +9,22 @@
       "game_ko": "삼국지14 with 파워업키트 Complete Edition (한국어)",
       "cheats": "14",
       "cheat_titles": [
-        "명령서 무한",
-        "금 최대",
-        "군량 최대",
-        "병력 최대",
-        "도시 사기 100",
-        "도시 내구 회복",
-        "통솔 최대",
-        "무력 최대",
-        "지력 최대",
-        "정치 최대",
-        "매력 최대",
-        "충성 100",
-        "도시 규모 최대",
-        "트로피 일괄 획득"
+        "Infinite Orders || 명령서 무한",
+        "Max Gold || 금 최대",
+        "Max Supplies || 군량 최대",
+        "Max Troops || 병력 최대",
+        "City Morale 100 || 도시 사기 100",
+        "Restore City Durability || 도시 내구 회복",
+        "Max Leadership || 통솔 최대",
+        "Max Strength || 무력 최대",
+        "Max Intelligence || 지력 최대",
+        "Max Politics || 정치 최대",
+        "Max Charisma || 매력 최대",
+        "Loyalty 100 || 충성 100",
+        "Max City Size || 도시 규모 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-20T07:57:30Z"
+      "uploaded_at": "2026-12-20T08:02:28Z"
     }
   }
 }
