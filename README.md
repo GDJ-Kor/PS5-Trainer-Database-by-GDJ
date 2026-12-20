@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-85 trainer files · 925 cheats · by GDJ
-트레이너 파일 85개 · 항목 925개 · 제작 GDJ
+85 trainer files · 926 cheats · by GDJ
+트레이너 파일 85개 · 항목 926개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -89,7 +89,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | The Legend of Zelda: Ocarina of Time | 젤다 시간의 오카리나 | PPSA99025 | 01.003.000 | 7 | [PPSA99025_01.003.000.mc4](mc4/PPSA99025_01.003.000.mc4) |
 | Mario Kart World | 마리오 카트 월드 | PPSA99193 | 01.005.000 | 5 | [PPSA99193_01.005.000.mc4](mc4/PPSA99193_01.005.000.mc4) |
 | The Legend of Zelda: Tears of the Kingdom | - | PPSA99199 | 01.000.000 | 15 | [PPSA99199_01.000.000.mc4](mc4/PPSA99199_01.000.000.mc4) |
-| Donkey Kong Bananza | 동키콩 바난자 | PPSA99200 | 01.000.000 | 4 | [PPSA99200_01.000.000.mc4](mc4/PPSA99200_01.000.000.mc4) |
+| Donkey Kong Bananza | 동키콩 바난자 | PPSA99200 | 01.000.000 | 5 | [PPSA99200_01.000.000.mc4](mc4/PPSA99200_01.000.000.mc4) |
 | Bayonetta 3 | 베요네타 3 | PPSA99204 | 01.000.000 | 5 | [PPSA99204_01.000.000.mc4](mc4/PPSA99204_01.000.000.mc4) |
 | Bayonetta 2 | 베요네타 2 | PPSA99205 | 01.000.000 | 10 | [PPSA99205_01.000.000.mc4](mc4/PPSA99205_01.000.000.mc4) |
 | Fire Emblem: Fortune's Weave | 파이어 엠블렘: 포춘스 위브 | PPSA99206 | 01.000.000 | 9 | [PPSA99206_01.000.000.mc4](mc4/PPSA99206_01.000.000.mc4) |
