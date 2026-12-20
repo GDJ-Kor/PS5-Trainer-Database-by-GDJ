@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-74 trainer files · 759 cheats · by GDJ
-트레이너 파일 74개 · 항목 759개 · 제작 GDJ
+75 trainer files · 773 cheats · by GDJ
+트레이너 파일 75개 · 항목 773개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -72,6 +72,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Romeo Is a Dead Man | 로미오 이즈 어 데드 맨 | PPSA34861 | 01.500.000 | 11 | [PPSA34861_01.500.000.mc4](mc4/PPSA34861_01.500.000.mc4) |
 | Hollow Knight: Voidheart Edition | 할로우 나이트: 보이드하트 에디션 | PPSA34971 | 01.000.002 | 11 | [PPSA34971_01.000.002.mc4](mc4/PPSA34971_01.000.002.mc4) |
 | Hades II | 하데스 II | PPSA36082 | 01.006.000 | 10 | [PPSA36082_01.006.000.mc4](mc4/PPSA36082_01.006.000.mc4) |
+| 三國志14 with パワーアップキット Complete Edition | 삼국지14 with 파워업키트 Complete Edition (한국어) | PPSA36167 | 01.002.000 | 14 | [PPSA36167_01.002.000.mc4](mc4/PPSA36167_01.002.000.mc4) |
 | The Legend of Zelda: Breath of the Wild | 젤다의 전설 브레스 오브 더 와일드 | PPSA90212 | 00.002.001 | 24 | [PPSA90212_00.002.001.mc4](mc4/PPSA90212_00.002.001.mc4) |
 | The Legend of Zelda: Breath of the Wild | 젤다의 전설 브레스 오브 더 와일드 | PPSA90212 | 01.000.000 | 24 | [PPSA90212_01.000.000.mc4](mc4/PPSA90212_01.000.000.mc4) |
 | The Legend of Zelda: Ocarina of Time | 젤다 시간의 오카리나 | PPSA93339 | 01.000.000 | 12 | [PPSA93339_01.000.000.mc4](mc4/PPSA93339_01.000.000.mc4) |
