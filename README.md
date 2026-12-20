@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-85 trainer files · 926 cheats · by GDJ
-트레이너 파일 85개 · 항목 926개 · 제작 GDJ
+88 trainer files · 1016 cheats · by GDJ
+트레이너 파일 88개 · 항목 1016개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -10,9 +10,12 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
 | Game (EN) | 게임 (한글) | Title ID | Version | Cheats | File |
 |---|---|---|---|---|---|
+| - | - |  |  | - | [language.json](json/language.json) |
 | Star Ocean: First Departure R | 스타 오션 퍼스트 디파처 R | CUSA16866 | 01.00 | 6 | [CUSA16866_01.00.mc4](mc4/CUSA16866_01.00.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.050.000 | 9 | [PPSA01494_01.050.000.mc4](mc4/PPSA01494_01.050.000.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.100.002 | 9 | [PPSA01494_01.100.002.mc4](mc4/PPSA01494_01.100.002.mc4) |
+| Grand Theft Auto VI | Grand Theft Auto: Vice City – The Definitive Edition | PPSA01547 | 01.003.001 | 45 | [PPSA01547_01.003.001.json](json/PPSA01547_01.003.001.json) |
+| Grand Theft Auto VI | Grand Theft Auto: Vice City – The Definitive Edition | PPSA01547 | 01.003.001 | 45 | [PPSA01547_01.003.001.mc4](mc4/PPSA01547_01.003.001.mc4) |
 | Death Stranding Director's Cut | 데스 스트랜딩 디렉터스 컷 | PPSA01971 | 01.005.000 | 11 | [PPSA01971_01.005.000.mc4](mc4/PPSA01971_01.005.000.mc4) |
 | Death Stranding 2 On The Beach | DEATH STRANDING 2: ON THE BEACH | PPSA02015 | 01.013.000 | 15 | [PPSA02015_01.013.000.mc4](mc4/PPSA02015_01.013.000.mc4) |
 | Demon Slayer: The Hinokami Chronicles | 귀멸의 칼날 히노카미 혈풍담 | PPSA03457 | 01.008.003 | 8 | [PPSA03457_01.008.003.mc4](mc4/PPSA03457_01.008.003.mc4) |
