@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-88 trainer files · 1016 cheats · by GDJ
-트레이너 파일 88개 · 항목 1016개 · 제작 GDJ
+87 trainer files · 1016 cheats · by GDJ
+트레이너 파일 87개 · 항목 1016개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -10,7 +10,6 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
 | Game (EN) | 게임 (한글) | Title ID | Version | Cheats | File |
 |---|---|---|---|---|---|
-| - | - |  |  | - | [language.json](json/language.json) |
 | Star Ocean: First Departure R | 스타 오션 퍼스트 디파처 R | CUSA16866 | 01.00 | 6 | [CUSA16866_01.00.mc4](mc4/CUSA16866_01.00.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.050.000 | 9 | [PPSA01494_01.050.000.mc4](mc4/PPSA01494_01.050.000.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.100.002 | 9 | [PPSA01494_01.100.002.mc4](mc4/PPSA01494_01.100.002.mc4) |
