@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Trainer xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Game="Marvel's Wolverine | 漫威金刚狼" Moder="Celogamez" Cusa="PPSA03671" Version="01.001.005" Process="eboot.bin">
+    <Genres Name="Action" />
+    <Items />
+    <Cheat Text="신 모드 | 무적 모드">
+        <Cheatline>
+            <Offset>1BAD268</Offset>
+            <Section>0</Section>
+            <ValueOn>90-90-90-90-90</ValueOn>
+            <ValueOff>E8-43-69-C5-02</ValueOff>
+        </Cheatline>
+    </Cheat>
+    <Cheat Text="무한 건강 | 무한한 건강">
+        <Cheatline>
+            <Offset>5F23DB0</Offset>
+            <Section>0</Section>
+            <ValueOn>49-83-FC-08-75-05-C5-FA-10-43-60-C5-FA-11-83-D0-00-00-00-E9-A8-F7-8D-FE</ValueOn>
+            <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+        </Cheatline>
+        <Cheatline>
+            <Offset>4803568</Offset>
+            <Section>0</Section>
+            <ValueOn>E9-43-08-72-01-90-90-90</ValueOn>
+            <ValueOff>C5-FA-11-83-D0-00-00-00</ValueOff>
+        </Cheatline>
+    </Cheat>
+    <Cheat Text="무한 재료 | 무한한 재료">
+        <Cheatline>
+            <Offset>5F23640</Offset>
+            <Section>0</Section>
+            <ValueOn>44-89-EB-41-C7-47-08-0F-27-00-00-E9-A4-93-DB-FF</ValueOn>
+            <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+        </Cheatline>
+        <Cheatline>
+            <Offset>5CDC9ED</Offset>
+            <Section>0</Section>
+            <ValueOn>E9-4E-6C-24-00-90-90</ValueOn>
+            <ValueOff>44-89-EB-45-89-6F-08</ValueOff>
+        </Cheatline>
+    </Cheat>
+    <Cheat Text="무한 특수 공격 | 무한 특수 공격">
+        <Cheatline>
+            <Offset>5F23880</Offset>
+            <Section>0</Section>
+            <ValueOn>C7-83-C8-00-00-00-00-00-00-00-E9-1C-0A-06-FC</ValueOn>
+            <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+        </Cheatline>
+        <Cheatline>
+            <Offset>1F842A3</Offset>
+            <Section>0</Section>
+            <ValueOn>E9-D8-F5-F9-03-90-90-90</ValueOn>
+            <ValueOff>C5-FA-11-8B-C8-00-00-00</ValueOff>
+        </Cheatline>
+    </Cheat>
+    <Cheat Text="무한의 분노 | 무한의 분노">
+        <Cheatline>
+            <Offset>1E8500C</Offset>
+            <Section>0</Section>
+            <ValueOn>C5-FA-5F-C1</ValueOn>
+            <ValueOff>C5-FA-5D-C1</ValueOff>
+        </Cheatline>
+    </Cheat>
+    <Cheat Text="Max XP/Levels | 맥스 경험치 레벨">
+        <Cheatline>
+            <Offset>5F23BB0</Offset>
+            <Section>0</Section>
+            <ValueOn>44-89-EB-41-BD-3F-42-0F-00-45-89-6F-08-E9-32-8E-DB-FF</ValueOn>
+            <ValueOff>00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00</ValueOff>
+        </Cheatline>
+        <Cheatline>
+            <Offset>5CDC9ED</Offset>
+            <Section>0</Section>
+            <ValueOn>E9-BE-71-24-00-90-90</ValueOn>
+            <ValueOff>44-89-EB-45-89-6F-08</ValueOff>
+        </Cheatline>
+    </Cheat>
+</Trainer>
