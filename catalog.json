@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:24:11Z",
+  "updated_at": "2026-12-20T15:39:45Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -1972,16 +1972,6 @@
         "소환 · Valkyrie (Heli)",
         "소환 · Volatus (Heli)"
       ],
-      "uploaded_at": "2026-12-20T15:24:11Z"
-    },
-    "language.json": {
-      "filename": "language.json",
-      "title_id": "",
-      "version": "",
-      "game_en": "-",
-      "game_ko": "-",
-      "cheats": "-",
-      "cheat_titles": [],
       "uploaded_at": "2026-12-20T15:24:11Z"
     }
   }
