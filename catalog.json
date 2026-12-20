@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:43:18Z",
+  "updated_at": "2026-12-20T15:56:23Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -1973,6 +1973,2103 @@
         "Spawn · Volatus (Heli) || 소환 · 볼라투스 (헬기)"
       ],
       "uploaded_at": "2026-12-20T15:43:18Z"
+    },
+    "PPSA07411_01.200.000.mc4": {
+      "filename": "PPSA07411_01.200.000.mc4",
+      "title_id": "PPSA07411",
+      "version": "01.200.000",
+      "game_en": "Resident Evil 4 Remake",
+      "game_ko": "-",
+      "cheats": "15",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 무한 (재장전 불필요)",
+        "정밀 조준",
+        "수류탄 무한",
+        "칼 내구도 무한",
+        "보트 피해 없음",
+        "마차 피해 없음",
+        "소지금 최대",
+        "CP 최대",
+        "스피넬 최대",
+        "항상 0으로 저장",
+        "정지 시간(스토리)",
+        "시간 정지(용병)",
+        "인스턴트 맥스 메이헨 모드(용병)",
+        "무한 메이헨 모드(용병)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07631_01.000.000.mc4": {
+      "filename": "PPSA07631_01.000.000.mc4",
+      "title_id": "PPSA07631",
+      "version": "01.000.000",
+      "game_en": "SAROS",
+      "game_ko": "-",
+      "cheats": "7",
+      "cheat_titles": [
+        "무적 모드",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한",
+        "실드 무한",
+        "루세나이트·할시온 최대 (획득 시)",
+        "열쇠 최대 (획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07631_01.005.002.mc4": {
+      "filename": "PPSA07631_01.005.002.mc4",
+      "title_id": "PPSA07631",
+      "version": "01.005.002",
+      "game_en": ": SAROS",
+      "game_ko": "사로스",
+      "cheats": "4",
+      "cheat_titles": [
+        "루세나이트 999999 — 획득 시",
+        "체력 무한",
+        "실드 무한",
+        "탄약 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07642_01.003.000.mc4": {
+      "filename": "PPSA07642_01.003.000.mc4",
+      "title_id": "PPSA07642",
+      "version": "01.003.000",
+      "game_en": "The Last of Us Part I",
+      "game_ko": "The Last of Us Part I",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 및 아이템 무한",
+        "무기 내구도 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07783_01.000.013.mc4": {
+      "filename": "PPSA07783_01.000.013.mc4",
+      "title_id": "PPSA07783",
+      "version": "01.000.013",
+      "game_en": "Star Wars Jedi Survivor",
+      "game_ko": "스타워즈 제다이: 서바이버",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "포스 게이지 무한",
+        "스탠스 게이지 무한",
+        "스킬 포인트 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07809_01.004.000.mc4": {
+      "filename": "PPSA07809_01.004.000.mc4",
+      "title_id": "PPSA07809",
+      "version": "01.004.000",
+      "game_en": "Crisis Core Final Fantasy VII Reunion",
+      "game_ko": "CRISIS CORE –FINAL FANTASY VII– REUNION",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "마나 무한",
+        "AP 무한",
+        "소모품 무한 (사용 시)",
+        "소지금 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA07810_01.004.000.mc4": {
+      "filename": "PPSA07810_01.004.000.mc4",
+      "title_id": "PPSA07810",
+      "version": "01.004.000",
+      "game_en": "Crisis Core Final Fantasy VII Reunion",
+      "game_ko": "CRISIS CORE –FINAL FANTASY VII– REUNION",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "마나 무한",
+        "AP 무한",
+        "소모품 무한 (사용 시)",
+        "소지금 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08083_01.000.000.mc4": {
+      "filename": "PPSA08083_01.000.000.mc4",
+      "title_id": "PPSA08083",
+      "version": "01.000.000",
+      "game_en": "Dragon Ball Z Kakarot",
+      "game_ko": "드래곤볼 Z 카카로트",
+      "cheats": "6",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "기력 무한",
+        "메달·아이템 최대",
+        "소지금 최대",
+        "오브 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08135_01.000.008.mc4": {
+      "filename": "PPSA08135_01.000.008.mc4",
+      "title_id": "PPSA08135",
+      "version": "01.000.008",
+      "game_en": "Alone In The Dark",
+      "game_ko": "Alone in the Dark",
+      "cheats": "2",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08240_01.000.000.mc4": {
+      "filename": "PPSA08240_01.000.000.mc4",
+      "title_id": "PPSA08240",
+      "version": "01.000.000",
+      "game_en": "Alone In The Dark",
+      "game_ko": "Alone in the Dark",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 무한",
+        "회복 물약 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08260_01.003.001.mc4": {
+      "filename": "PPSA08260_01.003.001.mc4",
+      "title_id": "PPSA08260",
+      "version": "01.003.001",
+      "game_en": "Star Wars Outlaws",
+      "game_ko": "Star Wars Outlaws",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력·스피더 내구도 무한",
+        "한 방 처치",
+        "감소 없음(탄약, 아이템, 아드레날린)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08260_01.007.000.mc4": {
+      "filename": "PPSA08260_01.007.000.mc4",
+      "title_id": "PPSA08260",
+      "version": "01.007.000",
+      "game_en": "Star Wars Outlaws",
+      "game_ko": "Star Wars Outlaws",
+      "cheats": "5",
+      "cheat_titles": [
+        "체력·스피더·우주선 내구도 무한",
+        "한 방 처치",
+        "감소 없음(탄약, 아이템, 아드레날린)",
+        "무기 과열·재장전 없음",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08329_05.005.000.mc4": {
+      "filename": "PPSA08329_05.005.000.mc4",
+      "title_id": "PPSA08329",
+      "version": "05.005.000",
+      "game_en": "God of War Ragnarok",
+      "game_ko": "갓 오브 워 라그나로크",
+      "cheats": "8",
+      "cheat_titles": [
+        "무적",
+        "한 방 처치",
+        "화살 및 투척물 무한",
+        "분노 게이지 무한",
+        "즉시 재사용 대기시간(부적, 유물)",
+        "1 히트 스턴",
+        "자원 감소 없음 (경험치·HS)",
+        "제한 없음(제작, 업그레이드)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08330_05.005.000.mc4": {
+      "filename": "PPSA08330_05.005.000.mc4",
+      "title_id": "PPSA08330",
+      "version": "05.005.000",
+      "game_en": "God of War Ragnarok",
+      "game_ko": "갓 오브 워 라그나로크",
+      "cheats": "8",
+      "cheat_titles": [
+        "무적",
+        "한 방 처치",
+        "화살 및 투척물 무한",
+        "분노 게이지 무한",
+        "즉시 재사용 대기시간(부적, 유물)",
+        "1 히트 스턴",
+        "자원 감소 없음 (경험치·HS)",
+        "제한 없음(제작, 업그레이드)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08331_05.005.000.mc4": {
+      "filename": "PPSA08331_05.005.000.mc4",
+      "title_id": "PPSA08331",
+      "version": "05.005.000",
+      "game_en": "God of War Ragnarok",
+      "game_ko": "갓 오브 워 라그나로크",
+      "cheats": "8",
+      "cheat_titles": [
+        "무적",
+        "한 방 처치",
+        "화살 및 투척물 무한",
+        "분노 게이지 무한",
+        "즉시 재사용 대기시간(부적, 유물)",
+        "1 히트 스턴",
+        "자원 감소 없음 (경험치·HS)",
+        "제한 없음(제작, 업그레이드)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08332_05.005.000.mc4": {
+      "filename": "PPSA08332_05.005.000.mc4",
+      "title_id": "PPSA08332",
+      "version": "05.005.000",
+      "game_en": "God of War Ragnarok",
+      "game_ko": "갓 오브 워 라그나로크",
+      "cheats": "8",
+      "cheat_titles": [
+        "무적",
+        "한 방 처치",
+        "화살 및 투척물 무한",
+        "분노 게이지 무한",
+        "즉시 재사용 대기시간(부적, 유물)",
+        "1 히트 스턴",
+        "자원 감소 없음 (경험치·HS)",
+        "제한 없음(제작, 업그레이드)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08340_01.004.003.mc4": {
+      "filename": "PPSA08340_01.004.003.mc4",
+      "title_id": "PPSA08340",
+      "version": "01.004.003",
+      "game_en": "Marvels Spider Man 2 Deluxe Edition",
+      "game_ko": "-",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "집중 게이지 무한",
+        "스킬 사용",
+        "인파이 웹슈터",
+        "스킬 포인트·자원 최대 (사용 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08340_01.005.001.mc4": {
+      "filename": "PPSA08340_01.005.001.mc4",
+      "title_id": "PPSA08340",
+      "version": "01.005.001",
+      "game_en": ": Marvel",
+      "game_ko": "마블 스파이더맨 2",
+      "cheats": "8",
+      "cheat_titles": [
+        "피격 무시",
+        "한방 처치",
+        "체력 무한",
+        "집중 게이지 무한",
+        "스킬 무제한",
+        "웹슈터 무제한",
+        "스킬 포인트·자원 9999 — 사용 시",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08709_01.000.000.mc4": {
+      "filename": "PPSA08709_01.000.000.mc4",
+      "title_id": "PPSA08709",
+      "version": "01.000.000",
+      "game_en": "Silent Hill 2",
+      "game_ko": "SILENT HILL 2",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한 (재장전 불필요)",
+        "아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08709_01.006.000.mc4": {
+      "filename": "PPSA08709_01.006.000.mc4",
+      "title_id": "PPSA08709",
+      "version": "01.006.000",
+      "game_en": "Silent Hill 2",
+      "game_ko": "SILENT HILL 2",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한 (재장전 불필요)",
+        "아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08710_01.000.000.mc4": {
+      "filename": "PPSA08710_01.000.000.mc4",
+      "title_id": "PPSA08710",
+      "version": "01.000.000",
+      "game_en": "Silent Hill 2",
+      "game_ko": "SILENT HILL 2",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한 (재장전 불필요)",
+        "아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08710_01.005.000.mc4": {
+      "filename": "PPSA08710_01.005.000.mc4",
+      "title_id": "PPSA08710",
+      "version": "01.005.000",
+      "game_en": "Silent Hill 2",
+      "game_ko": "SILENT HILL 2",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한 (재장전 불필요)",
+        "아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08710_01.005.000.shn": {
+      "filename": "PPSA08710_01.005.000.shn",
+      "title_id": "PPSA08710",
+      "version": "01.005.000",
+      "game_en": "Silent Hill 2",
+      "game_ko": "SILENT HILL 2",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "탄약 및 아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA08772_01.027.000.mc4": {
+      "filename": "PPSA08772_01.027.000.mc4",
+      "title_id": "PPSA08772",
+      "version": "01.027.000",
+      "game_en": "Wo Long Fallen Dynasty",
+      "game_ko": "Wo Long: Fallen Dynasty",
+      "cheats": "12",
+      "cheat_titles": [
+        "체력 무한",
+        "치유 물약 무한",
+        "아이템 및 투척물 무한",
+        "순간 무한 신수 게이지(적 명중)",
+        "호랑이 야수 게이지 무한",
+        "선술 주문 무한",
+        "선술 주문 포인트 무한",
+        "맥스 모럴",
+        "정보 버프",
+        "표창 무한 (구매 시)",
+        "소지금 무한",
+        "진기 무한 (획득·사용 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA09259_01.006.000.mc4": {
+      "filename": "PPSA09259_01.006.000.mc4",
+      "title_id": "PPSA09259",
+      "version": "01.006.000",
+      "game_en": "Hell Is Us",
+      "game_ko": "Hell is Us",
+      "cheats": "3",
+      "cheat_titles": [
+        "무적",
+        "스태미나 무한",
+        "림빅 에너지 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA09519_01.000.011.mc4": {
+      "filename": "PPSA09519_01.000.011.mc4",
+      "title_id": "PPSA09519",
+      "version": "01.000.011",
+      "game_en": "WUCHANG Fallen Feathers",
+      "game_ko": "명말: 공허의 깃털",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력, 스태미나 무한",
+        "디버프 없음",
+        "소지금 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA09894_01.000.000.xml": {
+      "filename": "PPSA09894_01.000.000.xml",
+      "title_id": "PPSA09894",
+      "version": "01.000.000",
+      "game_en": "Unicorn Overlord",
+      "game_ko": "유니콘 오버로드",
+      "cheats": "8",
+      "cheat_titles": [
+        "골드 최대 유지",
+        "스태미나 소모 없음",
+        "전투 경험치 30배",
+        "플레이어 무적",
+        "적 한 방 처치",
+        "트로피 일괄 획득",
+        "훈장 9,999개 유지",
+        "명성 5,000점 유지"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10053_01.005.000.mc4": {
+      "filename": "PPSA10053_01.005.000.mc4",
+      "title_id": "PPSA10053",
+      "version": "01.005.000",
+      "game_en": "Banishers Ghosts of New Eden",
+      "game_ko": "Banishers: Ghosts of New Eden",
+      "cheats": "5",
+      "cheat_titles": [
+        "무적 모드",
+        "인피 라이플(재장전 없음)",
+        "아이템 및 소지금 및 스킬 포인트 최대",
+        "회복 물약 무한",
+        "스킬 게이지 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10067_01.004.001.mc4": {
+      "filename": "PPSA10067_01.004.001.mc4",
+      "title_id": "PPSA10067",
+      "version": "01.004.001",
+      "game_en": "Prince Of Persia The Lost Crown",
+      "game_ko": "페르시아의 왕자: 잃어버린 왕관",
+      "cheats": "7",
+      "cheat_titles": [
+        "체력 무한",
+        "간편 처치",
+        "아스라 서지 충전 최대 (1회 공격 시)",
+        "아스라 서지 재사용 대기시간 없음",
+        "화살·물약 무한 (사용 시)",
+        "최대 및 무한 시간 수정 및 크세르크세스 및 링곳(x2 및 최대 이후 비활성화)",
+        "무한 점프"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10261_01.005.001.mc4": {
+      "filename": "PPSA10261_01.005.001.mc4",
+      "title_id": "PPSA10261",
+      "version": "01.005.001",
+      "game_en": "Lie of P",
+      "game_ko": "P의 거짓 (Lies of P)",
+      "cheats": "5",
+      "cheat_titles": [
+        "체력·스태미나·페이블·리전 무한 (마스터 코드)",
+        "1 히트 킬(MC 필요)",
+        "에르고 무한",
+        "아이템·보관함 수량 무한",
+        "무기 내구도 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10278_01.000.005.mc4": {
+      "filename": "PPSA10278_01.000.005.mc4",
+      "title_id": "PPSA10278",
+      "version": "01.000.005",
+      "game_en": ": PROJECT ZERO: Mask of the Lunar Eclipse",
+      "game_ko": "제로 ~월식의 가면~",
+      "cheats": "11",
+      "cheat_titles": [
+        "체력 최대치 유지",
+        "아이템·필름 소비 없음",
+        "청색 영력석 MAX — 강화 시 999",
+        "적색 영력석 MAX — 강화 시 999",
+        "점수 MAX — 획득·소비 시 9,999,999",
+        "촬영 피해 100배",
+        "촬영 한방 처치 — 피해 99,999",
+        "사영기 충전 즉시 완료",
+        "게임 시간·움직임 2배 — 시험 적용",
+        "최대 체력 9,999 — 체력 갱신 시",
+        "필름 MAX — 촬영 시 99장 보충"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10528_01.004.001.mc4": {
+      "filename": "PPSA10528_01.004.001.mc4",
+      "title_id": "PPSA10528",
+      "version": "01.004.001",
+      "game_en": "Prince Of Persia The Lost Crown",
+      "game_ko": "페르시아의 왕자: 잃어버린 왕관",
+      "cheats": "7",
+      "cheat_titles": [
+        "체력 무한",
+        "간편 처치",
+        "아스라 서지 충전 최대 (1회 공격 시)",
+        "아스라 서지 재사용 대기시간 없음",
+        "화살·물약 무한 (사용 시)",
+        "최대 및 무한 시간 수정 및 크세르크세스 및 링곳(x2 및 최대 이후 비활성화)",
+        "무한 점프"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10621_01.012.000.mc4": {
+      "filename": "PPSA10621_01.012.000.mc4",
+      "title_id": "PPSA10621",
+      "version": "01.012.000",
+      "game_en": "Lies of P",
+      "game_ko": "P의 거짓 (Lies of P)",
+      "cheats": "11",
+      "cheat_titles": [
+        "Infinite Health/1 Hit Kill/Stamina/Fable/Legion (Mastercode/Must Be On",
+        "Infinite Health",
+        "1 Hit Kill",
+        "Infinite Stamina",
+        "Infinite Fable",
+        "Infinite Legion",
+        "Max Items On Pick Up",
+        "Max Items On Use",
+        "Infinite Weapon Sharpness Durability",
+        "Max Carry Weight",
+        "Max Ergo"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10623_01.014.000.xml": {
+      "filename": "PPSA10623_01.014.000.xml",
+      "title_id": "PPSA10623",
+      "version": "01.014.000",
+      "game_en": "Lies of P",
+      "game_ko": "P의 거짓",
+      "cheats": "16",
+      "cheat_titles": [
+        "무기 내구도 무한",
+        "능력치 마스터 코드",
+        "체력 무한",
+        "한 방 처치",
+        "스태미나 무한",
+        "페이블 무한",
+        "리전 무한",
+        "아이템 사용 시 수량 최대",
+        "아이템 획득 시 수량 증가",
+        "에르고 최대",
+        "가벼운 하중 유지",
+        "무기 연마 상태 유지",
+        "소비 아이템 첫 획득 시 수량 최대",
+        "퍼펙트 가드 판정 시간 확대",
+        "특수 연마석 효과 시간 연장",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10662_01.001.030.mc4": {
+      "filename": "PPSA10662_01.001.030.mc4",
+      "title_id": "PPSA10662",
+      "version": "01.001.030",
+      "game_en": "The Last of Us Part II Remastered",
+      "game_ko": "The Last of Us Part II Remastered",
+      "cheats": "4",
+      "cheat_titles": [
+        "체력 무한",
+        "무적 모드",
+        "탄약 및 아이템 무한",
+        "무기 내구도 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA10662_01.002.000.mc4": {
+      "filename": "PPSA10662_01.002.000.mc4",
+      "title_id": "PPSA10662",
+      "version": "01.002.000",
+      "game_en": "The Last of Us Part II Remastered",
+      "game_ko": "The Last of Us Part II Remastered",
+      "cheats": "2",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 및 아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA11307_01.005.000.xml": {
+      "filename": "PPSA11307_01.005.000.xml",
+      "title_id": "PPSA11307",
+      "version": "01.005.000",
+      "game_en": "The Legend of Heroes: Trails into Reverie",
+      "game_ko": "The Legend of Heroes: Trails into Reverie",
+      "cheats": "11",
+      "cheat_titles": [
+        "Infinite HP || HP 무한",
+        "Infinite EP || EP 무한",
+        "Infinite CP || CP 무한",
+        "Keep Mira || 미라 소모 방지",
+        "Keep Sepith || 세피스 소모 방지",
+        "One Hit Kill || 한방킬",
+        "Max Mira || 미라 최대",
+        "Max EXP || 경험치 최대",
+        "Max MQ EXP || 마스터 쿼츠 EXP 최대",
+        "Max Sepith || 세피스 최대",
+        "All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA11386_01.018.000.mc4": {
+      "filename": "PPSA11386_01.018.000.mc4",
+      "title_id": "PPSA11386",
+      "version": "01.018.000",
+      "game_en": ": 007 First Light",
+      "game_ko": "007 퍼스트 라이트",
+      "cheats": "1",
+      "cheat_titles": [
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA13195_01.014.001.xml": {
+      "filename": "PPSA13195_01.014.001.xml",
+      "title_id": "PPSA13195",
+      "version": "01.014.001",
+      "game_en": "Stellar Blade",
+      "game_ko": "스텔라 블레이드",
+      "cheats": "10",
+      "cheat_titles": [
+        "한 방 처치",
+        "피격 방지",
+        "체력 무한",
+        "베타 에너지 무한",
+        "실드 무한",
+        "전투 소모품 무한",
+        "소지금 최대",
+        "스킬 포인트 최대 (사용 시)",
+        "트로피 일괄 획득",
+        "외형 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA13427_01.008.001.mc4": {
+      "filename": "PPSA13427_01.008.001.mc4",
+      "title_id": "PPSA13427",
+      "version": "01.008.001",
+      "game_en": "Horizon Zero Dawn Remastered",
+      "game_ko": "호라이즌 제로 던 리마스터",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "아이템 무한 (감소 없음)",
+        "조준 집중력 무한",
+        "공기 무한",
+        "스킬 포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA13428_01.008.001.mc4": {
+      "filename": "PPSA13428_01.008.001.mc4",
+      "title_id": "PPSA13428",
+      "version": "01.008.001",
+      "game_en": "Horizon Zero Dawn Remastered",
+      "game_ko": "Horizon Zero Dawn 리마스터",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "아이템 무한 (감소 없음)",
+        "조준 집중력 무한",
+        "공기 무한",
+        "스킬 포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA13526_01.000.001.mc4": {
+      "filename": "PPSA13526_01.000.001.mc4",
+      "title_id": "PPSA13526",
+      "version": "01.000.001",
+      "game_en": "GYLT",
+      "game_ko": "GYLT",
+      "cheats": "5",
+      "cheat_titles": [
+        "체력 무한",
+        "피격 무효",
+        "스태미나 무한",
+        "배터리 무한",
+        "구급약 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA14251_01.006.000.mc4": {
+      "filename": "PPSA14251_01.006.000.mc4",
+      "title_id": "PPSA14251",
+      "version": "01.006.000",
+      "game_en": "Mafia The Old Country",
+      "game_ko": "마피아:  올드 컨트리",
+      "cheats": "6",
+      "cheat_titles": [
+        "마스터 코드 (먼저 활성화)",
+        "체력 무한",
+        "탄약 무한",
+        "칼 내구도 무한",
+        "소지금 최대 (구매 시)",
+        "말 대시 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA14299_01.006.000.mc4": {
+      "filename": "PPSA14299_01.006.000.mc4",
+      "title_id": "PPSA14299",
+      "version": "01.006.000",
+      "game_en": "Mafia The Old Country",
+      "game_ko": "마피아:  올드 컨트리",
+      "cheats": "6",
+      "cheat_titles": [
+        "마스터 코드 (먼저 활성화)",
+        "체력 무한",
+        "탄약 무한",
+        "칼 내구도 무한",
+        "소지금 최대 (구매 시)",
+        "말 대시 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15210_01.000.000.mc4": {
+      "filename": "PPSA15210_01.000.000.mc4",
+      "title_id": "PPSA15210",
+      "version": "01.000.000",
+      "game_en": "Dragon Ball Sparking Zero",
+      "game_ko": "드래곤볼 스파킹! 제로",
+      "cheats": "4",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "제니 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15211_01.000.000.mc4": {
+      "filename": "PPSA15211_01.000.000.mc4",
+      "title_id": "PPSA15211",
+      "version": "01.000.000",
+      "game_en": "Dragon Ball Sparking Zero",
+      "game_ko": "드래곤볼 스파킹! 제로",
+      "cheats": "4",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "제니 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15304_01.001.004.mc4": {
+      "filename": "PPSA15304_01.001.004.mc4",
+      "title_id": "PPSA15304",
+      "version": "01.001.004",
+      "game_en": "Metal Gear Solid Delta Snake Eater",
+      "game_ko": "-",
+      "cheats": "8",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "공기 무한",
+        "탄약 무한",
+        "수류탄 무한",
+        "치유 아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15304_01.002.004.mc4": {
+      "filename": "PPSA15304_01.002.004.mc4",
+      "title_id": "PPSA15304",
+      "version": "01.002.004",
+      "game_en": "Metal Gear Solid Delta Snake Eater",
+      "game_ko": "-",
+      "cheats": "8",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "공기 무한",
+        "탄약 무한",
+        "수류탄 무한",
+        "치유 아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15486_01.000.000.mc4": {
+      "filename": "PPSA15486_01.000.000.mc4",
+      "title_id": "PPSA15486",
+      "version": "01.000.000",
+      "game_en": "Shin Megami Tensei V Vengeance",
+      "game_ko": "진·여신전생5 Vengeance",
+      "cheats": "12",
+      "cheat_titles": [
+        "전투 턴 무한",
+        "체력 무한",
+        "마나 무한",
+        "마가츠히 스킬 무한",
+        "달리기 속도 x3",
+        "낮 시간 고정",
+        "플레이어 경험치 x100",
+        "악마 경험치 x100",
+        "소지금 최대",
+        "영광 최대",
+        "플레이어 능력치 최대",
+        "악마 능력치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15508_01.001.030.mc4": {
+      "filename": "PPSA15508_01.001.030.mc4",
+      "title_id": "PPSA15508",
+      "version": "01.001.030",
+      "game_en": "The Last of Us Part II Remastered",
+      "game_ko": "The Last of Us Part II Remastered",
+      "cheats": "4",
+      "cheat_titles": [
+        "체력 무한",
+        "무적 모드",
+        "탄약 및 아이템 무한",
+        "무기 내구도 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15508_02.001.010.mc4": {
+      "filename": "PPSA15508_02.001.010.mc4",
+      "title_id": "PPSA15508",
+      "version": "02.001.010",
+      "game_en": "The Last of Us Part II Remastered",
+      "game_ko": "The Last of Us Part II Remastered",
+      "cheats": "6",
+      "cheat_titles": [
+        "체력 무한",
+        "근접 공격 면역",
+        "탄약 무한",
+        "무기 내구도 무한",
+        "소모품 무한",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15656_01.000.000.mc4": {
+      "filename": "PPSA15656_01.000.000.mc4",
+      "title_id": "PPSA15656",
+      "version": "01.000.000",
+      "game_en": "Disney Epic Mickey Rebrushed",
+      "game_ko": "Disney Epic Mickey: Rebrushed",
+      "cheats": "4",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "페인트 무한",
+        "아이템 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA15716_01.000.000.mc4": {
+      "filename": "PPSA15716_01.000.000.mc4",
+      "title_id": "PPSA15716",
+      "version": "01.000.000",
+      "game_en": "Shin Megami Tensei V Vengeance",
+      "game_ko": "진·여신전생5 Vengeance",
+      "cheats": "12",
+      "cheat_titles": [
+        "전투 턴 무한",
+        "체력 무한",
+        "마나 무한",
+        "마가츠히 스킬 무한",
+        "달리기 속도 x3",
+        "낮 시간 고정",
+        "플레이어 경험치 x100",
+        "악마 경험치 x100",
+        "소지금 최대",
+        "영광 최대",
+        "플레이어 능력치 최대",
+        "악마 능력치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA17322_01.006.000.mc4": {
+      "filename": "PPSA17322_01.006.000.mc4",
+      "title_id": "PPSA17322",
+      "version": "01.006.000",
+      "game_en": "Tormented Souls 2",
+      "game_ko": "Tormented Souls 2 (토멘티드 소울즈 2)",
+      "cheats": "3",
+      "cheat_titles": [
+        "무적 모드",
+        "탄약 무한",
+        "아이템 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA17599_01.400.000.mc4": {
+      "filename": "PPSA17599_01.400.000.mc4",
+      "title_id": "PPSA17599",
+      "version": "01.400.000",
+      "game_en": "Clair Obscur Expedition 33",
+      "game_ko": "클레르 옵스퀴르: 33 원정대",
+      "cheats": "7",
+      "cheat_titles": [
+        "마스터 코드 v4.1 (먼저 활성화)",
+        "체력 무한",
+        "한 방 처치",
+        "경험치 최대 (두 번째 전투 후 적용)",
+        "소지금 최대",
+        "능력치 초기화 무한",
+        "모든 능력치 99 (능력치 1개만 강화)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA17905_01.030.000.mc4": {
+      "filename": "PPSA17905_01.030.000.mc4",
+      "title_id": "PPSA17905",
+      "version": "01.030.000",
+      "game_en": "Horizon Forbidden West",
+      "game_ko": "호라이즌 포비든 웨스트 컴플리트 에디션",
+      "cheats": "10",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "용맹 쇄도 최대 (공격 시)",
+        "무기 기술 무한",
+        "조준 집중력 무한",
+        "공기 무한",
+        "탄약 무한",
+        "아이템 무한 (감소 없음)",
+        "스킬 포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA18259_01.000.000.mc4": {
+      "filename": "PPSA18259_01.000.000.mc4",
+      "title_id": "PPSA18259",
+      "version": "01.000.000",
+      "game_en": "Dead Rising Deluxe Remaster",
+      "game_ko": "데드 라이징 디럭스 리마스터",
+      "cheats": "8",
+      "cheat_titles": [
+        "체력 무한 (플레이어)",
+        "생존자 체력 무한",
+        "무기 내구도 무한",
+        "탄약 무한",
+        "시간 정지",
+        "필름 무한",
+        "처치 수 최대",
+        "경험치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA18727_04.000.000.mc4": {
+      "filename": "PPSA18727_04.000.000.mc4",
+      "title_id": "PPSA18727",
+      "version": "04.000.000",
+      "game_en": ": Dragon",
+      "game_ko": "드래곤즈 도그마 2 : 다크어리즌",
+      "cheats": "6",
+      "cheat_titles": [
+        "골드 MAX — 획득·소비 시 99,999,999",
+        "리프트 크리스털 MAX — 획득·소비 시 99,999,999",
+        "스태미너 최대치 유지",
+        "HP 최대치 유지 — 피해·손실 게이지 방지",
+        "경험치 MAX — 경험치 획득 시 적용",
+        "소지 중량 무제한 — 과적·달리기 제한 해제"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20289_02.000.000.xml": {
+      "filename": "PPSA20289_02.000.000.xml",
+      "title_id": "PPSA20289",
+      "version": "02.000.000",
+      "game_en": "Kong: Survivor Instinct",
+      "game_ko": "콩: 서바이버 인스팅트",
+      "cheats": "7",
+      "cheat_titles": [
+        "체력 소모 방지",
+        "아이템 수량 99",
+        "구급상자 소모 방지",
+        "탄약 소모 방지",
+        "적 환경 피해 4배",
+        "한 방 처치",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20396_01.019.076.mc4": {
+      "filename": "PPSA20396_01.019.076.mc4",
+      "title_id": "PPSA20396",
+      "version": "01.019.076",
+      "game_en": "Assassins Creed Shadows",
+      "game_ko": "어쌔신 크리드 섀도우스",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "아드레날린 무한",
+        "소모품 무한 (감소 없음)",
+        "숙련 포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20397_01.019.076.mc4": {
+      "filename": "PPSA20397_01.019.076.mc4",
+      "title_id": "PPSA20397",
+      "version": "01.019.076",
+      "game_en": "Assassins Creed Shadows",
+      "game_ko": "어쌔신 크리드 섀도우스",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "아드레날린 무한",
+        "소모품 무한 (감소 없음)",
+        "숙련 포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20423_02.000.000.mc4": {
+      "filename": "PPSA20423_02.000.000.mc4",
+      "title_id": "PPSA20423",
+      "version": "02.000.000",
+      "game_en": "Another Crabs Treasure",
+      "game_ko": "Another Crab's Treasure",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "충전 스킬 무한",
+        "회복 물약 무한",
+        "소지금 최대",
+        "보석 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20447_01.000.020.mc4": {
+      "filename": "PPSA20447_01.000.020.mc4",
+      "title_id": "PPSA20447",
+      "version": "01.000.020",
+      "game_en": "The First Berserker Khazan",
+      "game_ko": "퍼스트 버서커 카잔",
+      "cheats": "11",
+      "cheat_titles": [
+        "체력 무한/한 방 처치 (마스터 코드 필수)",
+        "체력 무한",
+        "한 방 처치",
+        "스태미나·투창 무한/무게 제한 없음 (마스터 코드 필수)",
+        "스태미나 무한",
+        "투창 무한",
+        "무게 없음",
+        "소모품 무한 (사용 시)",
+        "골드 최대·무한",
+        "라크리마 최대·무한",
+        "스킬 포인트 최대·무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20560_01.009.000.mc4": {
+      "filename": "PPSA20560_01.009.000.mc4",
+      "title_id": "PPSA20560",
+      "version": "01.009.000",
+      "game_en": "DOOM The Dark Ages",
+      "game_ko": "DOOM: The Dark Ages",
+      "cheats": "10",
+      "cheat_titles": [
+        "한 방 처치",
+        "피격 무효 (플레이어)",
+        "피격 무효 (메카·포탑)",
+        "체력 무한 (플레이어)",
+        "체력 무한 (메카·포탑)",
+        "체력 무한 (드래곤)",
+        "탄약 무한",
+        "실드 내구도 무한",
+        "펀치 무한",
+        "골드·루비 무한 (사용 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20612_01.000.000.mc4": {
+      "filename": "PPSA20612_01.000.000.mc4",
+      "title_id": "PPSA20612",
+      "version": "01.000.000",
+      "game_en": "Dragon Quest 3 HD 2D Remake",
+      "game_ko": "드래곤 퀘스트 III HD-2D Remake",
+      "cheats": "7",
+      "cheat_titles": [
+        "걷기 속도 x2",
+        "체력 무한",
+        "한 방 처치",
+        "마나 무한",
+        "아이템 사용 횟수 무한",
+        "소지금 최대",
+        "메달 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA20800_01.013.000.mc4": {
+      "filename": "PPSA20800_01.013.000.mc4",
+      "title_id": "PPSA20800",
+      "version": "01.013.000",
+      "game_en": "Metaphor ReFantazio",
+      "game_ko": "메타포: 리판타지오",
+      "cheats": "11",
+      "cheat_titles": [
+        "무한 체력",
+        "무한 MP",
+        "전투 턴 잠금",
+        "실행 속도 x 2",
+        "적 동결",
+        "돈 최대",
+        "최대 매그",
+        "최대 경험치",
+        "최대 경험치(랭크 유형)",
+        "최대 능력치(파티)",
+        "1 타격 처치"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21159_01.001.000.mc4": {
+      "filename": "PPSA21159_01.001.000.mc4",
+      "title_id": "PPSA21159",
+      "version": "01.001.000",
+      "game_en": "Silent Hill f",
+      "game_ko": "SILENT HILL f",
+      "cheats": "7",
+      "cheat_titles": [
+        "체력 무한",
+        "스태미나 무한 (공격·회피)",
+        "아이템 무한 (사용 시 99개)",
+        "집중력 즉시 충전",
+        "정신력 무한",
+        "무기 내구도 무한",
+        "공훈 화폐 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21203_01.512.105.mc4": {
+      "filename": "PPSA21203_01.512.105.mc4",
+      "title_id": "PPSA21203",
+      "version": "01.512.105",
+      "game_en": "The Elder Scrolls IV Oblivion Remastered",
+      "game_ko": "The Elder Scrolls IV: Oblivion Remastered",
+      "cheats": "7",
+      "cheat_titles": [
+        "무적",
+        "화살 무한",
+        "아이템 내구도 무한",
+        "무게 제한 없음",
+        "소모품 복제 (두 번째 아이템을 버리고 999개 획득)",
+        "경험치·스킬 레벨 최대",
+        "소지금 최대 (판매 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21297_01.000.000.mc4": {
+      "filename": "PPSA21297_01.000.000.mc4",
+      "title_id": "PPSA21297",
+      "version": "01.000.000",
+      "game_en": "Withering Rooms",
+      "game_ko": "Withering Rooms",
+      "cheats": "3",
+      "cheat_titles": [
+        "피격 무효",
+        "아이템 소모 없음 (2개 이상 보유 시)",
+        "아이템 최대 (두 번째 획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21564_01.007.000.mc4": {
+      "filename": "PPSA21564_01.007.000.mc4",
+      "title_id": "PPSA21564",
+      "version": "01.007.000",
+      "game_en": "Astro bot",
+      "game_ko": "Sackboy: A Big Adventure – 아스트로봇 코스튬",
+      "cheats": "2",
+      "cheat_titles": [
+        "코인 최대",
+        "무한 점프"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21567_01.018.000.mc4": {
+      "filename": "PPSA21567_01.018.000.mc4",
+      "title_id": "PPSA21567",
+      "version": "01.018.000",
+      "game_en": ": ASTRO BOT",
+      "game_ko": "아스트로봇",
+      "cheats": "2",
+      "cheat_titles": [
+        "코인 무한",
+        "공중 유지 — 점프 버튼 누르는 동안"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21704_01.041.000.mc4": {
+      "filename": "PPSA21704_01.041.000.mc4",
+      "title_id": "PPSA21704",
+      "version": "01.041.000",
+      "game_en": "Kingdom Come Deliverance II",
+      "game_ko": "Kingdom Come: Deliverance II",
+      "cheats": "11",
+      "cheat_titles": [
+        "체력 무한",
+        "피격 무효",
+        "한 방 처치",
+        "은신 처치 (접촉 시)",
+        "스태미나 무한",
+        "피로 에너지 무한",
+        "내구도 무한 (무기·방어구·일부 아이템)",
+        "허기 없음",
+        "낙하 피해 없음",
+        "무게 제한 없음 (수량 변경 시)",
+        "소지금 무한 (판매 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA21837_01.017.001.mc4": {
+      "filename": "PPSA21837_01.017.001.mc4",
+      "title_id": "PPSA21837",
+      "version": "01.017.001",
+      "game_en": "Lollipop Chainsaw RePoP",
+      "game_ko": "LOLLIPOP CHAINSAW RePOP",
+      "cheats": "6",
+      "cheat_titles": [
+        "체력 무한",
+        "별 게이지 무한 (감소 없음)",
+        "블래스터 탄환 무한",
+        "점수 최대",
+        "플래티넘 메달 최대 (획득 시)",
+        "골드 메달 최대 (획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA22207_07.012.000.xml": {
+      "filename": "PPSA22207_07.012.000.xml",
+      "title_id": "PPSA22207",
+      "version": "07.012.000",
+      "game_en": "INAZUMA ELEVEN: Victory Road",
+      "game_ko": "이나즈마 일레븐: 빅토리 로드",
+      "cheats": "9",
+      "cheat_titles": [
+        "경기 텐션 최대 유지",
+        "골키퍼 KP 유지",
+        "하이퍼 게이지 최대 유지",
+        "경기 시간 정지",
+        "상대 텐션 0",
+        "상대 골키퍼 KP 1",
+        "상대 하이퍼 게이지 0",
+        "경기 시간 4배",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA22322_01.000.000.mc4": {
+      "filename": "PPSA22322_01.000.000.mc4",
+      "title_id": "PPSA22322",
+      "version": "01.000.000",
+      "game_en": "Dragon Quest I and II HD 2D Remake",
+      "game_ko": "드래곤 퀘스트 I & II HD-2D Remake",
+      "cheats": "7",
+      "cheat_titles": [
+        "걷기 속도 x2",
+        "체력 무한",
+        "한 방 처치",
+        "마나 무한",
+        "아이템 사용 횟수 무한",
+        "소지금 최대",
+        "메달 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA22327_01.685.672.mc4": {
+      "filename": "PPSA22327_01.685.672.mc4",
+      "title_id": "PPSA22327",
+      "version": "01.685.672",
+      "game_en": "Forza Horizon 5",
+      "game_ko": "Forza Horizon 5",
+      "cheats": "2",
+      "cheat_titles": [
+        "소지금 무한 (상점 출입 시)",
+        "숙련 포인트 무한 (사용 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA23226_01.000.010.mc4": {
+      "filename": "PPSA23226_01.000.010.mc4",
+      "title_id": "PPSA23226",
+      "version": "01.000.010",
+      "game_en": "Black Myth Wukong",
+      "game_ko": "검은 신화: 오공",
+      "cheats": "9",
+      "cheat_titles": [
+        "체력 무한",
+        "스태미나 무한",
+        "마나 무한",
+        "스킬 무한 (재사용 대기시간 없음)",
+        "회복 물약 무한",
+        "스킬 포인트 최대",
+        "소지금 최대",
+        "아이템 최대",
+        "경험치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA23226_01.000.016.mc4": {
+      "filename": "PPSA23226_01.000.016.mc4",
+      "title_id": "PPSA23226",
+      "version": "01.000.016",
+      "game_en": "Black Myth Wukong",
+      "game_ko": "검은 신화: 오공",
+      "cheats": "9",
+      "cheat_titles": [
+        "체력 무한",
+        "스태미나 무한",
+        "마나 무한",
+        "스킬 무한 (재사용 대기시간 없음)",
+        "회복 물약 무한",
+        "스킬 포인트 최대",
+        "소지금 최대",
+        "아이템 최대",
+        "경험치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA24096_01.006.000.mc4": {
+      "filename": "PPSA24096_01.006.000.mc4",
+      "title_id": "PPSA24096",
+      "version": "01.006.000",
+      "game_en": "Cronos The New Dawn",
+      "game_ko": "Cronos: The New Dawn",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "탄약 무한",
+        "아이템 무한 (감소 없음)",
+        "에너지 화폐 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA24096_01.010.000.mc4": {
+      "filename": "PPSA24096_01.010.000.mc4",
+      "title_id": "PPSA24096",
+      "version": "01.010.000",
+      "game_en": "Cronos The New Dawn",
+      "game_ko": "Cronos: The New Dawn",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "탄약 무한",
+        "아이템 무한 (감소 없음)",
+        "소지금 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA24191_01.041.040.mc4": {
+      "filename": "PPSA24191_01.041.040.mc4",
+      "title_id": "PPSA24191",
+      "version": "01.041.040",
+      "game_en": ": Monster Hunter Wilds",
+      "game_ko": "몬스터 헌터 와일즈",
+      "cheats": "59",
+      "cheat_titles": [
+        "[생존] 체력 최대 유지",
+        "[생존] 스태미나 최대 유지",
+        "[생존] 체력 최대치 보너스 시간 유지",
+        "[생존] 스태미나 최대치 자연 감소 방지",
+        "[생존] 귀마개 효과",
+        "[전투·강화] 헌터 공격 피해 10배",
+        "[전투·강화] 헌터 회심률 100%",
+        "[전투·강화] 식사 효과 시간 유지",
+        "[전투·강화] 강화 아이템 효과 시간 유지",
+        "[전투·강화] 복장 효과 시간 유지",
+        "[전투·강화] 복장 재사용 대기 제거",
+        "[재화·아이템] 소지금 MAX",
+        "[재화·아이템] 길드 포인트 MAX",
+        "[재화·아이템] 행운 티켓 MAX",
+        "[재화·아이템] 아이템 파우치 수량 유지",
+        "[재화·아이템] 아이템 박스 수량 유지",
+        "[제작·갈무리] 재료 없이 아이템 조합",
+        "[제작·갈무리] 장비 제작 재료 면제",
+        "[제작·갈무리] 장비 제작 목록 조건 해제",
+        "[제작·갈무리] 무한 갈무리",
+        "[무기 공통] 예리도 감소 없음",
+        "[무기 공통] 보우건 장전 탄약 유지",
+        "[무기 공통] 슬링어 탄약 유지",
+        "[대검] 빠른 모으기",
+        "[태도] 연기·오라 게이지 MAX",
+        "[쌍검] 귀인 게이지 MAX",
+        "[해머] 빠른 모으기",
+        "[수렵피리] 선율 효과 시간 유지",
+        "[랜스] 빠른 모으기",
+        "[건랜스] 빠른 모으기",
+        "[건랜스] 포탄 소비 없음",
+        "[건랜스] 용항탄 소비 없음",
+        "[건랜스] 용격포 게이지 소비 없음",
+        "[건랜스] 용격포 게이지 MAX",
+        "[슬래시액스] 게이지 MAX",
+        "[슬래시액스] 강화 시간 유지",
+        "[차지액스] 병 소비 없음",
+        "[차지액스] 강화 시간 유지",
+        "[조충곤] 빠른 모으기",
+        "[조충곤] 진액 시간 유지",
+        "[조충곤] 사냥벌레 스태미나 소비 없음",
+        "[활] 빠른 모으기",
+        "[활] 전용 게이지 MAX",
+        "[활] 코팅 소비 없음",
+        "[활] 코팅 장착 게이지 소비 없음",
+        "[라이트보우건] 속사 게이지 MAX",
+        "[라이트보우건] 약점 사격 탄약 유지",
+        "[라이트보우건] 약점 사격 탄약 빠른 충전",
+        "[라이트보우건] 캐치형 특수탄 유지",
+        "[헤비보우건] 특수 게이지 소비 없음",
+        "[헤비보우건] 특수 게이지 MAX",
+        "[헤비보우건] 집중 사격 탄약 유지",
+        "[헤비보우건] 집중 사격 탄약 빠른 충전",
+        "[동료·탐험] 아이루 체력 최대 유지",
+        "[동료·탐험] 아이루 도구 개별 대기시간 소비 없음",
+        "[동료·탐험] 세크레트 회피 기력 소비 없음",
+        "[낚시] 낚싯대 내구도 감소 없음",
+        "[낚시] 큰 물고기 빠른 기력 소진",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA24203_02.000.000.mc4": {
+      "filename": "PPSA24203_02.000.000.mc4",
+      "title_id": "PPSA24203",
+      "version": "02.000.000",
+      "game_en": "The House of The Dead 2 Remake",
+      "game_ko": "THE HOUSE OF THE DEAD 2: Remake",
+      "cheats": "4",
+      "cheat_titles": [
+        "무적 모드 및 한 방 처치",
+        "시민 무적",
+        "탄약 무한",
+        "컨티뉴 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA24913_01.001.002.mc4": {
+      "filename": "PPSA24913_01.001.002.mc4",
+      "title_id": "PPSA24913",
+      "version": "01.001.002",
+      "game_en": "ACE COMBAT 8",
+      "game_ko": "에이스 컴뱃 8",
+      "cheats": "6",
+      "cheat_titles": [
+        "탄약 수량 유지",
+        "무장 즉시 냉각",
+        "MRP 1,000,000 유지",
+        "점수 최대 (증가 시)",
+        "플레어 999 (수량 조회 시)",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA25258_01.004.000.mc4": {
+      "filename": "PPSA25258_01.004.000.mc4",
+      "title_id": "PPSA25258",
+      "version": "01.004.000",
+      "game_en": "Ninja Gaiden 4",
+      "game_ko": "NINJA GAIDEN 4",
+      "cheats": "6",
+      "cheat_titles": [
+        "피격 무효",
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "아이템 최대 (사용 시)",
+        "소지금 최대 (획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA25286_01.000.151.mc4": {
+      "filename": "PPSA25286_01.000.151.mc4",
+      "title_id": "PPSA25286",
+      "version": "01.000.151",
+      "game_en": "Crimson Desert",
+      "game_ko": "붉은사막",
+      "cheats": "5",
+      "cheat_titles": [
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "아이템 무한 (감소 없음)",
+        "아이템 최대 (두 번째 획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26344_0.2002.000.mc4": {
+      "filename": "PPSA26344_0.2002.000.mc4",
+      "title_id": "PPSA26344",
+      "version": "0.2002.000",
+      "game_en": "Ghost of Yotei",
+      "game_ko": "-",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "모든 자원 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26344_02.002.000.mc4": {
+      "filename": "PPSA26344_02.002.000.mc4",
+      "title_id": "PPSA26344",
+      "version": "02.002.000",
+      "game_en": ": Ghost of Yōtei",
+      "game_ko": "고스트 오브 요테이 컴플리트 에디션",
+      "cheats": "1",
+      "cheat_titles": [
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26344_2.002.000.mc4": {
+      "filename": "PPSA26344_2.002.000.mc4",
+      "title_id": "PPSA26344",
+      "version": "2.002.000",
+      "game_en": "Ghost of Yotei",
+      "game_ko": "-",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "모든 자원 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26679_01.003.000.mc4": {
+      "filename": "PPSA26679_01.003.000.mc4",
+      "title_id": "PPSA26679",
+      "version": "01.003.000",
+      "game_en": "Ninja Gaiden II Black",
+      "game_ko": "NINJA GAIDEN 2 Black",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "아이템 무한",
+        "소지금 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26786_01.009.000.mc4": {
+      "filename": "PPSA26786_01.009.000.mc4",
+      "title_id": "PPSA26786",
+      "version": "01.009.000",
+      "game_en": "Indiana Jones and The Great Circle",
+      "game_ko": "인디아나 존스: 그레이트 서클",
+      "cheats": "4",
+      "cheat_titles": [
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "소지금·포인트 무한 (획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA26873_01.000.002.mc4": {
+      "filename": "PPSA26873_01.000.002.mc4",
+      "title_id": "PPSA26873",
+      "version": "01.000.002",
+      "game_en": "Monster Hunter Stories 3 Twisted Reflection",
+      "game_ko": "몬스터헌터 스토리즈 3 엇갈린 운명",
+      "cheats": "7",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "스태미나 무한",
+        "아이템 무한",
+        "몬스터 즉시 탑승 (전투 중)",
+        "금·은·동 포인트 최대",
+        "최대 레벨"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA27836_01.000.001.mc4": {
+      "filename": "PPSA27836_01.000.001.mc4",
+      "title_id": "PPSA27836",
+      "version": "01.000.001",
+      "game_en": "Onimusha Way of the Sword",
+      "game_ko": "귀무자 Way of the Sword",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "스태미나 무한",
+        "인피오니 파워 게이지",
+        "소모품 무한",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA28180_01.036.178.mc4": {
+      "filename": "PPSA28180_01.036.178.mc4",
+      "title_id": "PPSA28180",
+      "version": "01.036.178",
+      "game_en": "Days Gone Remastered",
+      "game_ko": "-",
+      "cheats": "10",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "스태미나 무한",
+        "탄약 무한",
+        "투척물 무한",
+        "니트로 무한",
+        "연료 무한",
+        "바이크 내구도 무한",
+        "스킬 포인트 9999",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA28329_01.005.000.mc4": {
+      "filename": "PPSA28329_01.005.000.mc4",
+      "title_id": "PPSA28329",
+      "version": "01.005.000",
+      "game_en": "RoboCop Rogue City Unfinished Business",
+      "game_ko": "Robocop Rogue City - Unfinished Business - Prime Directives Pack",
+      "cheats": "3",
+      "cheat_titles": [
+        "체력 무한",
+        "탄약 무한",
+        "경험치 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA28336_01.009.000.mc4": {
+      "filename": "PPSA28336_01.009.000.mc4",
+      "title_id": "PPSA28336",
+      "version": "01.009.000",
+      "game_en": "STALKER 2 Heart of Chornobyl",
+      "game_ko": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+      "cheats": "12",
+      "cheat_titles": [
+        "무적",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한",
+        "무기 내구도 무한",
+        "아이템 무한",
+        "소지금 최대 (구매·판매 시)",
+        "스태미나 무한",
+        "방사능 오염 없음",
+        "출혈 없음",
+        "허기 없음",
+        "무게 제한 없음"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA29343_01.000.000.mc4": {
+      "filename": "PPSA29343_01.000.000.mc4",
+      "title_id": "PPSA29343",
+      "version": "01.000.000",
+      "game_en": "Beast of Reincarnation",
+      "game_ko": "Beast of Reincarnation",
+      "cheats": "10",
+      "cheat_titles": [
+        "피격 무효 (플레이어)",
+        "피격 무효 (늑대)",
+        "늑대 스킬 무한",
+        "구급약 무한",
+        "볼트 무한",
+        "화살 무한",
+        "재장전 불필요",
+        "매회 소지금 40,000 획득",
+        "스킬 포인트 최대",
+        "능력 포인트 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA30223_01.015.000.mc4": {
+      "filename": "PPSA30223_01.015.000.mc4",
+      "title_id": "PPSA30223",
+      "version": "01.015.000",
+      "game_en": "Yakuza Kiwami 3 & Dark Ties",
+      "game_ko": "용과 같이 극3 / 용과 같이3 외전 Dark Ties",
+      "cheats": "5",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "스태미나·드래곤 부스트 최대",
+        "아이템 최대 (획득 시)",
+        "소지금 및 sp 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA30630_01.018.000.xml": {
+      "filename": "PPSA30630_01.018.000.xml",
+      "title_id": "PPSA30630",
+      "version": "01.018.000",
+      "game_en": "MLB The Show 26",
+      "game_ko": "MLB 더 쇼 26",
+      "cheats": "5",
+      "cheat_titles": [
+        "쇼 토큰 최대 유지",
+        "스텁 최대 유지",
+        "구단 예산 최대 유지",
+        "구단 예산 제한 해제",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA31246_02.013.000.mc4": {
+      "filename": "PPSA31246_02.013.000.mc4",
+      "title_id": "PPSA31246",
+      "version": "02.013.000",
+      "game_en": "Resident Evil Requiem",
+      "game_ko": "BIOHAZARD requiem",
+      "cheats": "7",
+      "cheat_titles": [
+        "피격 무효",
+        "체력 무한",
+        "한 방 처치",
+        "탄약 무한",
+        "아이템 무한",
+        "CP 최대 (구매 시)",
+        "저장 횟수 항상 1"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA31544_01.000.001.json": {
+      "filename": "PPSA31544_01.000.001.json",
+      "title_id": "PPSA31544",
+      "version": "01.000.001",
+      "game_en": "Final Fantasy Resonance",
+      "game_ko": "파이널 판타지 공명",
+      "cheats": "21",
+      "cheat_titles": [
+        "Damage Dealt Multiplier x2",
+        "Damage Dealt Multiplier x5",
+        "Damage Dealt Multiplier x10",
+        "Damage Dealt Multiplier x100",
+        "EXP Multiplier x2",
+        "EXP Multiplier x5",
+        "EXP Multiplier x10",
+        "EXP Multiplier x100",
+        "MRP Multiplier x2",
+        "MRP Multiplier x5",
+        "MRP Multiplier x10",
+        "Gil Multiplier x2",
+        "Gil Multiplier x5",
+        "Gil Multiplier x10",
+        "Infinite HP (Party)",
+        "Infinite MP / No MP Cost (Party)",
+        "Max Stats 9999 - HP/MP/ATK/DEF/INT/MND/AGI (Party)",
+        "Limit Burst Gauge Always Full",
+        "Instant Break (Enemies)",
+        "Max Gil 99,999,999 (on any Gil change)",
+        "Infinite Items (consumables never decrease)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA32785_01.040.020.mc4": {
+      "filename": "PPSA32785_01.040.020.mc4",
+      "title_id": "PPSA32785",
+      "version": "01.040.020",
+      "game_en": "Nioh 3",
+      "game_ko": "인왕 3",
+      "cheats": "9",
+      "cheat_titles": [
+        "체력 무한",
+        "한 방 처치",
+        "스태미나 무한",
+        "아츠 게이지 무한",
+        "수호령 무한",
+        "영력 무한",
+        "아이템 무한",
+        "암리타 최대 (획득 시)",
+        "소지금 최대 (획득 시)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA32802_01.002.002.mc4": {
+      "filename": "PPSA32802_01.002.002.mc4",
+      "title_id": "PPSA32802",
+      "version": "01.002.002",
+      "game_en": "Fatal Frame 2 Crimson Butterfly Remake",
+      "game_ko": "제로 ~붉은 나비~ REMAKE",
+      "cheats": "5",
+      "cheat_titles": [
+        "한 방 처치",
+        "체력 무한",
+        "스태미나 무한",
+        "아이템 무한",
+        "포인트 무한"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA34015_01.000.005.mc4": {
+      "filename": "PPSA34015_01.000.005.mc4",
+      "title_id": "PPSA34015",
+      "version": "01.000.005",
+      "game_en": "EA SPORTS FC 27",
+      "game_ko": "EA SPORTS FC 27",
+      "cheats": "1",
+      "cheat_titles": [
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA34579_01.304.642.json": {
+      "filename": "PPSA34579_01.304.642.json",
+      "title_id": "PPSA34579",
+      "version": "01.304.642",
+      "game_en": "Phantom Blade Zero",
+      "game_ko": "팬텀 블레이드 제로",
+      "cheats": "19",
+      "cheat_titles": [
+        "Infinite Health",
+        "Infinite Sha-Chi",
+        "Infinite Ultimate",
+        "Infinite Spirit Shadow",
+        "Max Awakening",
+        "No Status Build-up",
+        "Infinite Medicine",
+        "Items Never Decrease",
+        "Item Pickups x10",
+        "Damage x2",
+        "Damage x5",
+        "Damage x10",
+        "Infinite Shield",
+        "Easy Break Enemies",
+        "Low Gravity",
+        "Remnant Dust x10",
+        "Remnant Dust x100",
+        "Remnant Dust +1,000,000 per Pickup",
+        "Remnant Dust Never Decreases"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA34579_01.304.642.xml": {
+      "filename": "PPSA34579_01.304.642.xml",
+      "title_id": "PPSA34579",
+      "version": "01.304.642",
+      "game_en": "Phantom Blade Zero",
+      "game_ko": "팬텀 블레이드 제로",
+      "cheats": "11",
+      "cheat_titles": [
+        "Infinite Health || 무적 · 체력 유지",
+        "Infinite Sha-Chi || 살기 게이지 무한",
+        "One-Hit Kill || 한 방 처치",
+        "Remnant Dust 9,999,999 || 의식 9,999,999",
+        "Stack Top-Up to 999 || 묶음 획득 시 999",
+        "Infinite Items and Materials || 소비 아이템·재료 무한",
+        "Infinite Medicine || 회복약 무한",
+        "Infinite Ultimate || 궁극기 무한",
+        "Blue Auto-Parry / Red Auto-Dodge || 파랑 자동 패링 · 빨강 자동 회피",
+        "Unlock All Trophies || 트로피 일괄 획득",
+        "Black Stone, Amber and Flowers MAX || 흑석·살기 호박·대형 기억의 꽃 일괄 MAX"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA34971_01.000.002.xml": {
+      "filename": "PPSA34971_01.000.002.xml",
+      "title_id": "PPSA34971",
+      "version": "01.000.002",
+      "game_en": "Hollow Knight: Voidheart Edition",
+      "game_ko": "할로우 나이트: 보이드하트 에디션",
+      "cheats": "11",
+      "cheat_titles": [
+        "체력 소모 방지",
+        "영혼 소모 방지",
+        "지오 999,999",
+        "공중 점프 반복 (날개 필요)",
+        "적중 피해 9,999",
+        "사냥꾼의 일지 빠른 완성",
+        "속삭이는 뿌리 정수 10배",
+        "저장 슬롯 완료율 표시",
+        "공중 점프 반복 (날개 불필요)",
+        "적 공격 무효",
+        "트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA36167_01.002.000.xml": {
+      "filename": "PPSA36167_01.002.000.xml",
+      "title_id": "PPSA36167",
+      "version": "01.002.000",
+      "game_en": "三國志14 with パワーアップキット Complete Edition",
+      "game_ko": "삼국지14 with 파워업키트 Complete Edition (한국어)",
+      "cheats": "14",
+      "cheat_titles": [
+        "Infinite Orders || 명령서 무한",
+        "Max Gold || 금 최대",
+        "Max Supplies || 군량 최대",
+        "Max Troops || 병력 최대",
+        "City Morale 100 || 도시 사기 100",
+        "Restore City Durability || 도시 내구 회복",
+        "Max Leadership || 통솔 최대",
+        "Max Strength || 무력 최대",
+        "Max Intelligence || 지력 최대",
+        "Max Politics || 정치 최대",
+        "Max Charisma || 매력 최대",
+        "Loyalty 100 || 충성 100",
+        "Max City Size || 도시 규모 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA38500_01.002.001.json": {
+      "filename": "PPSA38500_01.002.001.json",
+      "title_id": "PPSA38500",
+      "version": "01.002.001",
+      "game_en": "Grand Theft Auto VI",
+      "game_ko": "Grand Theft Auto: Vice City – The Definitive Edition",
+      "cheats": "45",
+      "cheat_titles": [
+        "[전투] 탄약 무한",
+        "[전투] 체력 유지",
+        "[전투] 무적",
+        "[전투] 한방킬",
+        "[능력] 스태미나 무한",
+        "[능력] 잠수 산소 무한",
+        "[능력] 특수 능력 게이지 무한",
+        "[성장] 관계도 최대",
+        "[성장] 근력 스킬 최대",
+        "[성장] 심폐능력 스킬 최대",
+        "[성장] 집중력 스킬 최대",
+        "[재화] 돈 감소 없음",
+        "[재화] 돈 몰수 방지",
+        "[재화] 돈 MAX",
+        "[수배] 수배 없음",
+        "[트로피] 트로피 일괄 획득",
+        "[시간] 시간 고정",
+        "[시간] 시간 변경: 아침 08시",
+        "[시간] 시간 변경: 정오 12시",
+        "[시간] 시간 변경: 저녁 19시",
+        "[시간] 시간 변경: 자정 00시",
+        "[차량] 차량 엔진 손상 방지",
+        "[차량] 차량 자동 수리",
+        "[차량 소환] 차량 소환: Thrax (Super)",
+        "[차량 소환] 차량 소환: Emerus (Super)",
+        "[차량 소환] 차량 소환: Vitello (Super)",
+        "[차량 소환] 차량 소환: Itali RSX (Sports)",
+        "[차량 소환] 차량 소환: Comet Retro (Sports)",
+        "[차량 소환] 차량 소환: Infernus '96 (Classic)",
+        "[차량 소환] 차량 소환: Gauntlet Hellfire",
+        "[차량 소환] 차량 소환: Gauntlet Classic",
+        "[차량 소환] 차량 소환: Vigero ZX (Muscle)",
+        "[차량 소환] 차량 소환: SFB 1000 (Moto)",
+        "[차량 소환] 차량 소환: Alvino V1 (Moto)",
+        "[차량 소환] 차량 소환: Carbon RS (Moto)",
+        "[차량 소환] 차량 소환: Sanchez (Off-Road)",
+        "[차량 소환] 차량 소환: Cliffhanger (Off-Road)",
+        "[차량 소환] 차량 소환: Manchez (Off-Road)",
+        "[차량 소환] 차량 소환: P-996 LAZER (Jet)",
+        "[차량 소환] 차량 소환: Shamal (Jet)",
+        "[차량 소환] 차량 소환: Nimbus (Jet)",
+        "[차량 소환] 차량 소환: Mallard (Stunt Plane)",
+        "[차량 소환] 차량 소환: Buzzard (Heli)",
+        "[차량 소환] 차량 소환: Valkyrie (Heli)",
+        "[차량 소환] 차량 소환: Volatus (Heli)"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA94011_01.000.000.xml": {
+      "filename": "PPSA94011_01.000.000.xml",
+      "title_id": "PPSA94011",
+      "version": "01.000.000",
+      "game_en": "Pokémon Pokopia",
+      "game_ko": "포켓몬 포코피아",
+      "cheats": "6",
+      "cheat_titles": [
+        "PP 100% 유지",
+        "PP 최대치 9999 고정",
+        "포케라이프 코인 최대 (999,999)",
+        "가방 아이템 수량 99 유지",
+        "보관함 아이템 수량 99 유지",
+        "포켓몬 감사 포인트 999 유지"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA99199_01.000.000.xml": {
+      "filename": "PPSA99199_01.000.000.xml",
+      "title_id": "PPSA99199",
+      "version": "01.000.000",
+      "game_en": "The Legend of Zelda: Tears of the Kingdom",
+      "game_ko": "-",
+      "cheats": "15",
+      "cheat_titles": [
+        "Invincibility || 무적",
+        "Infinite Stamina || 스태미나 무한",
+        "Free Shopping || 상점 루피 소모 방지",
+        "Keep Stacked Items || 묶음 아이템 소모 방지",
+        "Infinite Arrows || 화살 무한",
+        "Infinite Zonai Devices || 조나우 기어 무한",
+        "Infinite Food || 음식 무한",
+        "Max Rupees || 루피 최대 999,999",
+        "Equipment Durability || 무기·활·방패 내구도 유지",
+        "Repeat amiibo || 아미보 일일 제한 해제",
+        "Legendary Armor || 전설 방어구 57종",
+        "Amiibo Weapons || 아미보 전설 무기 6종",
+        "Legendary Bow and Shields || 전설 활과 방패 3종",
+        "Champion Gear || 영걸 장비 5종",
+        "Master Sword || 마스터 소드"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA99200_01.000.000.xml": {
+      "filename": "PPSA99200_01.000.000.xml",
+      "title_id": "PPSA99200",
+      "version": "01.000.000",
+      "game_en": "Donkey Kong Bananza",
+      "game_ko": "동키콩 바난자",
+      "cheats": "5",
+      "cheat_titles": [
+        "Infinite HP || 체력 유지",
+        "Max Gold || 금괴 최대",
+        "Max Skill Points || 스킬 포인트 최대",
+        "Max Chips || 칩 최대",
+        "Max Fossils || 화석 최대"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA99426_00.001.000.xml": {
+      "filename": "PPSA99426_00.001.000.xml",
+      "title_id": "PPSA99426",
+      "version": "00.001.000",
+      "game_en": "Xenoblade Chronicles Definitive Edition",
+      "game_ko": "-",
+      "cheats": "7",
+      "cheat_titles": [
+        "돈 사용 시 감소 없음",
+        "돈 획득 시 최대 (999,999,999G)",
+        "파티 전원 무적 (HP 감소 없음)",
+        "적 한방킬 (One-Hit Kill)",
+        "아츠 쿨타임 즉시 회복",
+        "파티 게이지 최대 및 감소 없음",
+        "EXP / AP / SP 획득량 8배"
+      ],
+      "uploaded_at": "2026-12-20T15:56:23Z"
     }
   }
 }
