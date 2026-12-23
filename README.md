@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-199 trainer files · 1881 cheats · by GDJ
-트레이너 파일 199개 · 항목 1881개 · 제작 GDJ
+201 trainer files · 1900 cheats · by GDJ
+트레이너 파일 201개 · 항목 1900개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -13,10 +13,12 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Star Ocean: First Departure R | 스타 오션 퍼스트 디파처 R | CUSA16866 | 01.00 | 6 | [CUSA16866_01.00.mc4](mc4/CUSA16866_01.00.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.050.000 | 9 | [PPSA01494_01.050.000.mc4](mc4/PPSA01494_01.050.000.mc4) |
 | Borderlands 4 | 보더랜드 4 | PPSA01494 | 01.100.002 | 9 | [PPSA01494_01.100.002.mc4](mc4/PPSA01494_01.100.002.mc4) |
-| Grand Theft Auto VI | Grand Theft Auto: Vice City – The Definitive Edition | PPSA01547 | 01.003.001 | 45 | [PPSA01547_01.003.001.json](json/PPSA01547_01.003.001.json) |
+| Grand Theft Auto VI | Grand Theft Auto: Vice City – The Definitive Edition | PPSA01547 | 01.003.001 | 23 | [PPSA01547_01.003.001.json](json/PPSA01547_01.003.001.json) |
 | Grand Theft Auto VI | Grand Theft Auto: Vice City – The Definitive Edition | PPSA01547 | 01.003.001 | 45 | [PPSA01547_01.003.001.mc4](mc4/PPSA01547_01.003.001.mc4) |
+| Call of Duty: Modern Warfare 4 | Call of Duty: Modern Warfare 4 | PPSA01649 | 01.113.000 | 33 | [PPSA01649_01.113.000.mc4](mc4/PPSA01649_01.113.000.mc4) |
 | Death Stranding Director's Cut | 데스 스트랜딩 디렉터스 컷 | PPSA01971 | 01.005.000 | 11 | [PPSA01971_01.005.000.mc4](mc4/PPSA01971_01.005.000.mc4) |
 | Death Stranding 2 On The Beach | DEATH STRANDING 2: ON THE BEACH | PPSA02015 | 01.013.000 | 15 | [PPSA02015_01.013.000.mc4](mc4/PPSA02015_01.013.000.mc4) |
+| Nioh Remastered - The Complete Edition | - | PPSA02464 | 01.023.001 | 8 | [PPSA02464_01.023.001.mc4](mc4/PPSA02464_01.023.001.mc4) |
 | Demon Slayer: The Hinokami Chronicles | 귀멸의 칼날 히노카미 혈풍담 | PPSA03457 | 01.008.003 | 8 | [PPSA03457_01.008.003.mc4](mc4/PPSA03457_01.008.003.mc4) |
 | Elden Ring | 엘든 링 | PPSA04608 | 01.018.001 | 15 | [PPSA04608_01.018.001.mc4](mc4/PPSA04608_01.018.001.mc4) |
 | Eiyuden Chronicle: Hundred Heroes | 백영웅전 | PPSA04721 | 01.008.000 | 9 | [PPSA04721_01.008.000.mc4](mc4/PPSA04721_01.008.000.mc4) |
