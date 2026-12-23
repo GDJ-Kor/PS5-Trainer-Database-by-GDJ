@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:56:23Z",
+  "updated_at": "2026-12-23T12:39:54Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -24,7 +24,7 @@
         "Max City Size || 도시 규모 최대",
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-20T08:13:08Z"
+      "uploaded_at": "2026-12-23T12:39:54Z"
     },
     "PPSA01971_01.005.000.mc4": {
       "filename": "PPSA01971_01.005.000.mc4",
@@ -1480,7 +1480,7 @@
         "999 Wooden Arrows || 나무 화살 999",
         "900 Korok Seeds || 코로그 열매 900개"
       ],
-      "uploaded_at": "2026-12-20T08:13:08Z"
+      "uploaded_at": "2026-12-23T12:39:54Z"
     },
     "PPSA90212_01.000.000.mc4": {
       "filename": "PPSA90212_01.000.000.mc4",
@@ -1654,7 +1654,7 @@
         "Max Chips || 칩 최대",
         "Max Fossils || 화석 최대"
       ],
-      "uploaded_at": "2026-12-20T14:29:59Z"
+      "uploaded_at": "2026-12-23T12:39:54Z"
     },
     "PPSA99204_01.000.000.mc4": {
       "filename": "PPSA99204_01.000.000.mc4",
@@ -1868,7 +1868,7 @@
       "version": "01.003.001",
       "game_en": "Grand Theft Auto VI",
       "game_ko": "Grand Theft Auto: Vice City – The Definitive Edition",
-      "cheats": "45",
+      "cheats": "23",
       "cheat_titles": [
         "Infinite Ammo || 탄약 무한",
         "Never Wanted || 수배 없음",
@@ -1892,31 +1892,9 @@
         "Time · 19:00 || 시간 · 저녁 19시",
         "Time · 00:00 || 시간 · 자정 00시",
         "Engine Protection || 차량 엔진 손상 방지",
-        "Auto Repair || 차량 자동 수리",
-        "Spawn · Thrax (Super) || 소환 · 트랙스 (슈퍼카)",
-        "Spawn · Emerus (Super) || 소환 · 에메루스 (슈퍼카)",
-        "Spawn · Vitello (Super) || 소환 · 비텔로 (슈퍼카)",
-        "Spawn · Itali RSX (Sports) || 소환 · 이탈리 RSX (스포츠카)",
-        "Spawn · Comet Retro (Sports) || 소환 · 코메트 레트로 (스포츠카)",
-        "Spawn · Infernus '96 (Classic) || 소환 · 인퍼너스 '96 (클래식)",
-        "Spawn · Gauntlet Hellfire || 소환 · 건틀렛 헬파이어",
-        "Spawn · Gauntlet Classic || 소환 · 건틀렛 클래식",
-        "Spawn · Vigero ZX (Muscle) || 소환 · 비게로 ZX (머슬카)",
-        "Spawn · SFB 1000 (Moto) || 소환 · SFB 1000 (오토바이)",
-        "Spawn · Alvino V1 (Moto) || 소환 · 알비노 V1 (오토바이)",
-        "Spawn · Carbon RS (Moto) || 소환 · 카본 RS (오토바이)",
-        "Spawn · Sanchez (Off-Road) || 소환 · 산체스 (오프로드)",
-        "Spawn · Cliffhanger (Off-Road) || 소환 · 클리프행어 (오프로드)",
-        "Spawn · Manchez (Off-Road) || 소환 · 만체스 (오프로드)",
-        "Spawn · P-996 LAZER (Jet) || 소환 · P-996 레이저 (전투기)",
-        "Spawn · Shamal (Jet) || 소환 · 샤말 (제트기)",
-        "Spawn · Nimbus (Jet) || 소환 · 님버스 (제트기)",
-        "Spawn · Mallard (Stunt Plane) || 소환 · 말라드 (곡예기)",
-        "Spawn · Buzzard (Heli) || 소환 · 버자드 (헬기)",
-        "Spawn · Valkyrie (Heli) || 소환 · 발키리 (헬기)",
-        "Spawn · Volatus (Heli) || 소환 · 볼라투스 (헬기)"
+        "Auto Repair || 차량 자동 수리"
       ],
-      "uploaded_at": "2026-12-20T15:43:18Z"
+      "uploaded_at": "2026-12-23T12:39:54Z"
     },
     "PPSA01547_01.003.001.mc4": {
       "filename": "PPSA01547_01.003.001.mc4",
@@ -4070,6 +4048,69 @@
         "EXP / AP / SP 획득량 8배"
       ],
       "uploaded_at": "2026-12-20T15:56:23Z"
+    },
+    "PPSA02464_01.023.001.mc4": {
+      "filename": "PPSA02464_01.023.001.mc4",
+      "title_id": "PPSA02464",
+      "version": "01.023.001",
+      "game_en": "Nioh Remastered - The Complete Edition",
+      "game_ko": "-",
+      "cheats": "8",
+      "cheat_titles": [
+        "Infinite HP || 체력 무한",
+        "One Hit Kill || 한 방 처치",
+        "Infinite Ki || 기력 무한",
+        "Items x99 || 아이템 99개",
+        "Infinite Stamina || 스태미나 무한",
+        "Max Amrita || 암리타 최대",
+        "Max Gold || 소지금 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-23T12:39:54Z"
+    },
+    "PPSA01649_01.113.000.mc4": {
+      "filename": "PPSA01649_01.113.000.mc4",
+      "title_id": "PPSA01649",
+      "version": "01.113.000",
+      "game_en": "Call of Duty: Modern Warfare 4",
+      "game_ko": "Call of Duty: Modern Warfare 4",
+      "cheats": "33",
+      "cheat_titles": [
+        "God Mode || 무적",
+        "Infinite HP || 체력 무한",
+        "No Reload || 재장전 불필요",
+        "Infinite Reserve Ammo || 예비탄 무한",
+        "Infinite Grenades || 수류탄 무한",
+        "No Spread || 탄 퍼짐 제거",
+        "No Recoil || 반동 제거",
+        "Rapid Fire || 속사",
+        "One Hit Kill || 한 방 처치",
+        "Move Speed x2 || 이동 속도 2배",
+        "Slow Motion || 슬로 모션",
+        "Last HP || 체력 1 유지",
+        "Half Damage || 받는 피해 절반",
+        "Squad God Mode || 아군 무적",
+        "Infinite Plates || 장갑판 무한",
+        "No Fall Damage || 낙하 피해 방지",
+        "Flash & Stun Resist || 섬광·기절 저항",
+        "Undetected || 적 인식 차단",
+        "No Knockback || 밀림 방지",
+        "Self-Blast Guard || 자폭 피해 방지",
+        "Hold Grenades || 수류탄 안전 대기",
+        "Damage x5 || 피해 5배",
+        "Squad Damage x10 || 아군 공격력 10배",
+        "No Overheat || 과열 방지",
+        "Full Auto || 자동 연사",
+        "Quick Charge || 고속 충전",
+        "Instant ADS || 즉시 조준",
+        "Slide & Dive Fire || 슬라이딩 사격",
+        "Hold Breath || 숨 참기 무한",
+        "Infinite Sprint || 질주 무한",
+        "Super Jump || 높이 점프",
+        "Low Gravity || 저중력",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-23T12:39:54Z"
     }
   }
 }
