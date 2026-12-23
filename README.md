@@ -18,7 +18,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Call of Duty: Modern Warfare 4 | Call of Duty: Modern Warfare 4 | PPSA01649 | 01.113.000 | 33 | [PPSA01649_01.113.000.mc4](mc4/PPSA01649_01.113.000.mc4) |
 | Death Stranding Director's Cut | 데스 스트랜딩 디렉터스 컷 | PPSA01971 | 01.005.000 | 11 | [PPSA01971_01.005.000.mc4](mc4/PPSA01971_01.005.000.mc4) |
 | Death Stranding 2 On The Beach | DEATH STRANDING 2: ON THE BEACH | PPSA02015 | 01.013.000 | 15 | [PPSA02015_01.013.000.mc4](mc4/PPSA02015_01.013.000.mc4) |
-| Nioh Remastered - The Complete Edition | 인왕1 리마 | PPSA02464 | 01.023.001 | 8 | [PPSA02464_01.023.001.mc4](mc4/PPSA02464_01.023.001.mc4) |
+| Nioh Remastered - The Complete Edition | 인왕1 리마스터 - CE | PPSA02464 | 01.023.001 | 8 | [PPSA02464_01.023.001.mc4](mc4/PPSA02464_01.023.001.mc4) |
 | Demon Slayer: The Hinokami Chronicles | 귀멸의 칼날 히노카미 혈풍담 | PPSA03457 | 01.008.003 | 8 | [PPSA03457_01.008.003.mc4](mc4/PPSA03457_01.008.003.mc4) |
 | Elden Ring | 엘든 링 | PPSA04608 | 01.018.001 | 15 | [PPSA04608_01.018.001.mc4](mc4/PPSA04608_01.018.001.mc4) |
 | Eiyuden Chronicle: Hundred Heroes | 백영웅전 | PPSA04721 | 01.008.000 | 9 | [PPSA04721_01.008.000.mc4](mc4/PPSA04721_01.008.000.mc4) |
