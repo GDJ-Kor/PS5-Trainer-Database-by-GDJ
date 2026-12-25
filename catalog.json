@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:41:38Z",
+  "updated_at": "2026-12-25T02:59:17Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4111,6 +4111,48 @@
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
       "uploaded_at": "2026-12-23T12:41:38Z"
+    },
+    "PPSA93222_04.000.001.mc4": {
+      "filename": "PPSA93222_04.000.001.mc4",
+      "title_id": "PPSA93222",
+      "version": "04.000.001",
+      "game_en": "Mario Tennis Fever",
+      "game_ko": "마리오 테니스 피버",
+      "cheats": "6",
+      "cheat_titles": [
+        "Infinite Hearts || 하트 무한",
+        "Max Fever || 피버 최대",
+        "Infinite HP || 경기 체력 무한",
+        "Unlock Characters || 캐릭터 해금",
+        "Unlock Fever Rackets || 피버 라켓 해금",
+        "Unlock Courts || 코트 해금"
+      ],
+      "uploaded_at": "2026-12-25T02:59:17Z"
+    },
+    "PPSA15486_01.003.000.mc4": {
+      "filename": "PPSA15486_01.003.000.mc4",
+      "title_id": "PPSA15486",
+      "version": "01.003.000",
+      "game_en": "Shin Megami Tensei V Vengeance",
+      "game_ko": "진·여신전생5 Vengeance",
+      "cheats": "14",
+      "cheat_titles": [
+        "Infinite Turns || 전투 턴 무한",
+        "Infinite HP || HP 무한",
+        "Infinite MP || MP 무한",
+        "Max Magatsuhi || 마가츠히 최대",
+        "One Hit Kill || 한 방 처치",
+        "Run Speed x3 || 달리기 3배",
+        "Freeze Time || 시간 고정",
+        "Player EXP x100 || 주인공 경험치 100배",
+        "Demon EXP x100 || 악마 경험치 100배",
+        "Max Macca || 마카 최대",
+        "Max Glory || 영광 최대",
+        "Max Player Stats || 주인공 능력치 최대",
+        "Max Demon Stats || 악마 능력치 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-25T02:59:17Z"
     }
   }
 }
