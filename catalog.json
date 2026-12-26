@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T03:20:25Z",
+  "updated_at": "2026-12-26T23:47:26Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4173,6 +4173,31 @@
         "One-Hit Kill || 한 방 처치"
       ],
       "uploaded_at": "2026-12-26T03:20:25Z"
+    },
+    "PPSA17599_01.500.600.mc4": {
+      "filename": "PPSA17599_01.500.600.mc4",
+      "title_id": "PPSA17599",
+      "version": "01.500.600",
+      "game_en": "Clair Obscur Expedition 33",
+      "game_ko": "클레르 옵스퀴르: 33 원정대",
+      "cheats": "14",
+      "cheat_titles": [
+        "Infinite HP || 체력 무한",
+        "One-Hit Kills || 한 방 처치",
+        "Max EXP || 경험치 최대",
+        "Max Money || 소지금 최대",
+        "Infinite Respecs || 능력치 초기화 무한",
+        "Infinite AP || AP 무한",
+        "Ignore Skill Costs || 스킬 AP 비용 무시",
+        "100% Critical Rate || 치명타 확률 100%",
+        "Infinite Items || 아이템 소모 안 함",
+        "Free Lumina || 루미나 코스트 무시",
+        "No Enemy Initiative || 적 선공 비활성화",
+        "Infinite Points and Instant Lumina || 스탯 및 스킬 포인트 무한 & 루미나 즉시 습득",
+        "Auto Defense and QTE || 자동 판정",
+        "All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-26T23:47:26Z"
     }
   }
 }
