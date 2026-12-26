@@ -1,0 +1,257 @@
+name: Build & Release macOS PS5 Trainer Downloader
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "빌드 완료 후 GitHub Releases에 자동 게시 (true/false)"
+        required: false
+        default: "true"
+  push:
+    branches:
+      - main
+    paths:
+      - "GDJ_Mac_Downloader/**"
+      - ".github/workflows/build_macos_downloader.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apple-silicon:
+    name: Build macOS Downloader (Apple Silicon arm64)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Official Python 3.12 (with Universal2 Tcl/Tk 8.6)
+        run: |
+          curl -fL --retry 3 -o /tmp/python-macos.pkg "https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg"
+          sudo installer -pkg /tmp/python-macos.pkg -target /
+          /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -c "import tkinter; print('Tcl/Tk version:', tkinter.TkVersion)"
+
+      - name: Build .app, .dmg, and .zip (Apple Silicon)
+        working-directory: GDJ_Mac_Downloader
+        env:
+          PYTHON_BIN: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+        run: |
+          chmod +x build_macos_bundle.sh "3_맥_실행차단_해제(최초1회).command"
+          ./build_macos_bundle.sh ""
+
+      - name: Upload Apple Silicon Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-downloader-arm64
+          path: |
+            GDJ_Mac_Downloader/GDJ_PS5_Trainer_Downloader_Mac.dmg
+            GDJ_Mac_Downloader/GDJ_PS5_Trainer_Downloader_Mac.zip
+
+  build-intel:
+    name: Build macOS Downloader (Intel x86_64)
+    runs-on: macos-15-intel
+    continue-on-error: true
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Official Python 3.12 (with Universal2 Tcl/Tk 8.6)
+        run: |
+          curl -fL --retry 3 -o /tmp/python-macos.pkg "https://www.python.org/ftp/python/3.12.8/python-3.12.8-macos11.pkg"
+          sudo installer -pkg /tmp/python-macos.pkg -target /
+          /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -c "import tkinter; print('Tcl/Tk version:', tkinter.TkVersion)"
+
+      - name: Build .app, .dmg, and .zip (Intel)
+        working-directory: GDJ_Mac_Downloader
+        env:
+          PYTHON_BIN: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+        run: |
+          chmod +x build_macos_bundle.sh "3_맥_실행차단_해제(최초1회).command"
+          ./build_macos_bundle.sh "_Intel"
+
+      - name: Upload Intel Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-downloader-intel
+          path: |
+            GDJ_Mac_Downloader/GDJ_PS5_Trainer_Downloader_Mac_Intel.dmg
+            GDJ_Mac_Downloader/GDJ_PS5_Trainer_Downloader_Mac_Intel.zip
+
+  publish-release:
+    name: Publish macOS DMG/ZIP to GitHub Releases
+    needs: [build-apple-silicon, build-intel]
+    if: ${{ always() && needs.build-apple-silicon.result == 'success' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish_release != 'false') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Built macOS Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_artifacts
+          merge-multiple: true
+
+      - name: Publish GitHub Release & Update downloader_mac_version.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          python3 - <<'PYEOF'
+          import base64
+          from datetime import datetime, timezone
+          import glob
+          import hashlib
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ["REPO_SLUG"]
+          token = os.environ["GH_TOKEN"]
+          api_base = f"https://api.github.com/repos/{repo}"
+
+          with open("GDJ_Mac_Downloader/gdj_trainer_downloader_mac.py", "r", encoding="utf-8") as f:
+              src = f.read()
+          m = re.search(r'^APP_VERSION\s*=\s*["\']([^"\']+)["\']', src, re.M)
+          version = m.group(1).strip() if m else "1.0"
+          tag_name = f"downloader-mac-v{version}"
+          release_title = f"GDJ PS5 Trainer Downloader for macOS v{version}"
+
+          def gh_req(method, url, payload=None, ctype="application/json"):
+              headers = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "GDJ-Mac-Downloader-CI/1.0",
+              }
+              data = None
+              if payload is not None:
+                  if isinstance(payload, (bytes, bytearray)):
+                      data = payload
+                      headers["Content-Type"] = ctype
+                      headers["Content-Length"] = str(len(data))
+                  else:
+                      data = json.dumps(payload).encode("utf-8")
+                      headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=180) as resp:
+                  raw = resp.read()
+                  return resp.status, json.loads(raw.decode("utf-8")) if raw else {}
+
+          files = sorted(glob.glob("release_artifacts/GDJ_PS5_Trainer_Downloader_Mac*"))
+          if not files:
+              raise SystemExit("빌드된 macOS 산출물을 찾지 못했습니다.")
+
+          checksum_lines = []
+          for fp in files:
+              h = hashlib.sha256()
+              with open(fp, "rb") as bf:
+                  for chunk in iter(lambda: bf.read(65536), b""):
+                      h.update(chunk)
+              sz = os.path.getsize(fp)
+              checksum_lines.append(f"- `{os.path.basename(fp)}` ({sz:,} bytes) — SHA-256: `{h.hexdigest()}`")
+
+          notes = (
+              f"## GDJ PS5 Trainer Downloader for macOS v{version}\n\n"
+              "Windows용 GDJ PS5 Trainer 다운로더와 **100% 동일한 기능**을 제공하는 macOS 전용 버전입니다.\n\n"
+              "### 주요 기능\n"
+              "- GitHub 트레이너 목록 실시간 연동 (신규 `NEW` 배지 상단 고정, 공식 게임 아이콘, 치트 제목 팝업)\n"
+              "- Mac 폴더 저장 위치 자동 기억 (`~/Downloads/GDJ_PS5_Trainers`) & Finder 바로 열기\n"
+              "- PS5 FTP 바로 전송 (`/data/etaHEN/cheats/mc4/` 자동 생성)\n"
+              "- 꿀딴지(GDJ) `PS5_Trainer.elf` 페이로드 내장 (하단 배너 클릭 시 즉시 저장)\n"
+              "- macOS 앱(`.app` / `.dmg`) GitHub 자동 업데이트 지원\n\n"
+              "### 다운로드 안내\n"
+              "- **Apple Silicon 맥 (M1 / M2 / M3 / M4)**: `GDJ_PS5_Trainer_Downloader_Mac.dmg` 다운로드\n"
+              "- **Intel 맥**: `GDJ_PS5_Trainer_Downloader_Mac_Intel.dmg` 다운로드 (첨부된 경우)\n\n"
+              "### 최초 실행 시 보안 경고 해제 방법 (macOS Gatekeeper)\n"
+              "1. DMG를 열고 `GDJ_PS5_Trainer_Downloader.app`을 `Applications`(응용 프로그램)로 드래그하세요.\n"
+              "2. *\"확인되지 않은 개발자\"* 또는 *\"손상된 앱\"* 안내가 뜨면 DMG 안의 `3_맥_실행차단_해제(최초1회).command`를 우클릭 → **열기** 하거나 터미널에서 아래 명령어를 실행하세요:\n"
+              "   ```bash\n"
+              "   xattr -cr /Applications/GDJ_PS5_Trainer_Downloader.app\n"
+              "   ```\n\n"
+              "### 파일 무결성 (SHA-256)\n"
+              + "\n".join(checksum_lines)
+              + "\n"
+          )
+
+          try:
+              _, rel = gh_req("GET", f"{api_base}/releases/tags/{tag_name}")
+              _, rel = gh_req(
+                  "PATCH",
+                  f"{api_base}/releases/{rel['id']}",
+                  payload={
+                      "tag_name": tag_name,
+                      "target_commitish": "main",
+                      "name": release_title,
+                      "body": notes,
+                      "draft": False,
+                      "prerelease": False,
+                  },
+              )
+          except urllib.error.HTTPError as e:
+              if e.code != 404:
+                  raise
+              _, rel = gh_req(
+                  "POST",
+                  f"{api_base}/releases",
+                  payload={
+                      "tag_name": tag_name,
+                      "target_commitish": "main",
+                      "name": release_title,
+                      "body": notes,
+                      "draft": False,
+                      "prerelease": False,
+                  },
+              )
+
+          existing_assets = {a["name"]: a["id"] for a in rel.get("assets", [])}
+          upload_base = rel["upload_url"].split("{", 1)[0]
+          uploaded_urls = {}
+
+          for fp in files:
+              aname = os.path.basename(fp)
+              if aname in existing_assets:
+                  gh_req("DELETE", f"{api_base}/releases/assets/{existing_assets[aname]}")
+              up_url = f"{upload_base}?name={urllib.parse.quote(aname)}"
+              with open(fp, "rb") as bf:
+                  raw_bytes = bf.read()
+              _, aresp = gh_req("POST", up_url, payload=raw_bytes, ctype="application/octet-stream")
+              uploaded_urls[aname] = aresp.get("browser_download_url", "")
+              print(f"[Uploaded] {aname} -> {uploaded_urls[aname]}")
+
+          ver_file = "downloader_mac_version.json"
+          mac_ver_meta = {
+              "version": version,
+              "tag": tag_name,
+              "asset_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
+              "download_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac.dmg", ""),
+              "dmg_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
+              "dmg_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac.dmg", ""),
+              "zip_name": "GDJ_PS5_Trainer_Downloader_Mac.zip",
+              "zip_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac.zip", ""),
+              "intel_dmg_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac_Intel.dmg", ""),
+              "intel_zip_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac_Intel.zip", ""),
+              "release_url": rel.get("html_url", ""),
+              "notes": f"GDJ PS5 Trainer Downloader for macOS v{version}",
+              "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          }
+
+          existing_sha = None
+          try:
+              _, cur_info = gh_req("GET", f"{api_base}/contents/{ver_file}?ref=main")
+              existing_sha = cur_info.get("sha")
+          except urllib.error.HTTPError:
+              pass
+
+          put_body = {
+              "message": f"Release macOS Downloader v{version} [skip ci]",
+              "content": base64.b64encode(json.dumps(mac_ver_meta, indent=2, ensure_ascii=False).encode("utf-8")).decode("ascii"),
+              "branch": "main",
+          }
+          if existing_sha:
+              put_body["sha"] = existing_sha
+          gh_req("PUT", f"{api_base}/contents/{ver_file}", payload=put_body)
+          print(f"[Done] Published {release_title}: {rel.get('html_url', '')}")
+          PYEOF
