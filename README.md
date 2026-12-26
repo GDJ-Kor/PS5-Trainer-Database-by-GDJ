@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-204 trainer files · 1929 cheats · by GDJ
-트레이너 파일 204개 · 항목 1929개 · 제작 GDJ
+205 trainer files · 1943 cheats · by GDJ
+트레이너 파일 205개 · 항목 1943개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -97,6 +97,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Tormented Souls 2 | Tormented Souls 2 (토멘티드 소울즈 2) | PPSA17322 | 01.006.000 | 3 | [PPSA17322_01.006.000.mc4](mc4/PPSA17322_01.006.000.mc4) |
 | Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.400.000 | 7 | [PPSA17599_01.400.000.mc4](mc4/PPSA17599_01.400.000.mc4) |
 | Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.500.300 | 14 | [PPSA17599_01.500.300.mc4](mc4/PPSA17599_01.500.300.mc4) |
+| Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.500.600 | 14 | [PPSA17599_01.500.600.mc4](mc4/PPSA17599_01.500.600.mc4) |
 | Horizon Forbidden West | 호라이즌 포비든 웨스트 컴플리트 에디션 | PPSA17905 | 01.030.000 | 10 | [PPSA17905_01.030.000.mc4](mc4/PPSA17905_01.030.000.mc4) |
 | Metal Gear Solid 4: Guns of the Patriots | 메탈 기어 솔리드 4 건즈 오브 더 패트리어트 | PPSA18194 | 01.004.003 | 6 | [PPSA18194_01.004.003.mc4](mc4/PPSA18194_01.004.003.mc4) |
 | Dead Rising Deluxe Remaster | 데드 라이징 디럭스 리마스터 | PPSA18259 | 01.000.000 | 8 | [PPSA18259_01.000.000.mc4](mc4/PPSA18259_01.000.000.mc4) |
