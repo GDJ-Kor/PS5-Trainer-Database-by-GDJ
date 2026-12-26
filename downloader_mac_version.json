@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "tag": "downloader-mac-v1.0",
+  "asset_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
+  "download_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/download/downloader-mac-v1.0/GDJ_PS5_Trainer_Downloader_Mac.dmg",
+  "dmg_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
+  "dmg_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/download/downloader-mac-v1.0/GDJ_PS5_Trainer_Downloader_Mac.dmg",
+  "zip_name": "GDJ_PS5_Trainer_Downloader_Mac.zip",
+  "zip_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/download/downloader-mac-v1.0/GDJ_PS5_Trainer_Downloader_Mac.zip",
+  "intel_dmg_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/download/downloader-mac-v1.0/GDJ_PS5_Trainer_Downloader_Mac_Intel.dmg",
+  "intel_zip_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/download/downloader-mac-v1.0/GDJ_PS5_Trainer_Downloader_Mac_Intel.zip",
+  "release_url": "https://github.com/GDJ-Kor/PS5-Trainer-Database-by-GDJ/releases/tag/downloader-mac-v1.0",
+  "notes": "GDJ PS5 Trainer Downloader for macOS v1.0",
+  "updated_at": "2026-12-26T05:25:01Z"
+}
