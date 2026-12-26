@@ -20,7 +20,9 @@ permissions:
 jobs:
   build-apple-silicon:
     name: Build macOS Downloader (Apple Silicon arm64)
-    runs-on: macos-latest
+    runs-on: macos-15
+    timeout-minutes: 12
+    continue-on-error: true
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -80,7 +82,7 @@ jobs:
   publish-release:
     name: Publish macOS DMG/ZIP to GitHub Releases
     needs: [build-apple-silicon, build-intel]
-    if: ${{ always() && needs.build-apple-silicon.result == 'success' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish_release != 'false') }}
+    if: ${{ always() && (needs.build-apple-silicon.result == 'success' || needs.build-intel.result == 'success') && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish_release != 'false') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -222,11 +224,12 @@ jobs:
               print(f"[Uploaded] {aname} -> {uploaded_urls[aname]}")
 
           ver_file = "downloader_mac_version.json"
+          primary_dmg_name = "GDJ_PS5_Trainer_Downloader_Mac.dmg" if "GDJ_PS5_Trainer_Downloader_Mac.dmg" in uploaded_urls else "GDJ_PS5_Trainer_Downloader_Mac_Intel.dmg"
           mac_ver_meta = {
               "version": version,
               "tag": tag_name,
-              "asset_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
-              "download_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac.dmg", ""),
+              "asset_name": primary_dmg_name,
+              "download_url": uploaded_urls.get(primary_dmg_name, ""),
               "dmg_name": "GDJ_PS5_Trainer_Downloader_Mac.dmg",
               "dmg_url": uploaded_urls.get("GDJ_PS5_Trainer_Downloader_Mac.dmg", ""),
               "zip_name": "GDJ_PS5_Trainer_Downloader_Mac.zip",
