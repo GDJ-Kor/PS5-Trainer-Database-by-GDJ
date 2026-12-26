@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T02:59:17Z",
+  "updated_at": "2026-12-26T03:20:25Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4153,6 +4153,26 @@
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
       "uploaded_at": "2026-12-25T02:59:17Z"
+    },
+    "PPSA20662_01.002.001.mc4": {
+      "filename": "PPSA20662_01.002.001.mc4",
+      "title_id": "PPSA20662",
+      "version": "01.002.001",
+      "game_en": "MIO: Memories In Orbit",
+      "game_ko": "MIO: Memories in Orbit",
+      "cheats": "9",
+      "cheat_titles": [
+        "Infinite HP || 체력 무한",
+        "Continuous Jump || 연속 점프",
+        "Ability Gauge Always Full || 기술 게이지 최대 유지",
+        "Free Modifier Slots || 모디파이어 슬롯 비용 0",
+        "Unlock All Trophies || 트로피 일괄 획득",
+        "Liquid Nacre Max || 액체 나크르 최대",
+        "Crystallised Nacre Max || 결정 나크르 최대",
+        "Old Core Max || 오래된 코어 최대",
+        "One-Hit Kill || 한 방 처치"
+      ],
+      "uploaded_at": "2026-12-26T03:20:25Z"
     }
   }
 }
