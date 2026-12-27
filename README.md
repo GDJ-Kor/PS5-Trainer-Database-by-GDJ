@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-205 trainer files · 1943 cheats · by GDJ
-트레이너 파일 205개 · 항목 1943개 · 제작 GDJ
+209 trainer files · 1997 cheats · by GDJ
+트레이너 파일 209개 · 항목 1997개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -98,6 +98,8 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.400.000 | 7 | [PPSA17599_01.400.000.mc4](mc4/PPSA17599_01.400.000.mc4) |
 | Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.500.300 | 14 | [PPSA17599_01.500.300.mc4](mc4/PPSA17599_01.500.300.mc4) |
 | Clair Obscur Expedition 33 | 클레르 옵스퀴르: 33 원정대 | PPSA17599 | 01.500.600 | 14 | [PPSA17599_01.500.600.mc4](mc4/PPSA17599_01.500.600.mc4) |
+| : The Legend of Heroes: Trails of Cold Steel III | 섬의 궤적 III | PPSA17672 | 01.001.000 | 7 | [PPSA17672_01.001.000.mc4](mc4/PPSA17672_01.001.000.mc4) |
+| : The Legend of Heroes: Trails of Cold Steel IV | 섬의 궤적 IV | PPSA17675 | 01.001.000 | 7 | [PPSA17675_01.001.000.mc4](mc4/PPSA17675_01.001.000.mc4) |
 | Horizon Forbidden West | 호라이즌 포비든 웨스트 컴플리트 에디션 | PPSA17905 | 01.030.000 | 10 | [PPSA17905_01.030.000.mc4](mc4/PPSA17905_01.030.000.mc4) |
 | Metal Gear Solid 4: Guns of the Patriots | 메탈 기어 솔리드 4 건즈 오브 더 패트리어트 | PPSA18194 | 01.004.003 | 6 | [PPSA18194_01.004.003.mc4](mc4/PPSA18194_01.004.003.mc4) |
 | Dead Rising Deluxe Remaster | 데드 라이징 디럭스 리마스터 | PPSA18259 | 01.000.000 | 8 | [PPSA18259_01.000.000.mc4](mc4/PPSA18259_01.000.000.mc4) |
@@ -109,6 +111,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Kong: Survivor Instinct | 콩: 서바이버 인스팅트 | PPSA20289 | 02.000.000 | 7 | [PPSA20289_02.000.000.xml](mc4/PPSA20289_02.000.000.xml) |
 | Assassins Creed Shadows | 어쌔신 크리드 섀도우스 | PPSA20396 | 01.019.076 | 6 | [PPSA20396_01.019.076.mc4](mc4/PPSA20396_01.019.076.mc4) |
 | Assassins Creed Shadows | 어쌔신 크리드 섀도우스 | PPSA20397 | 01.019.076 | 6 | [PPSA20397_01.019.076.mc4](mc4/PPSA20397_01.019.076.mc4) |
+| Assassins Creed Shadows | 어쌔신 크리드 섀도우스 | PPSA20397 | 01.023.086 | 11 | [PPSA20397_01.023.086.mc4](mc4/PPSA20397_01.023.086.mc4) |
 | Another Crabs Treasure | Another Crab's Treasure | PPSA20423 | 02.000.000 | 7 | [PPSA20423_02.000.000.mc4](mc4/PPSA20423_02.000.000.mc4) |
 | The First Berserker Khazan | 퍼스트 버서커 카잔 | PPSA20447 | 01.000.020 | 11 | [PPSA20447_01.000.020.mc4](mc4/PPSA20447_01.000.020.mc4) |
 | The First Berserker: Khazan | 퍼스트 버서커 카잔 | PPSA20447 | 01.021.003 | 15 | [PPSA20447_01.021.003.mc4](mc4/PPSA20447_01.021.003.mc4) |
@@ -144,7 +147,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | ACE COMBAT 8 | 에이스 컴뱃 8 | PPSA24913 | 01.001.001 | 5 | [PPSA24913_01.001.001.mc4](mc4/PPSA24913_01.001.001.mc4) |
 | ACE COMBAT 8 | 에이스 컴뱃 8 | PPSA24913 | 01.001.002 | 6 | [PPSA24913_01.001.002.mc4](mc4/PPSA24913_01.001.002.mc4) |
 | Super Robot Wars Y | 슈퍼로봇대전 Y | PPSA25217 | 01.004.000 | 9 | [PPSA25217_01.004.000.mc4](mc4/PPSA25217_01.004.000.mc4) |
-| Ninja Gaiden 4 | NINJA GAIDEN 4 | PPSA25258 | 01.004.000 | 6 | [PPSA25258_01.004.000.mc4](mc4/PPSA25258_01.004.000.mc4) |
+| Ninja Gaiden 4 | NINJA GAIDEN 4 | PPSA25258 | 01.004.000 | 24 | [PPSA25258_01.004.000.mc4](mc4/PPSA25258_01.004.000.mc4) |
 | Crimson Desert | 붉은사막 | PPSA25286 | 01.000.151 | 5 | [PPSA25286_01.000.151.mc4](mc4/PPSA25286_01.000.151.mc4) |
 | Crimson Desert | 붉은사막 | PPSA25286 | 01.000.568 | 10 | [PPSA25286_01.000.568.mc4](mc4/PPSA25286_01.000.568.mc4) |
 | Demon Slayer: The Hinokami Chronicles 2 | 귀멸의 칼날 히노카미 혈풍담 2 | PPSA25428 | 01.007.000 | 15 | [PPSA25428_01.007.000.mc4](mc4/PPSA25428_01.007.000.mc4) |
@@ -180,7 +183,8 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Dynasty Warriors 3 Remaster | 진·삼국무쌍 3 리마스터 | PPSA32935 | 01.001.000 | 7 | [PPSA32935_01.001.000.mc4](mc4/PPSA32935_01.001.000.mc4) |
 | EA SPORTS FC 27 | EA SPORTS FC 27 | PPSA34015 | 01.000.005 | 1 | [PPSA34015_01.000.005.mc4](mc4/PPSA34015_01.000.005.mc4) |
 | Final Fantasy Resonance | 파이널 판타지 공명 | PPSA34140 | 01.000.001 | 14 | [PPSA34140_01.000.001.mc4](mc4/PPSA34140_01.000.001.mc4) |
-| Professional Baseball Spirits 2026 | 프로야구 스피리츠 2026 | PPSA34474 | 02.002.001 | 5 | [PPSA34474_02.002.001.mc4](mc4/PPSA34474_02.002.001.mc4) |
+| Professional Baseball Spirits 2026 | 프로야구 스피리츠 2026 | PPSA34474 | 02.002.000 | 8 | [PPSA34474_02.002.000.mc4](mc4/PPSA34474_02.002.000.mc4) |
+| Professional Baseball Spirits 2026 | 프로야구 스피리츠 2026 | PPSA34474 | 02.002.001 | 8 | [PPSA34474_02.002.001.mc4](mc4/PPSA34474_02.002.001.mc4) |
 | Call of Duty: Black Ops | 콜 오브 듀티 : 블랙 옵스 | PPSA34501 | 01.008.000 | 7 | [PPSA34501_01.008.000.mc4](mc4/PPSA34501_01.008.000.mc4) |
 | Call of Duty: Black Ops II | 콜 오브 듀티 블랙 옵스 II | PPSA34502 | 01.010.000 | 8 | [PPSA34502_01.010.000.mc4](mc4/PPSA34502_01.010.000.mc4) |
 | Control Resonant | 컨트롤 레조넌트 | PPSA34547 | 01.300.300 | 11 | [PPSA34547_01.300.300.mc4](mc4/PPSA34547_01.300.300.mc4) |
