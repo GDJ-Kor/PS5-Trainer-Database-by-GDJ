@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T23:47:26Z",
+  "updated_at": "2026-12-27T16:26:37Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -1271,15 +1271,18 @@
       "version": "02.002.001",
       "game_en": "Professional Baseball Spirits 2026",
       "game_ko": "프로야구 스피리츠 2026",
-      "cheats": "5",
+      "cheats": "8",
       "cheat_titles": [
         "All Trophies || 트로피 일괄 획득",
         "Max VP || VP 최대 유지",
         "99 Infinite Consumables || 보유 소모품 99개·소비 없음",
         "Max Record Points || 전적 포인트 MAX",
-        "Max School Reputation || 학교 평판 최고"
+        "Max School Reputation || 학교 평판 최고",
+        "Home Run || 홈런",
+        "Always Strike || 무조건 스트라이크",
+        "Single || 1루타"
       ],
-      "uploaded_at": "2026-12-20T08:13:08Z"
+      "uploaded_at": "2026-12-27T16:26:37Z"
     },
     "PPSA34501_01.008.000.mc4": {
       "filename": "PPSA34501_01.008.000.mc4",
@@ -3474,16 +3477,34 @@
       "version": "01.004.000",
       "game_en": "Ninja Gaiden 4",
       "game_ko": "NINJA GAIDEN 4",
-      "cheats": "6",
+      "cheats": "24",
       "cheat_titles": [
-        "피격 무효",
-        "한 방 처치",
-        "체력 무한",
-        "스태미나 무한",
-        "아이템 최대 (사용 시)",
-        "소지금 최대 (획득 시)"
+        "Untouchable || 피격 무효",
+        "One-Hit Kill || 한 방 처치",
+        "Infinite Health || 체력 무한",
+        "Infinite Stamina || 스태미나 무한",
+        "Items 999,999 || 아이템 999,999",
+        "Coins 999,999 || 소지금 999,999",
+        "Last Stand || 체력 1 유지",
+        "Invincibility || 무적",
+        "Damage x4 || 공격력 4배",
+        "Half Damage || 받는 피해 절반",
+        "Infinite Blood Gauge || 혈액 게이지 무한",
+        "Instant Over Flow || 오버플로 게이지 충전",
+        "Keep Items || 소모품 유지",
+        "Keep Coins || 상점 비용 유지",
+        "Coin Gain x5 || 소지금 획득 5배",
+        "No Enemy Guard || 적 방어 금지",
+        "No Red Attacks || 적 붉은 공격 금지",
+        "Stealth || 적 탐지 차단",
+        "Enemy Standby || 적 행동 정지",
+        "Fall Glide || 낙하 활공",
+        "Hide HUD || HUD 숨김",
+        "Photo Mode || 포토 모드 허용",
+        "No Blood Filter || 혈흔 필터 끄기",
+        "All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-20T15:56:23Z"
+      "uploaded_at": "2026-12-27T16:26:37Z"
     },
     "PPSA25286_01.000.151.mc4": {
       "filename": "PPSA25286_01.000.151.mc4",
@@ -4197,7 +4218,84 @@
         "Auto Defense and QTE || 자동 판정",
         "All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-26T23:47:26Z"
+      "uploaded_at": "2026-12-27T16:26:37Z"
+    },
+    "PPSA17672_01.001.000.mc4": {
+      "filename": "PPSA17672_01.001.000.mc4",
+      "title_id": "PPSA17672",
+      "version": "01.001.000",
+      "game_en": ": The Legend of Heroes: Trails of Cold Steel III",
+      "game_ko": "섬의 궤적 III",
+      "cheats": "7",
+      "cheat_titles": [
+        "Invincibility || 무적",
+        "One-Hit Kill || 한 방 처치",
+        "Infinite EP || EP 무한",
+        "Infinite CP || CP 무한",
+        "Max Mira || 미라 최대",
+        "Max Sepith || 세피스 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-27T16:26:37Z"
+    },
+    "PPSA17675_01.001.000.mc4": {
+      "filename": "PPSA17675_01.001.000.mc4",
+      "title_id": "PPSA17675",
+      "version": "01.001.000",
+      "game_en": ": The Legend of Heroes: Trails of Cold Steel IV",
+      "game_ko": "섬의 궤적 IV",
+      "cheats": "7",
+      "cheat_titles": [
+        "Invincibility || 무적",
+        "One-Hit Kill || 한 방 처치",
+        "Infinite EP || EP 무한",
+        "Infinite CP || CP 무한",
+        "Max Mira || 미라 최대",
+        "Max Sepith || 세피스 최대",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-27T16:26:37Z"
+    },
+    "PPSA20397_01.023.086.mc4": {
+      "filename": "PPSA20397_01.023.086.mc4",
+      "title_id": "PPSA20397",
+      "version": "01.023.086",
+      "game_en": "Assassins Creed Shadows",
+      "game_ko": "어쌔신 크리드 섀도우스",
+      "cheats": "11",
+      "cheat_titles": [
+        "Untouchable || 피격 무효",
+        "One-Hit Kill || 한 방 처치",
+        "Infinite Health || 체력 무한",
+        "Infinite Adrenaline || 아드레날린 무한",
+        "Infinite Consumables || 소모품 무한",
+        "Mastery Points || 숙련 포인트",
+        "Infinite Scouts || 정찰 무한",
+        "Infinite Oxygen || 산소 무한",
+        "All Trophies || 트로피 일괄 획득",
+        "Auto Parry + Dodge || 자동 패링·회피",
+        "No Skill Cooldown || 기술 쿨타임 제거"
+      ],
+      "uploaded_at": "2026-12-27T16:26:37Z"
+    },
+    "PPSA34474_02.002.000.mc4": {
+      "filename": "PPSA34474_02.002.000.mc4",
+      "title_id": "PPSA34474",
+      "version": "02.002.000",
+      "game_en": "Professional Baseball Spirits 2026",
+      "game_ko": "프로야구 스피리츠 2026",
+      "cheats": "8",
+      "cheat_titles": [
+        "All Trophies || 트로피 일괄 획득",
+        "Max VP || VP 최대 유지",
+        "99 Infinite Consumables || 보유 소모품 99개·소비 없음",
+        "Max Record Points || 전적 포인트 MAX",
+        "Max School Reputation || 학교 평판 최고",
+        "Home Run || 홈런",
+        "Always Strike || 무조건 스트라이크",
+        "Single || 1루타"
+      ],
+      "uploaded_at": "2026-12-27T16:26:37Z"
     }
   }
 }
