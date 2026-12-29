@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T16:26:37Z",
+  "updated_at": "2026-12-29T01:39:35Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4296,6 +4296,35 @@
         "Single || 1루타"
       ],
       "uploaded_at": "2026-12-27T16:26:37Z"
+    },
+    "PPSA04021_05.000.600.mc4": {
+      "filename": "PPSA04021_05.000.600.mc4",
+      "title_id": "PPSA04021",
+      "version": "05.000.600",
+      "game_en": "The Witcher 3: Wild Hunt - Remastered",
+      "game_ko": "-",
+      "cheats": "18",
+      "cheat_titles": [
+        "Infinite Health || 체력 무한",
+        "Infinite Stamina || 기력 무한",
+        "Infinite Durability || 내구도 무한",
+        "Zero Weight || 소지 무게 0",
+        "Max Money || 돈 MAX",
+        "Max Skill Points || 스킬 포인트 최대",
+        "XP x3 || 경험치 3배 획득",
+        "Craft Without Materials || 재료 없이 제작",
+        "Keep Item Stacks || 아이템 수량 유지",
+        "Infinite Potions and Bombs || 포션·폭탄 무한",
+        "Infinite Adrenaline || 아드레날린 무한",
+        "Zero Toxicity || 독성 0",
+        "One Hit Kill || 일격 처치",
+        "Infinite Breath || 산소 무한",
+        "Infinite Horse Stamina || 말 기력 무한",
+        "Game Speed x2 || 게임 속도 2배",
+        "Freeze Time || 시각 고정",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-29T01:39:35Z"
     }
   }
 }
