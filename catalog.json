@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T01:39:35Z",
+  "updated_at": "2026-12-29T01:40:07Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4302,7 +4302,7 @@
       "title_id": "PPSA04021",
       "version": "05.000.600",
       "game_en": "The Witcher 3: Wild Hunt - Remastered",
-      "game_ko": "-",
+      "game_ko": "위쳐 3 와일드 헌터 - 리마스터",
       "cheats": "18",
       "cheat_titles": [
         "Infinite Health || 체력 무한",
@@ -4324,7 +4324,7 @@
         "Freeze Time || 시각 고정",
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-29T01:39:35Z"
+      "uploaded_at": "2026-12-29T01:40:07Z"
     }
   }
 }
