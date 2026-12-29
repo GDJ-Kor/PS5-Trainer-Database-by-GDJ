@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T16:46:57Z",
+  "updated_at": "2026-12-29T16:48:55Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4330,8 +4330,8 @@
       "filename": "PPSA25406_01.002.000.mc4",
       "title_id": "PPSA25406",
       "version": "01.002.000",
-      "game_en": "Attack on Titan 3 Deluxe Edition",
-      "game_ko": "진격의거인３ Digital Deluxe Edition 업그레이드 팩",
+      "game_en": "Attack on Titan 3",
+      "game_ko": "진격의거인３",
       "cheats": "12",
       "cheat_titles": [
         "Max Funds || 자금 최대",
@@ -4347,7 +4347,7 @@
         "Freeze Mission Timer || 임무 시간 정지",
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
-      "uploaded_at": "2026-12-29T16:46:57Z"
+      "uploaded_at": "2026-12-29T16:48:55Z"
     }
   }
 }
