@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T01:40:07Z",
+  "updated_at": "2026-12-29T16:46:57Z",
   "items": {
     "PPSA36167_01.002.000.mc4": {
       "filename": "PPSA36167_01.002.000.mc4",
@@ -4325,6 +4325,29 @@
         "Unlock All Trophies || 트로피 일괄 획득"
       ],
       "uploaded_at": "2026-12-29T01:40:07Z"
+    },
+    "PPSA25406_01.002.000.mc4": {
+      "filename": "PPSA25406_01.002.000.mc4",
+      "title_id": "PPSA25406",
+      "version": "01.002.000",
+      "game_en": "Attack on Titan 3 Deluxe Edition",
+      "game_ko": "진격의거인３ Digital Deluxe Edition 업그레이드 팩",
+      "cheats": "12",
+      "cheat_titles": [
+        "Max Funds || 자금 최대",
+        "Max Materials || 재료 최대",
+        "Keep Funds || 자금 차감 방지",
+        "Keep Crafting Materials || 제작 재료 소모 방지",
+        "Training Points 999 || 훈련 포인트 999",
+        "Max Skill Capacity || 기능 용량 최대",
+        "God Mode || 무적",
+        "One-Hit Kill || 한방킬",
+        "Max ODM Gas || 가스 게이지 최대",
+        "Max Blade Durability || 칼날 내구도 최대",
+        "Freeze Mission Timer || 임무 시간 정지",
+        "Unlock All Trophies || 트로피 일괄 획득"
+      ],
+      "uploaded_at": "2026-12-29T16:46:57Z"
     }
   }
 }
