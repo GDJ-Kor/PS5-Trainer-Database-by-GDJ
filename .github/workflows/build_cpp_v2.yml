@@ -39,13 +39,17 @@ jobs:
           if (Test-Path "GDJ_Trainer_Tools\uploader_icon.ico") {
             Copy-Item "GDJ_Trainer_Tools\uploader_icon.ico" "GDJ_CPP_V2\win_uploader\uploader_icon.ico" -Force
           }
-          if (Test-Path "PS5_Trainer.elf") {
-            Copy-Item "PS5_Trainer.elf" "GDJ_CPP_V2\win_downloader\PS5_Trainer.elf" -Force
+          if (Test-Path "GDJ_CPP_V2\win_downloader\GDJ_PS5_Trainer_V3.1.elf") {
+            Write-Host "Using GDJ_CPP_V2\win_downloader\GDJ_PS5_Trainer_V3.1.elf"
+          } elseif (Test-Path "GDJ_PS5_Trainer_V3.1.elf") {
+            Copy-Item "GDJ_PS5_Trainer_V3.1.elf" "GDJ_CPP_V2\win_downloader\GDJ_PS5_Trainer_V3.1.elf" -Force
+          } elseif (Test-Path "PS5_Trainer.elf") {
+            Copy-Item "PS5_Trainer.elf" "GDJ_CPP_V2\win_downloader\GDJ_PS5_Trainer_V3.1.elf" -Force
           } else {
             try {
-              Invoke-WebRequest -Uri "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" -OutFile "GDJ_CPP_V2\win_downloader\PS5_Trainer.elf" -UseBasicParsing
+              Invoke-WebRequest -Uri "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v3.1/GDJ_PS5_Trainer_V3.1.elf" -OutFile "GDJ_CPP_V2\win_downloader\GDJ_PS5_Trainer_V3.1.elf" -UseBasicParsing
             } catch {
-              Write-Warning "PS5_Trainer.elf not found; building with online download fallback."
+              Write-Warning "GDJ_PS5_Trainer_V3.1.elf not found; building with online download fallback."
             }
           }
 
@@ -55,12 +59,12 @@ jobs:
           cd GDJ_CPP_V2\win_downloader
           set RC_FLAGS=/nologo
           if exist downloader_icon.ico set RC_FLAGS=%RC_FLAGS% /DHAVE_DL_ICON
-          if exist PS5_Trainer.elf set RC_FLAGS=%RC_FLAGS% /DHAVE_PAYLOAD_ELF
+          if exist GDJ_PS5_Trainer_V3.1.elf set RC_FLAGS=%RC_FLAGS% /DHAVE_PAYLOAD_ELF
           rc %RC_FLAGS% /fo resource.res resource.rc
           cl /nologo /std:c++20 /O2 /EHsc /utf-8 /W3 /DUNICODE /D_UNICODE ^
             main_win_downloader.cpp ..\common\mc4_parser.cpp ..\common\trainer_common.cpp ..\platform_win\platform_win.cpp ^
             resource.res /Fe:GDJ_PS5_Trainer_Downloader_V2.exe ^
-            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib gdiplus.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
+            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib uuid.lib gdiplus.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
 
       - name: Compile GDJ_PS5_Trainer_Uploader_V2.exe (MSVC C++20)
         shell: cmd
@@ -72,7 +76,7 @@ jobs:
           cl /nologo /std:c++20 /O2 /EHsc /utf-8 /W3 /DUNICODE /D_UNICODE ^
             main_win_uploader.cpp ..\common\mc4_parser.cpp ..\common\trainer_common.cpp ..\platform_win\platform_win.cpp ^
             resource.res /Fe:GDJ_PS5_Trainer_Uploader_V2.exe ^
-            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
+            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib uuid.lib gdiplus.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
 
       - name: Upload Windows V2.0 Artifacts
         uses: actions/upload-artifact@v4
@@ -97,7 +101,7 @@ jobs:
           mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources
 
           clang++ -std=c++20 -O2 -fobjc-arc -arch arm64 \
-            -framework Cocoa -framework Foundation \
+            -framework Cocoa -framework Foundation -framework QuartzCore \
             GDJ_CPP_V2/mac_downloader/main_mac_downloader.mm \
             GDJ_CPP_V2/common/mc4_parser.cpp \
             GDJ_CPP_V2/common/trainer_common.cpp \
@@ -107,11 +111,13 @@ jobs:
           if [ -f "GDJ_Mac_Downloader/downloader_icon.icns" ]; then
             cp "GDJ_Mac_Downloader/downloader_icon.icns" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/downloader_icon.icns"
           fi
-          if [ -f "PS5_Trainer.elf" ]; then
-            cp "PS5_Trainer.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf"
+          if [ -f "GDJ_CPP_V2/win_downloader/GDJ_PS5_Trainer_V3.1.elf" ]; then
+            cp "GDJ_CPP_V2/win_downloader/GDJ_PS5_Trainer_V3.1.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf"
+          elif [ -f "GDJ_PS5_Trainer_V3.1.elf" ]; then
+            cp "GDJ_PS5_Trainer_V3.1.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf"
           else
-            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf" \
-              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" || true
+            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf" \
+              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v3.1/GDJ_PS5_Trainer_V3.1.elf" || true
           fi
 
           cat > build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Info.plist <<'EOF'
@@ -168,7 +174,7 @@ jobs:
           mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources
 
           clang++ -std=c++20 -O2 -fobjc-arc -arch x86_64 \
-            -framework Cocoa -framework Foundation \
+            -framework Cocoa -framework Foundation -framework QuartzCore \
             GDJ_CPP_V2/mac_downloader/main_mac_downloader.mm \
             GDJ_CPP_V2/common/mc4_parser.cpp \
             GDJ_CPP_V2/common/trainer_common.cpp \
@@ -178,11 +184,13 @@ jobs:
           if [ -f "GDJ_Mac_Downloader/downloader_icon.icns" ]; then
             cp "GDJ_Mac_Downloader/downloader_icon.icns" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/downloader_icon.icns"
           fi
-          if [ -f "PS5_Trainer.elf" ]; then
-            cp "PS5_Trainer.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf"
+          if [ -f "GDJ_CPP_V2/win_downloader/GDJ_PS5_Trainer_V3.1.elf" ]; then
+            cp "GDJ_CPP_V2/win_downloader/GDJ_PS5_Trainer_V3.1.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf"
+          elif [ -f "GDJ_PS5_Trainer_V3.1.elf" ]; then
+            cp "GDJ_PS5_Trainer_V3.1.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf"
           else
-            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf" \
-              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" || true
+            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/GDJ_PS5_Trainer_V3.1.elf" \
+              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v3.1/GDJ_PS5_Trainer_V3.1.elf" || true
           fi
 
           cat > build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Info.plist <<'EOF'
@@ -322,7 +330,7 @@ jobs:
           now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
           # 1. Windows Downloader V2.0
-          win_dl = [p for p in glob.glob("release_artifacts/*Downloader_V2.exe") if os.path.isfile(p)]
+          win_dl = [p for p in glob.glob("release_artifacts/**/*Downloader_V2.exe", recursive=True) if os.path.isfile(p)]
           if win_dl:
               rel, urls = upsert_release(
                   "downloader-v2.0",
@@ -344,7 +352,7 @@ jobs:
               }, "Release Downloader V2.0 [skip ci]")
 
           # 2. Windows Uploader V2.0
-          win_up = [p for p in glob.glob("release_artifacts/*Uploader_V2.exe") if os.path.isfile(p)]
+          win_up = [p for p in glob.glob("release_artifacts/**/*Uploader_V2.exe", recursive=True) if os.path.isfile(p)]
           if win_up:
               upsert_release(
                   "uploader-v2.0",
@@ -355,7 +363,7 @@ jobs:
               )
 
           # 3. macOS Downloader V2.0
-          mac_assets = sorted(glob.glob("release_artifacts/*Mac_V2*"))
+          mac_assets = sorted(p for p in glob.glob("release_artifacts/**/*Mac_V2*", recursive=True) if os.path.isfile(p))
           if mac_assets:
               rel, urls = upsert_release(
                   "downloader-mac-v2.0",
