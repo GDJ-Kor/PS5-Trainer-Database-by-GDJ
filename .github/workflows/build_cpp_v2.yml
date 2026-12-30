@@ -1,0 +1,383 @@
+name: Build & Release C++ V2.0 (Win Uploader/Downloader + macOS Downloader)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "빌드 완료 후 GitHub Releases에 자동 게시 (true/false)"
+        required: false
+        default: "true"
+  push:
+    branches:
+      - main
+    paths:
+      - "GDJ_CPP_V2/**"
+      - ".github/workflows/build_cpp_v2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-cpp:
+    name: Build Windows C++ V2.0 (Uploader & Downloader)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Prepare Icons & PS5_Trainer.elf Payload
+        shell: pwsh
+        run: |
+          if (Test-Path "GDJ_Trainer_Tools\downloader_icon.ico") {
+            Copy-Item "GDJ_Trainer_Tools\downloader_icon.ico" "GDJ_CPP_V2\win_downloader\downloader_icon.ico" -Force
+          }
+          if (Test-Path "GDJ_Trainer_Tools\uploader_icon.ico") {
+            Copy-Item "GDJ_Trainer_Tools\uploader_icon.ico" "GDJ_CPP_V2\win_uploader\uploader_icon.ico" -Force
+          }
+          if (Test-Path "PS5_Trainer.elf") {
+            Copy-Item "PS5_Trainer.elf" "GDJ_CPP_V2\win_downloader\PS5_Trainer.elf" -Force
+          } else {
+            try {
+              Invoke-WebRequest -Uri "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" -OutFile "GDJ_CPP_V2\win_downloader\PS5_Trainer.elf" -UseBasicParsing
+            } catch {
+              Write-Warning "PS5_Trainer.elf not found; building with online download fallback."
+            }
+          }
+
+      - name: Compile GDJ_PS5_Trainer_Downloader_V2.exe (MSVC C++20)
+        shell: cmd
+        run: |
+          cd GDJ_CPP_V2\win_downloader
+          set RC_FLAGS=/nologo
+          if exist downloader_icon.ico set RC_FLAGS=%RC_FLAGS% /DHAVE_DL_ICON
+          if exist PS5_Trainer.elf set RC_FLAGS=%RC_FLAGS% /DHAVE_PAYLOAD_ELF
+          rc %RC_FLAGS% /fo resource.res resource.rc
+          cl /nologo /std:c++20 /O2 /EHsc /utf-8 /W3 /DUNICODE /D_UNICODE ^
+            main_win_downloader.cpp ..\common\mc4_parser.cpp ..\common\trainer_common.cpp ..\platform_win\platform_win.cpp ^
+            resource.res /Fe:GDJ_PS5_Trainer_Downloader_V2.exe ^
+            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib gdiplus.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
+
+      - name: Compile GDJ_PS5_Trainer_Uploader_V2.exe (MSVC C++20)
+        shell: cmd
+        run: |
+          cd GDJ_CPP_V2\win_uploader
+          set RC_FLAGS=/nologo
+          if exist uploader_icon.ico set RC_FLAGS=%RC_FLAGS% /DHAVE_UP_ICON
+          rc %RC_FLAGS% /fo resource.res resource.rc
+          cl /nologo /std:c++20 /O2 /EHsc /utf-8 /W3 /DUNICODE /D_UNICODE ^
+            main_win_uploader.cpp ..\common\mc4_parser.cpp ..\common\trainer_common.cpp ..\platform_win\platform_win.cpp ^
+            resource.res /Fe:GDJ_PS5_Trainer_Uploader_V2.exe ^
+            /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib shell32.lib ole32.lib winhttp.lib ws2_32.lib dwmapi.lib comdlg32.lib
+
+      - name: Upload Windows V2.0 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-cpp-v2
+          path: |
+            GDJ_CPP_V2/win_downloader/GDJ_PS5_Trainer_Downloader_V2.exe
+            GDJ_CPP_V2/win_uploader/GDJ_PS5_Trainer_Uploader_V2.exe
+
+  build-macos-arm64:
+    name: Build macOS C++ V2.0 (Apple Silicon arm64)
+    runs-on: macos-15
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Compile & Package macOS App/DMG/ZIP (arm64)
+        run: |
+          mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/MacOS
+          mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources
+
+          clang++ -std=c++20 -O2 -fobjc-arc -arch arm64 \
+            -framework Cocoa -framework Foundation \
+            GDJ_CPP_V2/mac_downloader/main_mac_downloader.mm \
+            GDJ_CPP_V2/common/mc4_parser.cpp \
+            GDJ_CPP_V2/common/trainer_common.cpp \
+            GDJ_CPP_V2/platform_mac/platform_mac.mm \
+            -o build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/MacOS/GDJ_PS5_Trainer_Downloader
+
+          if [ -f "GDJ_Mac_Downloader/downloader_icon.icns" ]; then
+            cp "GDJ_Mac_Downloader/downloader_icon.icns" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/downloader_icon.icns"
+          fi
+          if [ -f "PS5_Trainer.elf" ]; then
+            cp "PS5_Trainer.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf"
+          else
+            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf" \
+              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" || true
+          fi
+
+          cat > build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>GDJ PS5 Trainer Downloader</string>
+            <key>CFBundleDisplayName</key><string>GDJ PS5 Trainer Downloader</string>
+            <key>CFBundleIdentifier</key><string>com.gdj.ps5trainer.downloader</string>
+            <key>CFBundleVersion</key><string>2.0</string>
+            <key>CFBundleShortVersionString</key><string>2.0</string>
+            <key>CFBundleExecutable</key><string>GDJ_PS5_Trainer_Downloader</string>
+            <key>CFBundleIconFile</key><string>downloader_icon.icns</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          xattr -cr build_mac/GDJ_PS5_Trainer_Downloader.app || true
+          codesign --force --deep --sign - build_mac/GDJ_PS5_Trainer_Downloader.app
+
+          ditto -c -k --sequesterRsrc --keepParent build_mac/GDJ_PS5_Trainer_Downloader.app GDJ_PS5_Trainer_Downloader_Mac_V2.zip
+          mkdir -p dmg_stage
+          cp -R build_mac/GDJ_PS5_Trainer_Downloader.app dmg_stage/
+          ln -s /Applications dmg_stage/Applications
+          if [ -f "GDJ_Mac_Downloader/3_맥_실행차단_해제(최초1회).command" ]; then
+            cp "GDJ_Mac_Downloader/3_맥_실행차단_해제(최초1회).command" dmg_stage/
+            chmod +x "dmg_stage/3_맥_실행차단_해제(최초1회).command"
+          fi
+          hdiutil create -volname "GDJ PS5 Trainer Downloader V2" -srcfolder dmg_stage -ov -format UDZO GDJ_PS5_Trainer_Downloader_Mac_V2.dmg
+
+      - name: Upload macOS arm64 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-cpp-v2-arm64
+          path: |
+            GDJ_PS5_Trainer_Downloader_Mac_V2.dmg
+            GDJ_PS5_Trainer_Downloader_Mac_V2.zip
+
+  build-macos-intel:
+    name: Build macOS C++ V2.0 (Intel x86_64)
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Compile & Package macOS App/DMG/ZIP (x86_64)
+        run: |
+          mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/MacOS
+          mkdir -p build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources
+
+          clang++ -std=c++20 -O2 -fobjc-arc -arch x86_64 \
+            -framework Cocoa -framework Foundation \
+            GDJ_CPP_V2/mac_downloader/main_mac_downloader.mm \
+            GDJ_CPP_V2/common/mc4_parser.cpp \
+            GDJ_CPP_V2/common/trainer_common.cpp \
+            GDJ_CPP_V2/platform_mac/platform_mac.mm \
+            -o build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/MacOS/GDJ_PS5_Trainer_Downloader
+
+          if [ -f "GDJ_Mac_Downloader/downloader_icon.icns" ]; then
+            cp "GDJ_Mac_Downloader/downloader_icon.icns" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/downloader_icon.icns"
+          fi
+          if [ -f "PS5_Trainer.elf" ]; then
+            cp "PS5_Trainer.elf" "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf"
+          else
+            curl -fL --retry 3 -o "build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Resources/PS5_Trainer.elf" \
+              "https://github.com/${{ github.repository }}/releases/download/ps5-trainer-v2.0/PS5_Trainer.elf" || true
+          fi
+
+          cat > build_mac/GDJ_PS5_Trainer_Downloader.app/Contents/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>GDJ PS5 Trainer Downloader</string>
+            <key>CFBundleDisplayName</key><string>GDJ PS5 Trainer Downloader</string>
+            <key>CFBundleIdentifier</key><string>com.gdj.ps5trainer.downloader</string>
+            <key>CFBundleVersion</key><string>2.0</string>
+            <key>CFBundleShortVersionString</key><string>2.0</string>
+            <key>CFBundleExecutable</key><string>GDJ_PS5_Trainer_Downloader</string>
+            <key>CFBundleIconFile</key><string>downloader_icon.icns</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          xattr -cr build_mac/GDJ_PS5_Trainer_Downloader.app || true
+          codesign --force --deep --sign - build_mac/GDJ_PS5_Trainer_Downloader.app
+
+          ditto -c -k --sequesterRsrc --keepParent build_mac/GDJ_PS5_Trainer_Downloader.app GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.zip
+          mkdir -p dmg_stage
+          cp -R build_mac/GDJ_PS5_Trainer_Downloader.app dmg_stage/
+          ln -s /Applications dmg_stage/Applications
+          if [ -f "GDJ_Mac_Downloader/3_맥_실행차단_해제(최초1회).command" ]; then
+            cp "GDJ_Mac_Downloader/3_맥_실행차단_해제(최초1회).command" dmg_stage/
+            chmod +x "dmg_stage/3_맥_실행차단_해제(최초1회).command"
+          fi
+          hdiutil create -volname "GDJ PS5 Trainer Downloader V2 Intel" -srcfolder dmg_stage -ov -format UDZO GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.dmg
+
+      - name: Upload macOS Intel Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-cpp-v2-intel
+          path: |
+            GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.dmg
+            GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.zip
+
+  publish-v2-releases:
+    name: Publish C++ V2.0 Binaries to GitHub Releases
+    needs: [build-windows-cpp, build-macos-arm64, build-macos-intel]
+    if: ${{ always() && (needs.build-windows-cpp.result == 'success' || needs.build-macos-arm64.result == 'success' || needs.build-macos-intel.result == 'success') && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish_release != 'false') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_artifacts
+          merge-multiple: true
+
+      - name: Publish Releases & Version Manifests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          python3 - <<'PYEOF'
+          import base64
+          from datetime import datetime, timezone
+          import glob
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ["REPO_SLUG"]
+          token = os.environ["GH_TOKEN"]
+          api_base = f"https://api.github.com/repos/{repo}"
+
+          def gh_req(method, url, payload=None, ctype="application/json"):
+              headers = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "GDJ-CPP-V2-CI/2.0",
+              }
+              data = None
+              if payload is not None:
+                  if isinstance(payload, (bytes, bytearray)):
+                      data = payload
+                      headers["Content-Type"] = ctype
+                      headers["Content-Length"] = str(len(data))
+                  else:
+                      data = json.dumps(payload).encode("utf-8")
+                      headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=180) as resp:
+                  raw = resp.read()
+                  return resp.status, json.loads(raw.decode("utf-8")) if raw else {}
+
+          def upsert_release(tag, title, body, asset_paths):
+              if not asset_paths:
+                  return None, {}
+              try:
+                  _, rel = gh_req("GET", f"{api_base}/releases/tags/{tag}")
+                  _, rel = gh_req("PATCH", f"{api_base}/releases/{rel['id']}", payload={
+                      "tag_name": tag, "target_commitish": "main", "name": title, "body": body, "draft": False, "prerelease": False
+                  })
+              except urllib.error.HTTPError as e:
+                  if e.code != 404:
+                      raise
+                  _, rel = gh_req("POST", f"{api_base}/releases", payload={
+                      "tag_name": tag, "target_commitish": "main", "name": title, "body": body, "draft": False, "prerelease": False
+                  })
+              existing = {a["name"]: a["id"] for a in rel.get("assets", [])}
+              up_base = rel["upload_url"].split("{", 1)[0]
+              urls = {}
+              for fp in asset_paths:
+                  aname = os.path.basename(fp)
+                  if aname in existing:
+                      gh_req("DELETE", f"{api_base}/releases/assets/{existing[aname]}")
+                  with open(fp, "rb") as bf:
+                      raw = bf.read()
+                  _, ar = gh_req("POST", f"{up_base}?name={urllib.parse.quote(aname)}", payload=raw, ctype="application/octet-stream")
+                  urls[aname] = ar.get("browser_download_url", "")
+                  print(f"[Uploaded] {tag} -> {aname}")
+              return rel, urls
+
+          def update_json_file(fname, obj, msg):
+              sha = None
+              try:
+                  _, cur = gh_req("GET", f"{api_base}/contents/{fname}?ref=main")
+                  sha = cur.get("sha")
+              except urllib.error.HTTPError:
+                  pass
+              body = {
+                  "message": msg,
+                  "content": base64.b64encode(json.dumps(obj, indent=2, ensure_ascii=False).encode("utf-8")).decode("ascii"),
+                  "branch": "main",
+              }
+              if sha:
+                  body["sha"] = sha
+              gh_req("PUT", f"{api_base}/contents/{fname}", payload=body)
+
+          now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          # 1. Windows Downloader V2.0
+          win_dl = [p for p in glob.glob("release_artifacts/*Downloader_V2.exe") if os.path.isfile(p)]
+          if win_dl:
+              rel, urls = upsert_release(
+                  "downloader-v2.0",
+                  "GDJ PS5 Trainer Downloader V2.0 (C++ Native)",
+                  "## GDJ PS5 Trainer Downloader V2.0 (순수 C++20 네이티브)\n\n"
+                  "- Python 런타임을 완전히 제거하고 Win32/GDI+/WinHTTP/Winsock2 순수 C++20으로 전면 재구축\n"
+                  "- 실행 속도 및 테이블 스크롤 대폭 향상, 기존 v1.0과 100% 동일한 기능 및 설정 호환\n",
+                  win_dl,
+              )
+              aname = os.path.basename(win_dl[0])
+              update_json_file("downloader_version.json", {
+                  "version": "2.0",
+                  "tag": "downloader-v2.0",
+                  "asset_name": aname,
+                  "download_url": urls.get(aname, ""),
+                  "release_url": rel.get("html_url", ""),
+                  "notes": "GDJ PS5 Trainer Downloader V2.0 (C++ Native)",
+                  "updated_at": now_iso,
+              }, "Release Downloader V2.0 [skip ci]")
+
+          # 2. Windows Uploader V2.0
+          win_up = [p for p in glob.glob("release_artifacts/*Uploader_V2.exe") if os.path.isfile(p)]
+          if win_up:
+              upsert_release(
+                  "uploader-v2.0",
+                  "GDJ PS5 Trainer Uploader V2.0 (C++ Native)",
+                  "## GDJ PS5 Trainer Uploader V2.0 (순수 C++20 네이티브)\n\n"
+                  "- Win32/WinHTTP 순수 C++20 전면 재구축 (드래그 앤 드롭, 자동 감시 폴더, GitHub 조회·삭제 100% 동일)\n",
+                  win_up,
+              )
+
+          # 3. macOS Downloader V2.0
+          mac_assets = sorted(glob.glob("release_artifacts/*Mac_V2*"))
+          if mac_assets:
+              rel, urls = upsert_release(
+                  "downloader-mac-v2.0",
+                  "GDJ PS5 Trainer Downloader for macOS V2.0 (C++ Native)",
+                  "## GDJ PS5 Trainer Downloader for macOS V2.0 (순수 Objective-C++ / Cocoa)\n\n"
+                  "- Python/Tkinter를 완전히 제거하고 macOS 네이티브 AppKit + C++20 코어로 전면 재구축\n",
+                  mac_assets,
+              )
+              primary_dmg = "GDJ_PS5_Trainer_Downloader_Mac_V2.dmg" if "GDJ_PS5_Trainer_Downloader_Mac_V2.dmg" in urls else "GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.dmg"
+              update_json_file("downloader_mac_version.json", {
+                  "version": "2.0",
+                  "tag": "downloader-mac-v2.0",
+                  "asset_name": primary_dmg,
+                  "download_url": urls.get(primary_dmg, ""),
+                  "dmg_name": "GDJ_PS5_Trainer_Downloader_Mac_V2.dmg",
+                  "dmg_url": urls.get("GDJ_PS5_Trainer_Downloader_Mac_V2.dmg", ""),
+                  "zip_name": "GDJ_PS5_Trainer_Downloader_Mac_V2.zip",
+                  "zip_url": urls.get("GDJ_PS5_Trainer_Downloader_Mac_V2.zip", ""),
+                  "intel_dmg_url": urls.get("GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.dmg", ""),
+                  "intel_zip_url": urls.get("GDJ_PS5_Trainer_Downloader_Mac_V2_Intel.zip", ""),
+                  "release_url": rel.get("html_url", ""),
+                  "notes": "GDJ PS5 Trainer Downloader for macOS V2.0 (C++ Native)",
+                  "updated_at": now_iso,
+              }, "Release macOS Downloader V2.0 [skip ci]")
+          PYEOF
