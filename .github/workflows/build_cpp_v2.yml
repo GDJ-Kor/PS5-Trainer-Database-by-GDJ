@@ -88,7 +88,7 @@ jobs:
 
   build-macos-arm64:
     name: Build macOS C++ V2.0 (Apple Silicon arm64)
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 12
     continue-on-error: true
     steps:
