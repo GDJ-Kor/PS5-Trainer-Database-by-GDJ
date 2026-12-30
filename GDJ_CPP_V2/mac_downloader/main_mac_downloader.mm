@@ -194,6 +194,7 @@ static std::string GetDefaultSaveDir() {
     std::atomic<bool> _isBusy;
     std::string _dataDir;
     std::string _configPath;
+    std::string _metaCachePath;
     std::string _iconCacheDir;
     NSMutableArray<CheatPopupController*>* _popups;
 }
@@ -220,6 +221,7 @@ static std::string GetDefaultSaveDir() {
     _isBusy = false;
     _dataDir = GetMacDataDir();
     _configPath = _dataDir + "/downloader_config.json";
+    _metaCachePath = _dataDir + "/metadata_cache.json";
     _iconCacheDir = _dataDir + "/icon_cache";
     _popups = [NSMutableArray array];
 
@@ -242,6 +244,7 @@ static std::string GetDefaultSaveDir() {
 
 - (void)windowWillClose:(NSNotification*)notification {
     [self saveConfig];
+    [self saveMetadataCache];
 }
 
 - (void)buildMenuBar {
@@ -638,13 +641,87 @@ static std::string GetDefaultSaveDir() {
     [self updateSelCount];
 }
 
+- (void)saveMetadataCache {
+    JsonValue root = JsonValue::object();
+    for (const auto& it : _catalog) {
+        if ((it.game_en.empty() || it.game_en == "-") &&
+            (it.game_ko.empty() || it.game_ko == "-") &&
+            (it.cheats.empty() || it.cheats == "-")) {
+            continue;
+        }
+        JsonValue m = JsonValue::object();
+        m["game_en"] = it.game_en;
+        m["game_ko"] = it.game_ko;
+        m["cheats"] = it.cheats;
+        if (!it.cheat_titles.empty()) {
+            JsonArray arr;
+            for (const auto& t : it.cheat_titles) arr.push_back(t);
+            m["cheat_titles"] = JsonValue(std::move(arr));
+        }
+        root[to_lower_copy(it.filename)] = std::move(m);
+    }
+    std::ofstream ofs(_metaCachePath, std::ios::binary);
+    if (ofs) {
+        std::string s = root.dump(-1);
+        ofs.write(s.data(), static_cast<std::streamsize>(s.size()));
+    }
+}
+
+- (void)startMissingMetadataEnrichment {
+    int gen = _renderGen.load();
+    std::vector<TrainerCatalogItem> missing;
+    for (const auto& it : _catalog) {
+        if ((it.game_en.empty() || it.game_en == "-") ||
+            (it.game_ko.empty() || it.game_ko == "-") ||
+            (it.cheats.empty() || it.cheats == "-")) {
+            missing.push_back(it);
+        }
+    }
+    if (missing.empty()) return;
+    [self appendLog:"[자동 보완] 누락된 " + std::to_string(missing.size()) + "개 항목의 게임명·치트 수를 자동 추출 중..."];
+    std::thread([self, missing, gen]() mutable {
+        int done = 0;
+        for (auto& copy : missing) {
+            if (gen != self->_renderGen.load()) return;
+            if (enrich_trainer_item_from_remote(copy)) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (gen != self->_renderGen.load()) return;
+                    for (auto& it : self->_catalog) {
+                        if (it.filename == copy.filename) {
+                            it.title_id = copy.title_id;
+                            it.version = copy.version;
+                            it.game_en = copy.game_en;
+                            it.game_ko = copy.game_ko;
+                            it.cheats = copy.cheats;
+                            if (!copy.cheat_titles.empty()) {
+                                it.cheat_titles = copy.cheat_titles;
+                                self->_cheatCache[it.filename] = it.cheat_titles;
+                            }
+                            break;
+                        }
+                    }
+                    if (++done % 5 == 0) [self saveMetadataCache];
+                    [self.tableView reloadData];
+                });
+            }
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (gen == self->_renderGen.load()) {
+                [self saveMetadataCache];
+                [self.tableView reloadData];
+            }
+        });
+    }).detach();
+}
+
 - (void)refreshCatalog:(id)sender {
     self.statsLabel.stringValue = @"GitHub에서 최신 목록 불러오는 중...";
     _cheatCache.clear();
     auto knownCopy = _knownFiles;
-    std::thread([self, knownCopy]() {
+    std::string mcache = _metaCachePath;
+    std::thread([self, knownCopy, mcache]() {
         try {
-            auto items = fetch_trainer_catalog(knownCopy);
+            auto items = fetch_trainer_catalog(knownCopy, mcache);
             dispatch_async(dispatch_get_main_queue(), ^{
                 self->_catalog = std::move(items);
                 int newCnt = 0;
@@ -660,6 +737,7 @@ static std::string GetDefaultSaveDir() {
                 std::string st = "총 " + std::to_string(self->_catalog.size()) + "개 트레이너 · 신규 NEW " + std::to_string(newCnt) + "개 (" + REPO_OWNER + "/" + REPO_NAME + ")";
                 self.statsLabel.stringValue = [NSString stringWithUTF8String:st.c_str()];
                 [self applyFilter];
+                [self startMissingMetadataEnrichment];
             });
         } catch (const std::exception& e) {
             [self appendLog:std::string("[오류] 목록 로드 실패: ") + e.what()];

@@ -504,7 +504,10 @@ bool remove_readme_entries(const std::string& readme_text, const std::vector<std
     return true;
 }
 
-std::vector<TrainerCatalogItem> fetch_trainer_catalog(const std::vector<std::string>& known_files) {
+std::vector<TrainerCatalogItem> fetch_trainer_catalog(
+    const std::vector<std::string>& known_files,
+    const std::string& meta_cache_path
+) {
     std::set<std::string> known_set;
     for (const auto& kf : known_files) known_set.insert(to_lower_copy(kf));
 
@@ -631,6 +634,56 @@ std::vector<TrainerCatalogItem> fetch_trainer_catalog(const std::vector<std::str
         } catch (...) {}
     }
 
+    // 동일 Title ID를 가진 다른 항목이 이미 게임명을 갖고 있으면 자동 채움 + 로컬 메타 캐시 병합
+    std::map<std::string, std::pair<std::string, std::string>> tid_names;
+    for (const auto& [k, it] : by_file) {
+        std::string tid = to_upper_copy(trim_copy(it.title_id));
+        if (tid.empty() || tid == "-") continue;
+        auto& p = tid_names[tid];
+        if (p.first.empty() && !it.game_en.empty() && it.game_en != "-") p.first = it.game_en;
+        if (p.second.empty() && !it.game_ko.empty() && it.game_ko != "-") p.second = it.game_ko;
+    }
+
+    JsonValue local_cache;
+    bool has_local_cache = false;
+    if (!meta_cache_path.empty()) {
+        std::ifstream ifs(fs::path(std::u8string(meta_cache_path.begin(), meta_cache_path.end())), std::ios::binary);
+        if (ifs) {
+            std::string raw((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
+            if (JsonValue::parse(raw, local_cache) && local_cache.is_object()) has_local_cache = true;
+        }
+    }
+
+    for (auto& [k, it] : by_file) {
+        std::string tid = to_upper_copy(trim_copy(it.title_id));
+        if (!tid.empty() && tid != "-" && tid_names.count(tid)) {
+            if (it.game_en.empty() || it.game_en == "-") {
+                if (!tid_names[tid].first.empty()) it.game_en = tid_names[tid].first;
+            }
+            if (it.game_ko.empty() || it.game_ko == "-") {
+                if (!tid_names[tid].second.empty()) it.game_ko = tid_names[tid].second;
+            }
+        }
+        if (has_local_cache && local_cache.contains(k)) {
+            const auto& cm = local_cache.get(k);
+            if ((it.game_en.empty() || it.game_en == "-") && !cm.get_string("game_en").empty() && cm.get_string("game_en") != "-") {
+                it.game_en = cm.get_string("game_en");
+            }
+            if ((it.game_ko.empty() || it.game_ko == "-") && !cm.get_string("game_ko").empty() && cm.get_string("game_ko") != "-") {
+                it.game_ko = cm.get_string("game_ko");
+            }
+            if ((it.cheats.empty() || it.cheats == "-") && !cm.get_string("cheats").empty() && cm.get_string("cheats") != "-") {
+                it.cheats = cm.get_string("cheats");
+            }
+            if (it.cheat_titles.empty() && cm.get("cheat_titles").is_array()) {
+                for (const auto& t : cm.get("cheat_titles").as_array()) {
+                    std::string ts = t.as_string();
+                    if (!ts.empty()) it.cheat_titles.push_back(ts);
+                }
+            }
+        }
+    }
+
     double cutoff = static_cast<double>(now_epoch_sec()) - static_cast<double>(NEW_DAYS_THRESHOLD) * 86400.0;
     std::vector<TrainerCatalogItem> catalog;
     catalog.reserve(by_file.size());
@@ -653,6 +706,49 @@ std::vector<TrainerCatalogItem> fetch_trainer_catalog(const std::vector<std::str
         return to_lower_copy(a.filename) < to_lower_copy(b.filename);
     });
     return catalog;
+}
+
+bool enrich_trainer_item_from_remote(TrainerCatalogItem& item) {
+    bool changed = false;
+    try {
+        if (item.cheat_titles.empty() || item.cheats.empty() || item.cheats == "-" ||
+            item.game_en.empty() || item.game_en == "-" || item.game_ko.empty() || item.game_ko == "-") {
+            std::string url = raw_base_url() + "/" + url_encode_path(get_remote_path_for_item(item.filename, item.remote_path));
+            auto raw = fetch_url_bytes(url, 12);
+            ParsedTrainer pt = parse_trainer_bytes(raw, item.filename);
+            if ((item.title_id.empty() || item.title_id == "-") && !pt.title_id.empty()) {
+                item.title_id = pt.title_id;
+                changed = true;
+            }
+            if ((item.version.empty() || item.version == "-") && !pt.version.empty()) {
+                item.version = pt.version;
+                changed = true;
+            }
+            if (!pt.cheat_titles.empty()) {
+                item.cheat_titles = pt.cheat_titles;
+                if (item.cheats.empty() || item.cheats == "-") {
+                    item.cheats = std::to_string(pt.cheat_titles.size());
+                }
+                changed = true;
+            }
+            if (!pt.game.empty()) {
+                if (has_korean(pt.game)) {
+                    if (item.game_ko.empty() || item.game_ko == "-") { item.game_ko = pt.game; changed = true; }
+                } else {
+                    if (item.game_en.empty() || item.game_en == "-") { item.game_en = pt.game; changed = true; }
+                }
+            }
+        }
+        std::string ge = (item.game_en == "-") ? "" : item.game_en;
+        std::string ko = (item.game_ko == "-") ? "" : item.game_ko;
+        if (ge.empty() || ko.empty()) {
+            std::string tid = (item.title_id == "-") ? "" : item.title_id;
+            lookup_game_by_title_id(tid, ge, ko);
+            if (!ge.empty() && (item.game_en.empty() || item.game_en == "-")) { item.game_en = ge; changed = true; }
+            if (!ko.empty() && (item.game_ko.empty() || item.game_ko == "-")) { item.game_ko = ko; changed = true; }
+        }
+    } catch (...) {}
+    return changed;
 }
 
 std::vector<uint8_t> fetch_official_icon_bytes(

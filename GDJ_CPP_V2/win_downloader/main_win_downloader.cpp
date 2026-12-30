@@ -96,6 +96,7 @@ enum CustomMsg {
     WM_APP_UPDATE_INFO,
     WM_APP_CHEAT_TITLES,
     WM_APP_UPDATE_BADGE,
+    WM_APP_ITEM_ENRICHED,
 };
 
 struct MsgBoxData {
@@ -114,6 +115,11 @@ struct CheatTitlesMsg {
     HWND popup_hwnd;
     std::string filename;
     std::vector<std::string> titles;
+};
+
+struct EnrichResultMsg {
+    int gen;
+    TrainerCatalogItem item;
 };
 
 // 간단한 6-스레드 아이콘 로더 풀
@@ -217,6 +223,7 @@ struct AppState {
 
     std::string base_dir;
     std::string config_file;
+    std::string meta_cache_file;
     std::string icon_cache_dir;
 
     std::vector<TrainerCatalogItem> catalog;
@@ -387,9 +394,10 @@ void refresh_catalog() {
     set_window_text_utf8(g.lbl_stats, "GitHub에서 최신 목록 불러오는 중...");
     g.cheat_titles_cache.clear();
     auto known_copy = g.known_files;
-    std::thread([known_copy]() {
+    std::string mcache = g.meta_cache_file;
+    std::thread([known_copy, mcache]() {
         try {
-            auto items = fetch_trainer_catalog(known_copy);
+            auto items = fetch_trainer_catalog(known_copy, mcache);
             auto* res = new std::vector<TrainerCatalogItem>(std::move(items));
             if (g.hwnd) PostMessageW(g.hwnd, WM_APP_CATALOG_DONE, 1, reinterpret_cast<LPARAM>(res));
             else delete res;
@@ -399,6 +407,54 @@ void refresh_catalog() {
             else delete err;
         }
     }).detach();
+}
+
+void save_metadata_cache() {
+    JsonValue root = JsonValue::object();
+    for (const auto& it : g.catalog) {
+        if ((it.game_en.empty() || it.game_en == "-") &&
+            (it.game_ko.empty() || it.game_ko == "-") &&
+            (it.cheats.empty() || it.cheats == "-")) {
+            continue;
+        }
+        JsonValue m = JsonValue::object();
+        m["game_en"] = it.game_en;
+        m["game_ko"] = it.game_ko;
+        m["cheats"] = it.cheats;
+        if (!it.cheat_titles.empty()) {
+            JsonArray arr;
+            for (const auto& t : it.cheat_titles) arr.push_back(t);
+            m["cheat_titles"] = JsonValue(std::move(arr));
+        }
+        root[to_lower_copy(it.filename)] = std::move(m);
+    }
+    std::ofstream ofs(utf8_to_wide(g.meta_cache_file).c_str(), std::ios::binary);
+    if (ofs) {
+        std::string s = root.dump(-1);
+        ofs.write(s.data(), static_cast<std::streamsize>(s.size()));
+    }
+}
+
+void start_missing_metadata_enrichment() {
+    int gen = g.render_gen.load();
+    int queued = 0;
+    for (const auto& it : g.catalog) {
+        bool miss = (it.game_en.empty() || it.game_en == "-") ||
+                    (it.game_ko.empty() || it.game_ko == "-") ||
+                    (it.cheats.empty() || it.cheats == "-");
+        if (!miss) continue;
+        ++queued;
+        TrainerCatalogItem copy = it;
+        g.icon_pool->submit([copy, gen]() mutable {
+            if (gen != g.render_gen.load()) return;
+            if (enrich_trainer_item_from_remote(copy) && g.hwnd) {
+                PostMessageW(g.hwnd, WM_APP_ITEM_ENRICHED, 0, reinterpret_cast<LPARAM>(new EnrichResultMsg{ gen, std::move(copy) }));
+            }
+        });
+    }
+    if (queued > 0) {
+        post_log("[자동 보완] README/카탈로그에 누락된 " + std::to_string(queued) + "개 항목의 게임명·치트 수를 자동 추출 중...");
+    }
 }
 
 void quick_download_single(const std::string& fname, const std::string& remote_path = "") {
@@ -1491,6 +1547,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 post_log("[목록] 총 " + std::to_string(g.catalog.size()) + "개의 트레이너 로드 완료 (신규 NEW: " + std::to_string(new_cnt) + "개) — Cheats 숫자를 클릭하면 치트 제목을 볼 수 있습니다.");
                 set_window_text_utf8(g.lbl_stats, "총 " + std::to_string(g.catalog.size()) + "개 트레이너 · 신규 NEW " + std::to_string(new_cnt) + "개 (" + REPO_OWNER + "/" + REPO_NAME + ")");
                 apply_filter();
+                start_missing_metadata_enrichment();
             } else {
                 auto* err = reinterpret_cast<std::string*>(lp);
                 post_log("[오류] 목록 로드 실패: " + *err);
@@ -1569,8 +1626,37 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             }
             return 0;
         }
+        case WM_APP_ITEM_ENRICHED: {
+            auto* m = reinterpret_cast<EnrichResultMsg*>(lp);
+            if (m) {
+                if (m->gen == g.render_gen.load()) {
+                    for (auto& it : g.catalog) {
+                        if (it.filename == m->item.filename) {
+                            it.title_id = m->item.title_id;
+                            it.version = m->item.version;
+                            it.game_en = m->item.game_en;
+                            it.game_ko = m->item.game_ko;
+                            it.cheats = m->item.cheats;
+                            if (!m->item.cheat_titles.empty()) {
+                                it.cheat_titles = m->item.cheat_titles;
+                                g.cheat_titles_cache[it.filename] = it.cheat_titles;
+                            }
+                            std::string ck = to_upper_copy(!it.title_id.empty() ? it.title_id : it.filename);
+                            g.icon_requested.erase(ck);
+                            break;
+                        }
+                    }
+                    static int enrich_save_tick = 0;
+                    if (++enrich_save_tick % 5 == 0) save_metadata_cache();
+                    InvalidateRect(g.grid_hwnd, nullptr, FALSE);
+                }
+                delete m;
+            }
+            return 0;
+        }
         case WM_CLOSE: {
             save_config();
+            save_metadata_cache();
             DestroyWindow(hwnd);
             return 0;
         }
@@ -1596,6 +1682,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
     g.hInst = hInst;
     g.base_dir = get_exe_dir_utf8();
     g.config_file = g.base_dir + "\\downloader_config.json";
+    g.meta_cache_file = g.base_dir + "\\metadata_cache.json";
     g.icon_cache_dir = g.base_dir + "\\icon_cache";
     g.icon_pool = std::make_unique<IconThreadPool>(6);
 

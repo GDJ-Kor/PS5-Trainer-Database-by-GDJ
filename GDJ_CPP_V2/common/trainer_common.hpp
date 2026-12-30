@@ -109,7 +109,11 @@ bool update_readme_content(const std::string& readme_text, const std::vector<Rea
 bool remove_readme_entries(const std::string& readme_text, const std::vector<std::string>& filenames_to_remove, std::string& updated_out);
 
 // 다운로더 카탈로그 / 아이콘 / 페이로드 / 업데이트
-std::vector<TrainerCatalogItem> fetch_trainer_catalog(const std::vector<std::string>& known_files);
+std::vector<TrainerCatalogItem> fetch_trainer_catalog(
+    const std::vector<std::string>& known_files,
+    const std::string& meta_cache_path = ""
+);
+bool enrich_trainer_item_from_remote(TrainerCatalogItem& item);
 std::vector<uint8_t> fetch_official_icon_bytes(
     const std::string& title_id,
     const std::string& game_en,
