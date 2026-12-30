@@ -647,7 +647,11 @@ std::vector<TrainerCatalogItem> fetch_trainer_catalog(
     JsonValue local_cache;
     bool has_local_cache = false;
     if (!meta_cache_path.empty()) {
+#ifdef _WIN32
         std::ifstream ifs(fs::path(std::u8string(meta_cache_path.begin(), meta_cache_path.end())), std::ios::binary);
+#else
+        std::ifstream ifs(meta_cache_path, std::ios::binary);
+#endif
         if (ifs) {
             std::string raw((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
             if (JsonValue::parse(raw, local_cache) && local_cache.is_object()) has_local_cache = true;

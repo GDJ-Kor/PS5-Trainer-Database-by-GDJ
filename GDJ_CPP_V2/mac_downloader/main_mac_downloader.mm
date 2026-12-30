@@ -680,27 +680,28 @@ static std::string GetDefaultSaveDir() {
     if (missing.empty()) return;
     [self appendLog:"[자동 보완] 누락된 " + std::to_string(missing.size()) + "개 항목의 게임명·치트 수를 자동 추출 중..."];
     std::thread([self, missing, gen]() mutable {
-        int done = 0;
         for (auto& copy : missing) {
             if (gen != self->_renderGen.load()) return;
             if (enrich_trainer_item_from_remote(copy)) {
+                TrainerCatalogItem enriched = copy;
                 dispatch_async(dispatch_get_main_queue(), ^{
                     if (gen != self->_renderGen.load()) return;
                     for (auto& it : self->_catalog) {
-                        if (it.filename == copy.filename) {
-                            it.title_id = copy.title_id;
-                            it.version = copy.version;
-                            it.game_en = copy.game_en;
-                            it.game_ko = copy.game_ko;
-                            it.cheats = copy.cheats;
-                            if (!copy.cheat_titles.empty()) {
-                                it.cheat_titles = copy.cheat_titles;
+                        if (it.filename == enriched.filename) {
+                            it.title_id = enriched.title_id;
+                            it.version = enriched.version;
+                            it.game_en = enriched.game_en;
+                            it.game_ko = enriched.game_ko;
+                            it.cheats = enriched.cheats;
+                            if (!enriched.cheat_titles.empty()) {
+                                it.cheat_titles = enriched.cheat_titles;
                                 self->_cheatCache[it.filename] = it.cheat_titles;
                             }
                             break;
                         }
                     }
-                    if (++done % 5 == 0) [self saveMetadataCache];
+                    static int mac_enrich_tick = 0;
+                    if (++mac_enrich_tick % 5 == 0) [self saveMetadataCache];
                     [self.tableView reloadData];
                 });
             }
