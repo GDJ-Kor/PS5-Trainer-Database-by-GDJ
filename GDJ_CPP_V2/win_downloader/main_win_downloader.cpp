@@ -37,25 +37,25 @@ using namespace gdj::win;
 
 namespace {
 
-// GitHub Dark 색상 팔레트 (gdj_trainer_downloader.py 와 100% 동일)
-constexpr COLORREF COL_BG_MAIN      = RGB(13, 17, 23);    // #0d1117
-constexpr COLORREF COL_BG_HEADER    = RGB(22, 27, 34);    // #161b22
-constexpr COLORREF COL_BG_ROW       = RGB(13, 17, 23);    // #0d1117
-constexpr COLORREF COL_BG_ROW_ALT   = RGB(17, 22, 29);    // #11161d
-constexpr COLORREF COL_BG_ROW_NEW   = RGB(19, 31, 51);    // #131f33
-constexpr COLORREF COL_BORDER       = RGB(48, 54, 61);    // #30363d
-constexpr COLORREF COL_TEXT_PRIMARY = RGB(230, 237, 243); // #e6edf3
-constexpr COLORREF COL_TEXT_MUTED   = RGB(139, 148, 158); // #8b949e
-constexpr COLORREF COL_LINK_BLUE    = RGB(88, 166, 255);  // #58a6ff
-constexpr COLORREF COL_ACCENT_BLUE  = RGB(31, 111, 235);  // #1f6feb
-constexpr COLORREF COL_ACCENT_HOV   = RGB(56, 139, 253);  // #388bfd
-constexpr COLORREF COL_SEC_BTN      = RGB(33, 38, 45);    // #21262d
-constexpr COLORREF COL_NEW_BG       = RGB(218, 54, 51);   // #da3633
-constexpr COLORREF COL_CHEAT_BG     = RGB(31, 41, 55);    // #1f2937
-constexpr COLORREF COL_CHEAT_FG     = RGB(121, 192, 255); // #79c0ff
-constexpr COLORREF COL_LOG_BG       = RGB(1, 4, 9);       // #010409
-constexpr COLORREF COL_LOG_FG       = RGB(201, 209, 217); // #c9d1d9
-constexpr COLORREF COL_BANNER_BG    = RGB(19, 35, 58);    // #13233a
+// PS5 Obsidian Neon 다크 테마 팔레트 (시안 A)
+constexpr COLORREF COL_BG_MAIN      = RGB(8, 12, 20);     // #080c14
+constexpr COLORREF COL_BG_HEADER    = RGB(15, 22, 35);    // #0f1623
+constexpr COLORREF COL_BG_ROW       = RGB(15, 22, 35);    // #0f1623
+constexpr COLORREF COL_BG_ROW_ALT   = RGB(21, 30, 46);    // #151e2e
+constexpr COLORREF COL_BG_ROW_NEW   = RGB(18, 34, 62);    // #12223e
+constexpr COLORREF COL_BORDER       = RGB(36, 52, 82);    // #243452
+constexpr COLORREF COL_TEXT_PRIMARY = RGB(238, 244, 255); // #eef4ff
+constexpr COLORREF COL_TEXT_MUTED   = RGB(139, 155, 180); // #8b9bb4
+constexpr COLORREF COL_LINK_BLUE    = RGB(0, 212, 255);   // #00d4ff
+constexpr COLORREF COL_ACCENT_BLUE  = RGB(47, 129, 247);  // #2f81f7
+constexpr COLORREF COL_ACCENT_HOV   = RGB(0, 212, 255);   // #00d4ff
+constexpr COLORREF COL_SEC_BTN      = RGB(21, 30, 46);    // #151e2e
+constexpr COLORREF COL_NEW_BG       = RGB(255, 59, 92);   // #ff3b5c
+constexpr COLORREF COL_CHEAT_BG     = RGB(20, 42, 74);    // #142a4a
+constexpr COLORREF COL_CHEAT_FG     = RGB(0, 212, 255);   // #00d4ff
+constexpr COLORREF COL_LOG_BG       = RGB(5, 8, 14);      // #05080e
+constexpr COLORREF COL_LOG_FG       = RGB(159, 179, 200); // #9fb3c8
+constexpr COLORREF COL_BANNER_BG    = RGB(18, 36, 68);    // #122444
 
 constexpr int ROW_HEIGHT = 70;
 constexpr int HDR_HEIGHT = 40;
@@ -949,28 +949,31 @@ LRESULT CALLBACK GridWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
             FillRect(mem, &rc, g.br_main);
 
-            // 1. 헤더 그리기
+            // 1. 헤더 그리기 (PS5 Obsidian 모던 스타일)
             const wchar_t* col_titles[8] = {
                 L"선택", L"아이콘", L"Game (EN)", L"게임 (한글)", L"Title ID", L"Version", L"Cheats (클릭)", L"File (클릭 다운로드)"
             };
             RECT hdr_rc = { 0, 0, w, HDR_HEIGHT };
-            FillRect(mem, &hdr_rc, g.br_header);
+            HBRUSH hbr_hdr = CreateSolidBrush(COL_BG_ROW_ALT);
+            FillRect(mem, &hdr_rc, hbr_hdr);
+            DeleteObject(hbr_hdr);
             HPEN pen_border = CreatePen(PS_SOLID, 1, COL_BORDER);
             HGDIOBJ old_pen = SelectObject(mem, pen_border);
             HGDIOBJ old_br = SelectObject(mem, GetStockObject(NULL_BRUSH));
             SetBkMode(mem, TRANSPARENT);
-            SetTextColor(mem, COL_TEXT_PRIMARY);
+            SetTextColor(mem, COL_TEXT_MUTED);
             SelectObject(mem, g.f_ui_bold);
 
             int cx = 0;
             for (int c = 0; c < 8; ++c) {
                 RECT cell = { cx, 0, cx + g.col_widths[c], HDR_HEIGHT };
-                Rectangle(mem, cell.left, cell.top, cell.right + 1, cell.bottom);
                 DrawTextW(mem, col_titles[c], -1, &cell, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                 cx += g.col_widths[c];
             }
+            MoveToEx(mem, 0, HDR_HEIGHT - 1, nullptr);
+            LineTo(mem, w, HDR_HEIGHT - 1);
 
-            // 2. 가시 행만 고속 렌더링
+            // 2. 가시 행만 고속 렌더링 (라운드 배지·체크박스·아이콘)
             HRGN clip = CreateRectRgn(0, HDR_HEIGHT, w, h);
             SelectClipRgn(mem, clip);
 
@@ -982,62 +985,57 @@ LRESULT CALLBACK GridWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 int ry = HDR_HEIGHT + r * ROW_HEIGHT - g.scroll_y;
                 COLORREF row_bg = item.is_new ? COL_BG_ROW_NEW : ((r % 2 == 0) ? COL_BG_ROW : COL_BG_ROW_ALT);
                 HBRUSH br_row = CreateSolidBrush(row_bg);
+                RECT row_rc = { 0, ry, w, ry + ROW_HEIGHT };
+                FillRect(mem, &row_rc, br_row);
+                MoveToEx(mem, 0, ry + ROW_HEIGHT - 1, nullptr);
+                LineTo(mem, w, ry + ROW_HEIGHT - 1);
+
+                Gdiplus::Graphics gp(mem);
+                gp.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
 
                 int x = 0;
                 for (int c = 0; c < 8; ++c) {
                     RECT cell = { x, ry, x + g.col_widths[c], ry + ROW_HEIGHT };
-                    FillRect(mem, &cell, br_row);
-                    Rectangle(mem, cell.left, cell.top, cell.right + 1, cell.bottom + 1);
 
                     if (c == 0) {
-                        // 체크박스
                         bool checked = g.selected_files.count(item.filename) > 0;
                         int bx = cell.left + (g.col_widths[0] - 18) / 2;
                         int by = cell.top + (ROW_HEIGHT - 18) / 2;
-                        RECT chk_rc = { bx, by, bx + 18, by + 18 };
-                        HBRUSH cbr = CreateSolidBrush(checked ? COL_ACCENT_BLUE : COL_BG_HEADER);
-                        FillRect(mem, &chk_rc, cbr);
-                        DeleteObject(cbr);
-                        Rectangle(mem, chk_rc.left, chk_rc.top, chk_rc.right, chk_rc.bottom);
+                        fill_round_rect(gp, static_cast<float>(bx), static_cast<float>(by), 18.0f, 18.0f, 5.0f,
+                            checked ? to_gp_color(COL_ACCENT_BLUE) : to_gp_color(COL_BG_MAIN),
+                            checked ? to_gp_color(COL_ACCENT_HOV) : to_gp_color(COL_BORDER), 1.2f);
                         if (checked) {
-                            HPEN wp = CreatePen(PS_SOLID, 2, RGB(255, 255, 255));
-                            HGDIOBJ op = SelectObject(mem, wp);
-                            MoveToEx(mem, bx + 4, by + 9, nullptr);
-                            LineTo(mem, bx + 8, by + 13);
-                            LineTo(mem, bx + 14, by + 5);
-                            SelectObject(mem, op);
-                            DeleteObject(wp);
+                            Gdiplus::Pen wpen(Gdiplus::Color(255, 255, 255, 255), 2.0f);
+                            gp.DrawLine(&wpen, bx + 4, by + 9, bx + 8, by + 13);
+                            gp.DrawLine(&wpen, bx + 8, by + 13, bx + 14, by + 5);
                         }
                     } else if (c == 1) {
-                        // 48x48 게임 아이콘
                         std::string ck = to_upper_copy(!item.title_id.empty() ? item.title_id : item.filename);
                         auto it_ic = g.icon_cache.find(ck);
+                        int ix = cell.left + (g.col_widths[1] - 48) / 2;
+                        int iy = cell.top + (ROW_HEIGHT - 48) / 2;
                         if (it_ic != g.icon_cache.end() && it_ic->second != nullptr) {
                             HDC ic_dc = CreateCompatibleDC(mem);
                             HGDIOBJ oic = SelectObject(ic_dc, it_ic->second);
-                            int ix = cell.left + (g.col_widths[1] - 48) / 2;
-                            int iy = cell.top + (ROW_HEIGHT - 48) / 2;
                             BitBlt(mem, ix, iy, 48, 48, ic_dc, 0, 0, SRCCOPY);
                             SelectObject(ic_dc, oic);
                             DeleteDC(ic_dc);
                         } else {
                             request_icon_async(item);
-                            RECT badge = { cell.left + 9, cell.top + 11, cell.right - 9, cell.bottom - 11 };
-                            FillRect(mem, &badge, g.br_header);
+                            bool is_ps5 = (item.title_id.rfind("PPSA", 0) == 0);
+                            fill_round_rect(gp, static_cast<float>(ix), static_cast<float>(iy), 48.0f, 48.0f, 10.0f,
+                                is_ps5 ? Gdiplus::Color(255, 37, 99, 235) : Gdiplus::Color(255, 5, 150, 105));
                             SelectObject(mem, g.f_small_bold);
-                            SetTextColor(mem, COL_TEXT_MUTED);
-                            const wchar_t* tag = (item.title_id.rfind("PPSA", 0) == 0) ? L"PS5" : L"PS4";
-                            DrawTextW(mem, tag, -1, &badge, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                            SetTextColor(mem, RGB(255, 255, 255));
+                            RECT brc = { ix, iy, ix + 48, iy + 48 };
+                            DrawTextW(mem, is_ps5 ? L"PS5" : L"PS4", -1, &brc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                         }
                     } else if (c == 2) {
-                        // Game (EN) + NEW 배지
                         int tx = cell.left + 10;
-                        int ty = cell.top + 6;
+                        int ty = cell.top + 7;
                         if (item.is_new) {
-                            RECT nb = { tx, ty, tx + 40, ty + 18 };
-                            HBRUSH nbr = CreateSolidBrush(COL_NEW_BG);
-                            FillRect(mem, &nb, nbr);
-                            DeleteObject(nbr);
+                            fill_round_rect(gp, static_cast<float>(tx), static_cast<float>(ty), 42.0f, 18.0f, 6.0f, to_gp_color(COL_NEW_BG));
+                            RECT nb = { tx, ty, tx + 42, ty + 18 };
                             SelectObject(mem, g.f_small_bold);
                             SetTextColor(mem, RGB(255, 255, 255));
                             DrawTextW(mem, L"NEW", -1, &nb, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
@@ -1058,26 +1056,21 @@ LRESULT CALLBACK GridWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                         DrawTextW(mem, utf8_to_wide(item.title_id).c_str(), -1, &cell, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                     } else if (c == 5) {
                         SelectObject(mem, g.f_mono);
-                        SetTextColor(mem, COL_TEXT_PRIMARY);
+                        SetTextColor(mem, COL_TEXT_MUTED);
                         DrawTextW(mem, utf8_to_wide(item.version).c_str(), -1, &cell, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                     } else if (c == 6) {
                         std::string ch_txt = trim_copy(item.cheats);
                         bool is_num = !ch_txt.empty() && std::all_of(ch_txt.begin(), ch_txt.end(), [](unsigned char ch) { return std::isdigit(ch); });
                         std::wstring label = utf8_to_wide(is_num ? (ch_txt + "개") : "보기");
-                        RECT brc = { cell.left + 16, cell.top + 18, cell.right - 16, cell.bottom - 18 };
-                        HBRUSH cbg = CreateSolidBrush(COL_CHEAT_BG);
-                        FillRect(mem, &brc, cbg);
-                        DeleteObject(cbg);
-                        HPEN bpen = CreatePen(PS_SOLID, 1, COL_ACCENT_HOV);
-                        HGDIOBJ op2 = SelectObject(mem, bpen);
-                        Rectangle(mem, brc.left, brc.top, brc.right, brc.bottom);
-                        SelectObject(mem, op2);
-                        DeleteObject(bpen);
+                        RECT brc = { cell.left + 16, cell.top + 20, cell.right - 16, cell.bottom - 20 };
+                        fill_round_rect(gp, static_cast<float>(brc.left), static_cast<float>(brc.top),
+                            static_cast<float>(brc.right - brc.left), static_cast<float>(brc.bottom - brc.top), 14.0f,
+                            to_gp_color(COL_CHEAT_BG), to_gp_color(COL_ACCENT_BLUE), 1.0f);
                         SelectObject(mem, g.f_ui_bold);
                         SetTextColor(mem, COL_CHEAT_FG);
                         DrawTextW(mem, label.c_str(), -1, &brc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                     } else if (c == 7) {
-                        RECT lrc = { cell.left + 6, cell.top, cell.right - 6, cell.bottom };
+                        RECT lrc = { cell.left + 8, cell.top, cell.right - 8, cell.bottom };
                         SelectObject(mem, g.f_mono_ul);
                         SetTextColor(mem, COL_LINK_BLUE);
                         DrawTextW(mem, utf8_to_wide(item.filename).c_str(), -1, &lrc, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
@@ -1172,8 +1165,8 @@ void switch_bottom_tab(int idx) {
 void layout_controls(int w, int h) {
     if (w < 400 || h < 300) return;
     // 상단 헤더
-    MoveWindow(g.lbl_title, 16, 12, 390, 32, TRUE);
-    MoveWindow(g.lbl_stats, 412, 18, std::max(120, w - 830), 22, TRUE);
+    MoveWindow(g.lbl_title, 60, 12, 355, 32, TRUE);
+    MoveWindow(g.lbl_stats, 420, 18, std::max(120, w - 840), 22, TRUE);
     MoveWindow(g.btn_repo, w - 146, 12, 130, 32, TRUE);
     MoveWindow(g.btn_update, w - 282, 12, 130, 32, TRUE);
     MoveWindow(g.btn_refresh, w - 418, 12, 130, 32, TRUE);
@@ -1363,17 +1356,20 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             RECT rc{};
             GetClientRect(hwnd, &rc);
             FillRect(hdc, &rc, g.br_main);
-            RECT scard = { 16, 52, rc.right - 16, 96 };
-            FillRect(hdc, &scard, g.br_header);
-            RECT tcard = { 16, rc.bottom - 140 - 92, rc.right - 16, rc.bottom - 140 };
-            (void)tcard;
-            HPEN pen = CreatePen(PS_SOLID, 1, COL_BORDER);
-            HGDIOBJ op = SelectObject(hdc, pen);
-            HGDIOBJ ob = SelectObject(hdc, GetStockObject(NULL_BRUSH));
-            Rectangle(hdc, scard.left, scard.top, scard.right, scard.bottom);
-            SelectObject(hdc, ob);
-            SelectObject(hdc, op);
-            DeleteObject(pen);
+            draw_ps5_led_bar(hdc, rc.right, 0, 3);
+            {
+                Gdiplus::Graphics gp(hdc);
+                // 상단 PS5 라운드 그라데이션 로고 배지
+                fill_round_rect(gp, 16.0f, 11.0f, 36.0f, 32.0f, 9.0f, to_gp_color(COL_ACCENT_BLUE));
+                // 검색 카드 라운드 배경
+                fill_round_rect(gp, 16.0f, 52.0f, static_cast<float>(rc.right - 32), 44.0f, 12.0f,
+                    to_gp_color(COL_BG_HEADER), to_gp_color(COL_BORDER), 1.0f);
+            }
+            SetBkMode(hdc, TRANSPARENT);
+            SetTextColor(hdc, RGB(255, 255, 255));
+            SelectObject(hdc, g.f_small_bold);
+            RECT logo_rc = { 16, 11, 52, 43 };
+            DrawTextW(hdc, L"PS5", -1, &logo_rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             return 1;
         }
         case WM_CTLCOLORSTATIC: {
@@ -1412,14 +1408,15 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             auto* dis = reinterpret_cast<DRAWITEMSTRUCT*>(lp);
             int id = dis->CtlID;
             if (id == IDC_BTN_DL_PC || id == IDC_BTN_FTP_SEND) {
-                draw_dark_button(dis, { COL_ACCENT_BLUE, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT_BLUE, g.f_ui_bold });
+                draw_dark_button(dis, { COL_ACCENT_BLUE, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT_BLUE, g.f_ui_bold, true, COL_ACCENT_HOV, 9.0f, false, COL_BG_MAIN });
                 return TRUE;
             }
             if (id == IDC_BANNER_BTN) {
-                draw_dark_button(dis, { COL_BANNER_BG, COL_ACCENT_BLUE, COL_BORDER, COL_TEXT_PRIMARY, COL_ACCENT_BLUE, g.f_ui_bold });
+                draw_dark_button(dis, { COL_BANNER_BG, COL_ACCENT_BLUE, COL_BORDER, COL_TEXT_PRIMARY, COL_ACCENT_BLUE, g.f_ui_bold, true, COL_BG_ROW_ALT, 11.0f, false, COL_BG_MAIN });
                 return TRUE;
             }
-            draw_dark_button(dis, { COL_SEC_BTN, COL_BORDER, COL_BORDER, COL_TEXT_PRIMARY, COL_BORDER, g.f_ui });
+            COLORREF pbg = (id == IDC_BTN_SEL_ALL || id == IDC_BTN_DESEL_ALL) ? COL_BG_HEADER : COL_BG_MAIN;
+            draw_dark_button(dis, { COL_SEC_BTN, COL_BORDER, COL_BORDER, COL_TEXT_PRIMARY, COL_BORDER, g.f_ui, false, COL_ACCENT_HOV, 8.0f, false, pbg });
             return TRUE;
         }
         case WM_NOTIFY: {

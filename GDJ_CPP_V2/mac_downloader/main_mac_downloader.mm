@@ -1,5 +1,6 @@
 // GDJ PS5 Trainer Downloader V2.0 for macOS (Native Objective-C++ / Cocoa AppKit + C++20 Core)
 #import <Cocoa/Cocoa.h>
+#import <QuartzCore/QuartzCore.h>
 
 #include "../common/json.hpp"
 #include "../common/mc4_parser.hpp"
@@ -274,20 +275,52 @@ static std::string GetDefaultSaveDir() {
 
     NSView* root = self.window.contentView;
     root.wantsLayer = YES;
-    root.layer.backgroundColor = HexColor(0x0d1117).CGColor;
+    root.layer.backgroundColor = HexColor(0x080c14).CGColor;
 
-    // 1. 상단 헤더
+    // 0. 상단 3px PS5 LED 그라데이션 바
+    CAGradientLayer* led = [CAGradientLayer layer];
+    led.frame = NSMakeRect(0, 877, 1360, 3);
+    led.startPoint = CGPointMake(0.0, 0.5);
+    led.endPoint = CGPointMake(1.0, 0.5);
+    led.colors = @[
+        (id)HexColor(0x2f81f7, 0.0).CGColor,
+        (id)HexColor(0x2f81f7, 1.0).CGColor,
+        (id)HexColor(0x00d4ff, 1.0).CGColor,
+        (id)HexColor(0x2f81f7, 1.0).CGColor,
+        (id)HexColor(0x2f81f7, 0.0).CGColor
+    ];
+    led.autoresizingMask = kCALayerWidthSizable | kCALayerMinYMargin;
+    [root.layer addSublayer:led];
+
+    // 1. 상단 헤더 (PS5 라운드 그라데이션 배지 + 타이틀)
+    NSView* logoBadge = [[NSView alloc] initWithFrame:NSMakeRect(16, 834, 38, 34)];
+    logoBadge.autoresizingMask = NSViewMinYMargin;
+    logoBadge.wantsLayer = YES;
+    logoBadge.layer.cornerRadius = 10;
+    logoBadge.layer.masksToBounds = YES;
+    CAGradientLayer* logoGrad = [CAGradientLayer layer];
+    logoGrad.frame = logoBadge.bounds;
+    logoGrad.colors = @[(id)HexColor(0x2f81f7).CGColor, (id)HexColor(0x00d4ff).CGColor];
+    [logoBadge.layer addSublayer:logoGrad];
+    NSTextField* logoTxt = [NSTextField labelWithString:@"PS5"];
+    logoTxt.frame = NSMakeRect(0, 7, 38, 20);
+    logoTxt.alignment = NSTextAlignmentCenter;
+    logoTxt.font = [NSFont boldSystemFontOfSize:12];
+    logoTxt.textColor = [NSColor whiteColor];
+    [logoBadge addSubview:logoTxt];
+    [root addSubview:logoBadge];
+
     NSTextField* titleLbl = [NSTextField labelWithString:[NSString stringWithUTF8String:(std::string("GDJ PS5 Trainer 다운로더 v") + CPP_APP_VERSION + " (Mac)").c_str()]];
-    titleLbl.frame = NSMakeRect(16, 838, 420, 28);
+    titleLbl.frame = NSMakeRect(62, 838, 400, 28);
     titleLbl.font = [NSFont boldSystemFontOfSize:19];
-    titleLbl.textColor = HexColor(0x58a6ff);
+    titleLbl.textColor = HexColor(0x00d4ff);
     titleLbl.autoresizingMask = NSViewMinYMargin;
     [root addSubview:titleLbl];
 
     self.statsLabel = [NSTextField labelWithString:@"목록 불러오는 중..."];
-    self.statsLabel.frame = NSMakeRect(430, 840, 480, 20);
+    self.statsLabel.frame = NSMakeRect(468, 840, 440, 20);
     self.statsLabel.font = [NSFont systemFontOfSize:12];
-    self.statsLabel.textColor = HexColor(0x8b949e);
+    self.statsLabel.textColor = HexColor(0x8b9bb4);
     self.statsLabel.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin;
     [root addSubview:self.statsLabel];
 
@@ -306,13 +339,14 @@ static std::string GetDefaultSaveDir() {
     btnRef.autoresizingMask = NSViewMinXMargin | NSViewMinYMargin;
     [root addSubview:btnRef];
 
-    // 2. 검색 카드
+    // 2. 검색 카드 (라운드 12px)
     NSView* searchCard = [[NSView alloc] initWithFrame:NSMakeRect(16, 782, 1328, 44)];
     searchCard.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin;
     searchCard.wantsLayer = YES;
-    searchCard.layer.backgroundColor = HexColor(0x161b22).CGColor;
-    searchCard.layer.borderColor = HexColor(0x30363d).CGColor;
+    searchCard.layer.backgroundColor = HexColor(0x0f1623).CGColor;
+    searchCard.layer.borderColor = HexColor(0x243452).CGColor;
     searchCard.layer.borderWidth = 1;
+    searchCard.layer.cornerRadius = 12;
     [root addSubview:searchCard];
 
     NSTextField* searchLbl = [NSTextField labelWithString:@"🔍 게임 검색:"];
@@ -474,13 +508,14 @@ static std::string GetDefaultSaveDir() {
     logScroll.documentView = self.logView;
     [root addSubview:logScroll];
 
-    // 6. 하단 페이로드 권장 배너
+    // 6. 하단 페이로드 권장 배너 (PS5 블루 글로우 라운드 카드)
     NSView* banner = [[NSView alloc] initWithFrame:NSMakeRect(16, 12, 1328, 42)];
     banner.autoresizingMask = NSViewWidthSizable | NSViewMaxYMargin;
     banner.wantsLayer = YES;
-    banner.layer.backgroundColor = HexColor(0x13233a).CGColor;
-    banner.layer.borderColor = HexColor(0x1f6feb).CGColor;
+    banner.layer.backgroundColor = HexColor(0x122444).CGColor;
+    banner.layer.borderColor = HexColor(0x2f81f7).CGColor;
     banner.layer.borderWidth = 1;
+    banner.layer.cornerRadius = 11;
     [root addSubview:banner];
 
     NSTextField* bLbl = [NSTextField labelWithString:@"💡 꿀딴지(GDJ) PS5 트레이너 페이로드 설치를 권장드립니다."];
@@ -914,7 +949,7 @@ static std::string GetDefaultSaveDir() {
 
     NSView* cell = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, tableColumn.width, 68)];
     cell.wantsLayer = YES;
-    uint32_t bg = item.is_new ? 0x131f33 : ((row % 2 == 0) ? 0x0d1117 : 0x11161d);
+    uint32_t bg = item.is_new ? 0x12223e : ((row % 2 == 0) ? 0x0f1623 : 0x151e2e);
     cell.layer.backgroundColor = HexColor(bg).CGColor;
 
     if ([cid isEqualToString:@"sel"]) {
@@ -925,17 +960,24 @@ static std::string GetDefaultSaveDir() {
         [cell addSubview:chk];
     } else if ([cid isEqualToString:@"icon"]) {
         NSImageView* iv = [[NSImageView alloc] initWithFrame:NSMakeRect(8, 10, 48, 48)];
+        iv.wantsLayer = YES;
+        iv.layer.cornerRadius = 10;
+        iv.layer.masksToBounds = YES;
         std::string ck = to_upper_copy(!item.title_id.empty() ? item.title_id : item.filename);
         if (_iconCache.count(ck) && _iconCache[ck] != nil) {
             iv.image = _iconCache[ck];
             iv.imageScaling = NSImageScaleProportionallyUpOrDown;
             [cell addSubview:iv];
         } else {
-            NSTextField* badge = [NSTextField labelWithString:(item.title_id.rfind("PPSA", 0) == 0 ? @"PS5" : @"PS4")];
-            badge.frame = NSMakeRect(8, 24, 48, 20);
+            bool isPs5 = (item.title_id.rfind("PPSA", 0) == 0);
+            NSTextField* badge = [NSTextField labelWithString:(isPs5 ? @"PS5" : @"PS4")];
+            badge.frame = NSMakeRect(8, 10, 48, 48);
             badge.alignment = NSTextAlignmentCenter;
             badge.font = [NSFont boldSystemFontOfSize:11];
-            badge.textColor = HexColor(0x8b949e);
+            badge.textColor = [NSColor whiteColor];
+            badge.wantsLayer = YES;
+            badge.layer.backgroundColor = HexColor(isPs5 ? 0x2563eb : 0x059669).CGColor;
+            badge.layer.cornerRadius = 10;
             [cell addSubview:badge];
 
             if (!_iconRequested.count(ck)) {
@@ -961,13 +1003,13 @@ static std::string GetDefaultSaveDir() {
         CGFloat textH = 52;
         if (item.is_new) {
             NSTextField* nb = [NSTextField labelWithString:@"NEW"];
-            nb.frame = NSMakeRect(8, 44, 38, 16);
+            nb.frame = NSMakeRect(8, 44, 40, 17);
             nb.alignment = NSTextAlignmentCenter;
             nb.font = [NSFont boldSystemFontOfSize:10];
             nb.textColor = [NSColor whiteColor];
             nb.wantsLayer = YES;
-            nb.layer.backgroundColor = HexColor(0xda3633).CGColor;
-            nb.layer.cornerRadius = 3;
+            nb.layer.backgroundColor = HexColor(0xff3b5c).CGColor;
+            nb.layer.cornerRadius = 6;
             [cell addSubview:nb];
             textH = 34;
         }

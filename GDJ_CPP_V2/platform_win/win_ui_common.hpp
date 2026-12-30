@@ -1,5 +1,5 @@
 #pragma once
-// Windows Win32 다크모드 UI 공통 헬퍼 (버튼, 다이얼로그, GDI+, 폴더 선택)
+// Windows Win32 다크모드 + GDI+ 라운드/그라데이션 모던 UI 공통 헬퍼
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -27,7 +27,6 @@ namespace gdj::win {
 
 inline void enable_dark_titlebar(HWND hwnd) {
     BOOL dark = TRUE;
-    // DWMWA_USE_IMMERSIVE_DARK_MODE (20 on Win10 2004+/Win11, 19 on older Win10)
     if (FAILED(DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark)))) {
         DwmSetWindowAttribute(hwnd, 19, &dark, sizeof(dark));
     }
@@ -41,6 +40,57 @@ inline HFONT make_ui_font(int pt, bool bold = false, bool underline = false, con
         DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, face);
 }
 
+inline Gdiplus::Color to_gp_color(COLORREF c, BYTE a = 255) {
+    return Gdiplus::Color(a, GetRValue(c), GetGValue(c), GetBValue(c));
+}
+
+inline void add_round_rect_path(Gdiplus::GraphicsPath& path, float x, float y, float w, float h, float r) {
+    float d = r * 2.0f;
+    if (d > w) d = w;
+    if (d > h) d = h;
+    if (d <= 0.5f) {
+        path.AddRectangle(Gdiplus::RectF(x, y, w, h));
+        return;
+    }
+    path.AddArc(x, y, d, d, 180.0f, 90.0f);
+    path.AddArc(x + w - d, y, d, d, 270.0f, 90.0f);
+    path.AddArc(x + w - d, y + h - d, d, d, 0.0f, 90.0f);
+    path.AddArc(x, y + h - d, d, d, 90.0f, 90.0f);
+    path.CloseFigure();
+}
+
+inline void fill_round_rect(Gdiplus::Graphics& g, float x, float y, float w, float h, float r, Gdiplus::Color fill, Gdiplus::Color border = Gdiplus::Color(0,0,0,0), float border_w = 1.0f) {
+    g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+    Gdiplus::GraphicsPath path;
+    add_round_rect_path(path, x, y, w, h, r);
+    Gdiplus::SolidBrush br(fill);
+    g.FillPath(&br, &path);
+    if (border.GetAlpha() > 0) {
+        Gdiplus::Pen pen(border, border_w);
+        g.DrawPath(&pen, &path);
+    }
+}
+
+inline void draw_ps5_led_bar(HDC hdc, int width, int y = 0, int height = 3) {
+    Gdiplus::Graphics g(hdc);
+    Gdiplus::LinearGradientBrush br(
+        Gdiplus::Point(0, y),
+        Gdiplus::Point(width > 0 ? width : 1, y),
+        Gdiplus::Color(0, 47, 129, 247),
+        Gdiplus::Color(0, 47, 129, 247)
+    );
+    Gdiplus::Color colors[5] = {
+        Gdiplus::Color(0, 47, 129, 247),
+        Gdiplus::Color(255, 47, 129, 247),
+        Gdiplus::Color(255, 0, 212, 255),
+        Gdiplus::Color(255, 47, 129, 247),
+        Gdiplus::Color(0, 47, 129, 247)
+    };
+    Gdiplus::REAL pos[5] = { 0.0f, 0.22f, 0.5f, 0.78f, 1.0f };
+    br.SetInterpolationColors(colors, pos, 5);
+    g.FillRectangle(&br, 0, y, width, height);
+}
+
 struct DarkBtnStyle {
     COLORREF bg;
     COLORREF bg_hover;
@@ -48,34 +98,72 @@ struct DarkBtnStyle {
     COLORREF fg;
     COLORREF border;
     HFONT font;
+    bool gradient = false;
+    COLORREF grad_end = RGB(0, 212, 255);
+    float radius = 8.0f;
+    bool dashed_border = false;
+    COLORREF parent_bg = RGB(8, 12, 20);
 };
 
 inline void draw_dark_button(const DRAWITEMSTRUCT* dis, const DarkBtnStyle& st) {
     HDC hdc = dis->hDC;
     RECT rc = dis->rcItem;
+    int w = rc.right - rc.left;
+    int h = rc.bottom - rc.top;
     bool disabled = (dis->itemState & ODS_DISABLED) != 0;
     bool pressed = (dis->itemState & ODS_SELECTED) != 0;
 
-    COLORREF fill = disabled ? st.bg_disabled : (pressed ? st.bg_hover : st.bg);
-    HBRUSH br = CreateSolidBrush(fill);
-    FillRect(hdc, &rc, br);
-    DeleteObject(br);
+    HDC mem = CreateCompatibleDC(hdc);
+    HBITMAP bmp = CreateCompatibleBitmap(hdc, w, h);
+    HGDIOBJ old_bmp = SelectObject(mem, bmp);
 
-    HPEN pen = CreatePen(PS_SOLID, 1, disabled ? RGB(48, 54, 61) : st.border);
-    HGDIOBJ old_pen = SelectObject(hdc, pen);
-    HGDIOBJ old_br = SelectObject(hdc, GetStockObject(NULL_BRUSH));
-    Rectangle(hdc, rc.left, rc.top, rc.right, rc.bottom);
-    SelectObject(hdc, old_br);
-    SelectObject(hdc, old_pen);
-    DeleteObject(pen);
+    HBRUSH pbr = CreateSolidBrush(st.parent_bg);
+    RECT full = { 0, 0, w, h };
+    FillRect(mem, &full, pbr);
+    DeleteObject(pbr);
+
+    {
+        Gdiplus::Graphics g(mem);
+        g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+        Gdiplus::GraphicsPath path;
+        add_round_rect_path(path, 0.5f, 0.5f, static_cast<float>(w - 2), static_cast<float>(h - 2), st.radius);
+
+        if (disabled) {
+            Gdiplus::SolidBrush br(to_gp_color(st.bg_disabled));
+            g.FillPath(&br, &path);
+        } else if (st.gradient) {
+            COLORREF c1 = pressed ? st.bg_hover : st.bg;
+            COLORREF c2 = pressed ? st.bg : st.grad_end;
+            Gdiplus::LinearGradientBrush br(
+                Gdiplus::Point(0, 0),
+                Gdiplus::Point(w > 0 ? w : 1, h > 0 ? h : 1),
+                to_gp_color(c1),
+                to_gp_color(c2)
+            );
+            g.FillPath(&br, &path);
+        } else {
+            COLORREF fill = pressed ? st.bg_hover : st.bg;
+            Gdiplus::SolidBrush br(to_gp_color(fill));
+            g.FillPath(&br, &path);
+        }
+
+        Gdiplus::Pen pen(disabled ? Gdiplus::Color(255, 48, 54, 61) : to_gp_color(st.border), st.dashed_border ? 1.5f : 1.0f);
+        if (st.dashed_border) pen.SetDashStyle(Gdiplus::DashStyleDash);
+        g.DrawPath(&pen, &path);
+    }
 
     wchar_t text[256]{};
     GetWindowTextW(dis->hwndItem, text, 256);
-    SetBkMode(hdc, TRANSPARENT);
-    SetTextColor(hdc, disabled ? RGB(139, 148, 158) : st.fg);
-    HGDIOBJ old_f = SelectObject(hdc, st.font);
-    DrawTextW(hdc, text, -1, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-    SelectObject(hdc, old_f);
+    SetBkMode(mem, TRANSPARENT);
+    SetTextColor(mem, disabled ? RGB(139, 148, 158) : st.fg);
+    HGDIOBJ old_f = SelectObject(mem, st.font);
+    DrawTextW(mem, text, -1, &full, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    SelectObject(mem, old_f);
+
+    BitBlt(hdc, rc.left, rc.top, w, h, mem, 0, 0, SRCCOPY);
+    SelectObject(mem, old_bmp);
+    DeleteObject(bmp);
+    DeleteDC(mem);
 }
 
 inline std::string browse_folder_dialog(HWND owner, const std::wstring& title, const std::string& initial_dir) {
@@ -160,9 +248,13 @@ inline HBITMAP decode_image_to_hbitmap(const std::vector<uint8_t>& bytes, int ta
             Gdiplus::Bitmap dst(target_w, target_h, PixelFormat32bppPARGB);
             Gdiplus::Graphics g(&dst);
             g.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
-            g.SetSmoothingMode(Gdiplus::SmoothingModeHighQuality);
+            g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
 
-            // ImageOps.fit 방식(중앙 크롭 비율 유지)
+            // 라운드 코너(10px) 클리핑으로 모던한 게임 아이콘 스타일 적용
+            Gdiplus::GraphicsPath clip_path;
+            add_round_rect_path(clip_path, 0.0f, 0.0f, static_cast<float>(target_w), static_cast<float>(target_h), 10.0f);
+            g.SetClip(&clip_path);
+
             UINT sw = src.GetWidth(), sh = src.GetHeight();
             double scale = (std::max)(static_cast<double>(target_w) / sw, static_cast<double>(target_h) / sh);
             double cw = target_w / scale, ch = target_h / scale;

@@ -33,21 +33,22 @@ using namespace gdj::win;
 
 namespace {
 
-constexpr COLORREF COL_BG_MAIN      = RGB(15, 23, 42);    // #0f172a
-constexpr COLORREF COL_BG_CARD      = RGB(30, 41, 59);    // #1e293b
-constexpr COLORREF COL_BG_DROP      = RGB(23, 37, 84);    // #172554
+// PS5 Obsidian Neon 다크 테마 팔레트 (시안 A)
+constexpr COLORREF COL_BG_MAIN      = RGB(8, 12, 20);     // #080c14
+constexpr COLORREF COL_BG_CARD      = RGB(15, 22, 35);    // #0f1623
+constexpr COLORREF COL_BG_DROP      = RGB(16, 30, 56);    // #101e38
 constexpr COLORREF COL_BG_DROP_OK   = RGB(20, 83, 45);    // #14532d
-constexpr COLORREF COL_BORDER       = RGB(51, 65, 85);    // #334155
-constexpr COLORREF COL_TEXT_PRIMARY = RGB(248, 250, 252); // #f8fafc
-constexpr COLORREF COL_TEXT_MUTED   = RGB(148, 163, 184); // #94a3b8
-constexpr COLORREF COL_TITLE_BLUE   = RGB(56, 189, 248);  // #38bdf8
-constexpr COLORREF COL_ACCENT       = RGB(37, 99, 235);   // #2563eb
-constexpr COLORREF COL_ACCENT_HOV   = RGB(29, 78, 216);   // #1d4ed8
-constexpr COLORREF COL_SEC_BTN      = RGB(51, 65, 85);    // #334155
+constexpr COLORREF COL_BORDER       = RGB(36, 52, 82);    // #243452
+constexpr COLORREF COL_TEXT_PRIMARY = RGB(238, 244, 255); // #eef4ff
+constexpr COLORREF COL_TEXT_MUTED   = RGB(139, 155, 180); // #8b9bb4
+constexpr COLORREF COL_TITLE_BLUE   = RGB(0, 212, 255);   // #00d4ff
+constexpr COLORREF COL_ACCENT       = RGB(47, 129, 247);  // #2f81f7
+constexpr COLORREF COL_ACCENT_HOV   = RGB(0, 212, 255);   // #00d4ff
+constexpr COLORREF COL_SEC_BTN      = RGB(21, 30, 46);    // #151e2e
 constexpr COLORREF COL_DANGER       = RGB(220, 38, 38);   // #dc2626
 constexpr COLORREF COL_DANGER_HOV   = RGB(185, 28, 28);   // #b91c1c
-constexpr COLORREF COL_LOG_BG       = RGB(2, 6, 23);      // #020617
-constexpr COLORREF COL_LOG_FG       = RGB(203, 213, 225); // #cbd5e1
+constexpr COLORREF COL_LOG_BG       = RGB(5, 8, 14);      // #05080e
+constexpr COLORREF COL_LOG_FG       = RGB(159, 179, 200); // #9fb3c8
 constexpr COLORREF COL_DUP_BG       = RGB(59, 38, 8);     // #3b2608
 constexpr COLORREF COL_DUP_FG       = RGB(253, 224, 71);  // #fde047
 constexpr COLORREF COL_SKIP_BG      = RGB(69, 10, 10);    // #450a0a
@@ -1156,8 +1157,8 @@ void switch_main_tab(int idx) {
 
 void layout_controls(int w, int h) {
     if (w < 600 || h < 450) return;
-    MoveWindow(g.lbl_title, 16, 12, 360, 32, TRUE);
-    MoveWindow(g.lbl_sub, 384, 18, std::max(150, w - 540), 22, TRUE);
+    MoveWindow(g.lbl_title, 60, 12, 340, 32, TRUE);
+    MoveWindow(g.lbl_sub, 404, 18, std::max(150, w - 560), 22, TRUE);
     MoveWindow(g.btn_open_gh, w - 136, 12, 120, 32, TRUE);
 
     // Auth card (y = 50..96)
@@ -1453,10 +1454,20 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             RECT rc{};
             GetClientRect(hwnd, &rc);
             FillRect(hdc, &rc, g.br_main);
-            RECT c1 = { 16, 50, rc.right - 16, 96 };
-            RECT c2 = { 16, 104, rc.right - 16, 176 };
-            FillRect(hdc, &c1, g.br_card);
-            FillRect(hdc, &c2, g.br_card);
+            draw_ps5_led_bar(hdc, rc.right, 0, 3);
+            {
+                Gdiplus::Graphics gp(hdc);
+                fill_round_rect(gp, 16.0f, 11.0f, 36.0f, 32.0f, 9.0f, to_gp_color(COL_ACCENT));
+                fill_round_rect(gp, 16.0f, 50.0f, static_cast<float>(rc.right - 32), 46.0f, 12.0f,
+                    to_gp_color(COL_BG_CARD), to_gp_color(COL_BORDER), 1.0f);
+                fill_round_rect(gp, 16.0f, 104.0f, static_cast<float>(rc.right - 32), 72.0f, 12.0f,
+                    to_gp_color(COL_BG_CARD), to_gp_color(COL_BORDER), 1.0f);
+            }
+            SetBkMode(hdc, TRANSPARENT);
+            SetTextColor(hdc, RGB(255, 255, 255));
+            SelectObject(hdc, g.f_small_bold);
+            RECT logo_rc = { 16, 11, 52, 43 };
+            DrawTextW(hdc, L"UP", -1, &logo_rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             return 1;
         }
         case WM_CTLCOLORSTATIC: {
@@ -1487,22 +1498,25 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                     g.drop_zone_green ? COL_BG_DROP_OK : COL_BG_DROP,
                     g.drop_zone_green ? COL_BG_DROP_OK : COL_BG_DROP,
                     COL_BORDER,
-                    RGB(186, 230, 253),
-                    g.drop_zone_green ? COL_OK_GREEN : COL_TITLE_BLUE,
-                    g.f_ui_bold
+                    COL_TITLE_BLUE,
+                    g.drop_zone_green ? COL_OK_GREEN : COL_ACCENT,
+                    g.f_ui_bold,
+                    false, COL_ACCENT_HOV, 10.0f, true, COL_BG_MAIN
                 });
                 return TRUE;
             }
             if (id == IDC_BTN_REMOTE_DEL) {
-                draw_dark_button(dis, { COL_DANGER, COL_DANGER_HOV, COL_BORDER, RGB(255,255,255), COL_DANGER, g.f_ui_bold });
+                draw_dark_button(dis, { COL_DANGER, COL_DANGER_HOV, COL_BORDER, RGB(255,255,255), COL_DANGER, g.f_ui_bold, false, COL_DANGER_HOV, 8.0f, false, COL_BG_MAIN });
                 return TRUE;
             }
             if (id == IDC_BTN_VERIFY_TOKEN || id == IDC_BTN_WATCH_TOGGLE || id == IDC_BTN_ADD_FILES ||
                 id == IDC_BTN_APPLY_EDIT || id == IDC_BTN_UPLOAD || id == IDC_BTN_REMOTE_SEARCH) {
-                draw_dark_button(dis, { COL_ACCENT, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT, g.f_ui_bold });
+                COLORREF pbg = (id == IDC_BTN_VERIFY_TOKEN || id == IDC_BTN_WATCH_TOGGLE) ? COL_BG_CARD : COL_BG_MAIN;
+                draw_dark_button(dis, { COL_ACCENT, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT, g.f_ui_bold, true, COL_ACCENT_HOV, 8.0f, false, pbg });
                 return TRUE;
             }
-            draw_dark_button(dis, { COL_SEC_BTN, COL_BORDER, COL_BORDER, COL_TEXT_PRIMARY, COL_BORDER, g.f_ui });
+            COLORREF pbg = (id == IDC_BTN_TOKEN_HELP || id == IDC_BTN_CHANGE_TOKEN || id == IDC_BTN_SYNC_SAVED || id == IDC_BTN_WATCH_BROWSE || id == IDC_BTN_WATCH_NOW) ? COL_BG_CARD : COL_BG_MAIN;
+            draw_dark_button(dis, { COL_SEC_BTN, COL_BORDER, COL_BORDER, COL_TEXT_PRIMARY, COL_BORDER, g.f_ui, false, COL_ACCENT_HOV, 8.0f, false, pbg });
             return TRUE;
         }
         case WM_NOTIFY: {
@@ -1846,6 +1860,10 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
     INITCOMMONCONTROLSEX icc{ sizeof(icc), ICC_TAB_CLASSES | ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS | ICC_STANDARD_CLASSES };
     InitCommonControlsEx(&icc);
 
+    ULONG_PTR gdiplus_token = 0;
+    Gdiplus::GdiplusStartupInput gdi_in;
+    Gdiplus::GdiplusStartup(&gdiplus_token, &gdi_in, nullptr);
+
     g.hInst = hInst;
     g.base_dir = get_exe_dir_utf8();
     g.config_file = g.base_dir + "\\uploader_config.json";
@@ -1874,6 +1892,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
         DispatchMessageW(&msg);
     }
 
+    Gdiplus::GdiplusShutdown(gdiplus_token);
     CoUninitialize();
     return static_cast<int>(msg.wParam);
 }
