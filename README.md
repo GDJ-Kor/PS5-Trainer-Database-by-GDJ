@@ -1,8 +1,8 @@
 # GDJ PS5 Trainers (EN/KO)
 # GDJ PS5 트레이너 (영문/한글)
 
-211 trainer files · 2027 cheats · by GDJ
-트레이너 파일 211개 · 항목 2027개 · 제작 GDJ
+212 trainer files · 2037 cheats · by GDJ
+트레이너 파일 212개 · 항목 2037개 · 제작 GDJ
 
 Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 
@@ -77,6 +77,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | : 007 First Light | 007 퍼스트 라이트 | PPSA11386 | 01.018.000 | 1 | [PPSA11386_01.018.000.mc4](mc4/PPSA11386_01.018.000.mc4) |
 | Stellar Blade | 스텔라 블레이드 | PPSA13195 | 01.014.001 | 10 | [PPSA13195_01.014.001.mc4](mc4/PPSA13195_01.014.001.mc4) |
 | Stellar Blade | 스텔라 블레이드 | PPSA13195 | 01.014.001 | 10 | [PPSA13195_01.014.001.xml](mc4/PPSA13195_01.014.001.xml) |
+| Stellar Blade Complete Edition | 스텔라 블레이드 CE | PPSA13195 | 01.015.000 | 10 | [PPSA13195_01.015.000.mc4](mc4/PPSA13195_01.015.000.mc4) |
 | Horizon Zero Dawn Remastered | 호라이즌 제로 던 리마스터 | PPSA13427 | 01.008.001 | 7 | [PPSA13427_01.008.001.mc4](mc4/PPSA13427_01.008.001.mc4) |
 | Horizon Zero Dawn Remastered | 호라이즌 제로 던 리마스터 | PPSA13427 | 01.009.000 | 9 | [PPSA13427_01.009.000.mc4](mc4/PPSA13427_01.009.000.mc4) |
 | Horizon Zero Dawn Remastered | Horizon Zero Dawn 리마스터 | PPSA13428 | 01.008.001 | 7 | [PPSA13428_01.008.001.mc4](mc4/PPSA13428_01.008.001.mc4) |
