@@ -1356,6 +1356,27 @@
       "uploaded_at": "2026-12-20T15:56:23Z",
       "version": "01.014.001"
     },
+    "PPSA13195_01.015.000.mc4": {
+      "cheat_titles": [
+        "One-Hit Kills || 한 방 처치",
+        "Ignore Hits || 피격 방지",
+        "Infinite HP || 체력 무한",
+        "Infinite Beta Energy || 베타 에너지 무한",
+        "Infinite Shield || 실드 무한",
+        "Infinite Combat Items || 전투 소모품 무한",
+        "Max Money || 소지금 최대",
+        "Max SP on Use || 스킬 포인트 최대 (사용 시)",
+        "All Trophies || 트로피 일괄 획득",
+        "All Cosmetics || 외형 일괄 획득"
+      ],
+      "cheats": "10",
+      "filename": "PPSA13195_01.015.000.mc4",
+      "game_en": "Stellar Blade Complete Edition",
+      "game_ko": "스텔라 블레이드 CE",
+      "title_id": "PPSA13195",
+      "uploaded_at": "2026-12-30T18:07:27Z",
+      "version": "01.015.000"
+    },
     "PPSA13427_01.008.001.mc4": {
       "cheat_titles": [
         "피격 무효",
@@ -4349,5 +4370,5 @@
       "version": "00.001.000"
     }
   },
-  "updated_at": "2026-12-30T03:28:08Z"
+  "updated_at": "2026-12-30T18:07:27Z"
 }
