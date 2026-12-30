@@ -151,7 +151,7 @@ Instagram: [@gdjps5tr](https://www.instagram.com/gdjps5tr/)
 | Ninja Gaiden 4 | NINJA GAIDEN 4 | PPSA25258 | 01.004.000 | 24 | [PPSA25258_01.004.000.mc4](mc4/PPSA25258_01.004.000.mc4) |
 | Crimson Desert | 붉은사막 | PPSA25286 | 01.000.151 | 5 | [PPSA25286_01.000.151.mc4](mc4/PPSA25286_01.000.151.mc4) |
 | Crimson Desert | 붉은사막 | PPSA25286 | 01.000.568 | 10 | [PPSA25286_01.000.568.mc4](mc4/PPSA25286_01.000.568.mc4) |
-| Attack on Titan 3 | 진격의거인３ | PPSA25406 | 01.002.000 | 12 | [PPSA25406_01.002.000.mc4](mc4/PPSA25406_01.002.000.mc4) |
+| Attack on Titan 3 Deluxe Edition | 진격의거인３ | PPSA25406 | 01.002.000 | 12 | [PPSA25406_01.002.000.mc4](mc4/PPSA25406_01.002.000.mc4) |
 | Demon Slayer: The Hinokami Chronicles 2 | 귀멸의 칼날 히노카미 혈풍담 2 | PPSA25428 | 01.007.000 | 15 | [PPSA25428_01.007.000.mc4](mc4/PPSA25428_01.007.000.mc4) |
 | Demon Slayer: The Hinokami Chronicles 2 | 귀멸의 칼날 히노카미 혈풍담 2 | PPSA25428 | 02.000.001 | 15 | [PPSA25428_02.000.001.mc4](mc4/PPSA25428_02.000.001.mc4) |
 | Atelier Yumia | 유미아의 아틀리에 | PPSA25469 | 01.007.000 | 5 | [PPSA25469_01.007.000.mc4](mc4/PPSA25469_01.007.000.mc4) |
