@@ -70,7 +70,8 @@ enum CtrlId {
     IDC_BTN_WATCH_BROWSE,
     IDC_BTN_WATCH_NOW,
     IDC_BTN_WATCH_TOGGLE,
-    IDC_TAB_MAIN,
+    IDC_TAB_BTN_UPLOAD,
+    IDC_TAB_BTN_REMOTE,
     // Tab 0
     IDC_BTN_ADD_FILES,
     IDC_BTN_ADD_FOLDER,
@@ -173,8 +174,9 @@ struct AppState {
     HWND lbl_watch = nullptr, edit_watch_dir = nullptr, btn_watch_browse = nullptr, btn_watch_now = nullptr, btn_watch_toggle = nullptr;
     HWND lbl_watch_badge = nullptr, lbl_watch_status = nullptr;
 
-    // Tabs
-    HWND tab_main = nullptr;
+    // Tabs (심플한 라운드 필 탭 버튼)
+    HWND btn_tab_upload = nullptr, btn_tab_remote = nullptr;
+    int active_tab = 0;
 
     // Tab 0 (Upload)
     HWND btn_add_files = nullptr, btn_add_folder = nullptr, btn_remove_sel = nullptr, btn_clear_all = nullptr, lbl_wait_cnt = nullptr;
@@ -1143,6 +1145,7 @@ void delete_selected_remote() {
 }
 
 void switch_main_tab(int idx) {
+    g.active_tab = idx;
     int s0 = (idx == 0) ? SW_SHOW : SW_HIDE;
     int s1 = (idx == 1) ? SW_SHOW : SW_HIDE;
     for (HWND h : { g.btn_add_files, g.btn_add_folder, g.btn_remove_sel, g.btn_clear_all, g.lbl_wait_cnt, g.btn_drop_zone, g.lv_upload,
@@ -1153,96 +1156,121 @@ void switch_main_tab(int idx) {
     for (HWND h : { g.lbl_rem_search, g.edit_rem_search, g.btn_rem_search, g.btn_rem_sync, g.lbl_rem_cnt, g.btn_rem_del, g.lbl_rem_notice, g.lv_remote }) {
         ShowWindow(h, s1);
     }
+    InvalidateRect(g.btn_tab_upload, nullptr, FALSE);
+    InvalidateRect(g.btn_tab_remote, nullptr, FALSE);
 }
 
 void layout_controls(int w, int h) {
-    if (w < 600 || h < 450) return;
-    MoveWindow(g.lbl_title, 60, 12, 340, 32, TRUE);
-    MoveWindow(g.lbl_sub, 404, 18, std::max(150, w - 560), 22, TRUE);
-    MoveWindow(g.btn_open_gh, w - 136, 12, 120, 32, TRUE);
+    if (w < 640 || h < 500) return;
+    // 1. 상단 헤더 (y = 10..44)
+    MoveWindow(g.lbl_title, 62, 11, 360, 30, TRUE);
+    MoveWindow(g.lbl_sub, 428, 17, std::max(140, w - 570), 20, TRUE);
+    MoveWindow(g.btn_open_gh, w - 134, 12, 118, 32, TRUE);
 
-    // Auth card (y = 50..96)
-    MoveWindow(g.lbl_tok, 28, 63, 122, 22, TRUE);
-    MoveWindow(g.edit_tok, 154, 59, 310, 28, TRUE);
-    MoveWindow(g.chk_show_tok, 472, 62, 56, 22, TRUE);
-    MoveWindow(g.btn_verify_tok, 536, 58, 186, 30, TRUE);
-    MoveWindow(g.btn_tok_help, w - 144, 58, 116, 30, TRUE);
+    // 2. 인증 카드 (y = 50..96)
+    MoveWindow(g.lbl_tok, 28, 63, 124, 22, TRUE);
+    int tok_w = std::max(180, w - 156 - 62 - 196 - 130 - 36);
+    MoveWindow(g.edit_tok, 156, 60, tok_w, 26, TRUE);
+    MoveWindow(g.chk_show_tok, 164 + tok_w, 62, 54, 22, TRUE);
+    MoveWindow(g.btn_verify_tok, 224 + tok_w, 58, 188, 30, TRUE);
+    MoveWindow(g.btn_tok_help, w - 142, 58, 114, 30, TRUE);
 
     MoveWindow(g.lbl_auth_saved, 28, 63, std::max(200, w - 340), 22, TRUE);
-    MoveWindow(g.btn_sync_saved, w - 278, 58, 146, 30, TRUE);
+    MoveWindow(g.btn_sync_saved, w - 280, 58, 148, 30, TRUE);
     MoveWindow(g.btn_change_tok, w - 124, 58, 96, 30, TRUE);
 
-    // Watch card (y = 104..176)
-    MoveWindow(g.lbl_watch, 28, 117, 122, 22, TRUE);
-    int wdir_w = std::max(180, w - 154 - 92 - 178 - 146 - 46);
-    MoveWindow(g.edit_watch_dir, 154, 113, wdir_w, 28, TRUE);
-    MoveWindow(g.btn_watch_browse, 162 + wdir_w, 112, 86, 30, TRUE);
-    MoveWindow(g.btn_watch_now, 254 + wdir_w, 112, 172, 30, TRUE);
-    MoveWindow(g.btn_watch_toggle, w - 166, 112, 138, 30, TRUE);
-    MoveWindow(g.lbl_watch_badge, 28, 148, 136, 22, TRUE);
-    MoveWindow(g.lbl_watch_status, 172, 149, std::max(200, w - 200), 20, TRUE);
+    // 3. 자동 감시 카드 (y = 104..176)
+    MoveWindow(g.lbl_watch, 28, 117, 124, 22, TRUE);
+    int wdir_w = std::max(180, w - 156 - 92 - 178 - 148 - 44);
+    MoveWindow(g.edit_watch_dir, 156, 114, wdir_w, 26, TRUE);
+    MoveWindow(g.btn_watch_browse, 164 + wdir_w, 112, 84, 30, TRUE);
+    MoveWindow(g.btn_watch_now, 254 + wdir_w, 112, 170, 30, TRUE);
+    MoveWindow(g.btn_watch_toggle, w - 168, 112, 140, 30, TRUE);
+    MoveWindow(g.lbl_watch_badge, 28, 148, 140, 22, TRUE);
+    MoveWindow(g.lbl_watch_status, 176, 149, std::max(200, w - 204), 20, TRUE);
 
-    // Bottom (progress + log)
-    int log_h = 84;
-    int log_y = h - log_h - 10;
-    int prog_h = 14;
+    // 4. 하단 진행률 & 로그 (고정)
+    int log_h = 78;
+    int log_y = h - log_h - 12;
+    int prog_h = 12;
     int prog_y = log_y - prog_h - 6;
     MoveWindow(g.progress, 16, prog_y, w - 32, prog_h, TRUE);
     MoveWindow(g.edit_log, 16, log_y, w - 32, log_h, TRUE);
 
-    int tab_y = 184;
-    int tab_h = std::max(220, prog_y - tab_y - 8);
-    MoveWindow(g.tab_main, 16, tab_y, w - 32, tab_h, TRUE);
+    // 5. 라운드 필 탭 바 (y = 186..220)
+    int tab_y = 186;
+    MoveWindow(g.btn_tab_upload, 16, tab_y, 176, 32, TRUE);
+    MoveWindow(g.btn_tab_remote, 200, tab_y, 246, 32, TRUE);
 
-    int ix = 26, iw = w - 52;
-    int cur_y = tab_y + 36;
+    // 메인 콘텐츠 카드 영역: y = 226 .. prog_y - 8
+    int card_y = tab_y + 40;
+    int card_h = std::max(240, prog_y - card_y - 8);
+    int ix = 28;
+    int iw = w - 56;
 
-    // Tab 0
-    MoveWindow(g.btn_add_files, ix, cur_y, 252, 32, TRUE);
-    MoveWindow(g.btn_add_folder, ix + 258, cur_y, 130, 32, TRUE);
-    MoveWindow(g.btn_remove_sel, ix + 394, cur_y, 120, 32, TRUE);
-    MoveWindow(g.btn_clear_all, ix + 520, cur_y, 100, 32, TRUE);
-    MoveWindow(g.lbl_wait_cnt, w - 160, cur_y + 6, 130, 22, TRUE);
+    // === Tab 0 (업로드) ===
+    int tb_y = card_y + 10;
+    MoveWindow(g.btn_add_files, ix, tb_y, 236, 30, TRUE);
+    MoveWindow(g.btn_add_folder, ix + 244, tb_y, 126, 30, TRUE);
+    MoveWindow(g.btn_remove_sel, ix + 378, tb_y, 108, 30, TRUE);
+    MoveWindow(g.btn_clear_all, ix + 494, tb_y, 92, 30, TRUE);
+    MoveWindow(g.lbl_wait_cnt, w - 160, tb_y + 5, 130, 20, TRUE);
 
-    MoveWindow(g.btn_drop_zone, ix, cur_y + 38, iw, 38, TRUE);
+    MoveWindow(g.btn_drop_zone, ix, tb_y + 38, iw, 36, TRUE);
 
-    int act_y = tab_y + tab_h - 46;
-    int edit_y = act_y - 68;
-    int lv_y = cur_y + 82;
+    // 하단 액션 바 & 2줄 편집 패널 (여유로운 공간 배분으로 글씨 밀림 방지)
+    int act_y = card_y + card_h - 44;
+    int edit_h = 94;
+    int edit_y = act_y - edit_h - 8;
+    int lv_y = tb_y + 82;
     int lv_h = std::max(90, edit_y - lv_y - 8);
     MoveWindow(g.lv_upload, ix, lv_y, iw, lv_h, TRUE);
 
-    MoveWindow(g.lbl_edit_hint, ix + 8, edit_y + 6, iw - 16, 18, TRUE);
-    int ey = edit_y + 30;
-    MoveWindow(g.lbl_tid, ix + 8, ey + 4, 58, 22, TRUE);
-    MoveWindow(g.edit_tid, ix + 68, ey, 95, 28, TRUE);
-    MoveWindow(g.lbl_ver, ix + 170, ey + 4, 54, 22, TRUE);
-    MoveWindow(g.edit_ver, ix + 226, ey, 85, 28, TRUE);
-    MoveWindow(g.lbl_en, ix + 318, ey + 4, 74, 22, TRUE);
-    int en_w = std::max(110, (iw - 620) / 2);
-    MoveWindow(g.edit_en, ix + 394, ey, en_w, 28, TRUE);
-    MoveWindow(g.lbl_ko, ix + 402 + en_w, ey + 4, 78, 22, TRUE);
-    MoveWindow(g.edit_ko, ix + 482 + en_w, ey, en_w, 28, TRUE);
-    int ch_x = ix + 490 + en_w * 2;
-    MoveWindow(g.lbl_ch, ch_x, ey + 4, 50, 22, TRUE);
-    MoveWindow(g.edit_ch, ch_x + 52, ey, 48, 28, TRUE);
-    MoveWindow(g.btn_lookup, w - 208, ey - 1, 102, 30, TRUE);
-    MoveWindow(g.btn_apply_edit, w - 100, ey - 1, 68, 30, TRUE);
+    // ListView 컬럼 폭 자동 맞춤
+    {
+        int uw[7] = { 210, 200, 105, 100, 68, 220, 160 };
+        int fixed = 0;
+        for (int i = 0; i < 6; ++i) fixed += uw[i];
+        int rem = std::max(140, iw - fixed - 24);
+        uw[6] = rem;
+        for (int i = 0; i < 7; ++i) ListView_SetColumnWidth(g.lv_upload, i, uw[i]);
+    }
 
-    MoveWindow(g.chk_upd_readme, ix + 8, act_y + 8, 380, 24, TRUE);
-    MoveWindow(g.lbl_commit, ix + 396, act_y + 10, 120, 22, TRUE);
-    MoveWindow(g.edit_commit, ix + 520, act_y + 6, std::max(120, w - ix - 520 - 220), 28, TRUE);
-    MoveWindow(g.btn_upload, w - 206, act_y + 4, 174, 34, TRUE);
+    // 2줄 편집 패널 (절대 겹치지 않는 여유 그리드)
+    MoveWindow(g.lbl_edit_hint, ix + 10, edit_y + 6, iw - 20, 18, TRUE);
+    int r1y = edit_y + 28;
+    MoveWindow(g.lbl_tid, ix + 10, r1y + 4, 62, 20, TRUE);
+    MoveWindow(g.edit_tid, ix + 74, r1y, 120, 26, TRUE);
+    MoveWindow(g.lbl_ver, ix + 206, r1y + 4, 58, 20, TRUE);
+    MoveWindow(g.edit_ver, ix + 266, r1y, 110, 26, TRUE);
+    MoveWindow(g.lbl_ch, ix + 388, r1y + 4, 54, 20, TRUE);
+    MoveWindow(g.edit_ch, ix + 444, r1y, 70, 26, TRUE);
+    MoveWindow(g.btn_lookup, w - 224, r1y - 1, 106, 28, TRUE);
+    MoveWindow(g.btn_apply_edit, w - 110, r1y - 1, 74, 28, TRUE);
 
-    // Tab 1
-    MoveWindow(g.lbl_rem_search, ix, cur_y + 6, 250, 22, TRUE);
-    MoveWindow(g.edit_rem_search, ix + 254, cur_y + 2, 230, 28, TRUE);
-    MoveWindow(g.btn_rem_search, ix + 492, cur_y + 1, 82, 30, TRUE);
-    MoveWindow(g.btn_rem_sync, ix + 580, cur_y + 1, 88, 30, TRUE);
-    MoveWindow(g.lbl_rem_cnt, ix + 676, cur_y + 6, std::max(100, w - ix - 676 - 250), 22, TRUE);
-    MoveWindow(g.btn_rem_del, w - 246, cur_y + 1, 214, 32, TRUE);
-    MoveWindow(g.lbl_rem_notice, ix, cur_y + 38, iw, 26, TRUE);
-    MoveWindow(g.lv_remote, ix, cur_y + 70, iw, std::max(120, tab_y + tab_h - (cur_y + 70) - 10), TRUE);
+    int r2y = edit_y + 60;
+    int half_w = std::max(140, (iw - 200) / 2);
+    MoveWindow(g.lbl_en, ix + 10, r2y + 4, 78, 20, TRUE);
+    MoveWindow(g.edit_en, ix + 90, r2y, half_w, 26, TRUE);
+    int ko_lx = ix + 106 + half_w;
+    MoveWindow(g.lbl_ko, ko_lx, r2y + 4, 82, 20, TRUE);
+    MoveWindow(g.edit_ko, ko_lx + 84, r2y, std::max(140, (ix + iw - 10) - (ko_lx + 84)), 26, TRUE);
+
+    // 하단 업로드 액션 줄
+    MoveWindow(g.chk_upd_readme, ix + 4, act_y + 8, 370, 22, TRUE);
+    MoveWindow(g.lbl_commit, ix + 384, act_y + 9, 116, 20, TRUE);
+    MoveWindow(g.edit_commit, ix + 502, act_y + 6, std::max(120, (w - 224) - (ix + 502)), 26, TRUE);
+    MoveWindow(g.btn_upload, w - 212, act_y + 2, 184, 34, TRUE);
+
+    // === Tab 1 (조회 / 삭제) ===
+    MoveWindow(g.lbl_rem_search, ix, tb_y + 5, 240, 20, TRUE);
+    MoveWindow(g.edit_rem_search, ix + 244, tb_y + 2, 230, 26, TRUE);
+    MoveWindow(g.btn_rem_search, ix + 482, tb_y, 80, 30, TRUE);
+    MoveWindow(g.btn_rem_sync, ix + 568, tb_y, 88, 30, TRUE);
+    MoveWindow(g.lbl_rem_cnt, ix + 664, tb_y + 5, std::max(100, (w - 252) - (ix + 664)), 20, TRUE);
+    MoveWindow(g.btn_rem_del, w - 244, tb_y, 216, 30, TRUE);
+    MoveWindow(g.lbl_rem_notice, ix, tb_y + 38, iw, 22, TRUE);
+    MoveWindow(g.lv_remote, ix, tb_y + 66, iw, std::max(120, (card_y + card_h - 12) - (tb_y + 66)), TRUE);
 }
 
 LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
@@ -1302,26 +1330,23 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             g.lbl_watch_status = CreateWindowW(L"STATIC", L"자동 감시가 꺼져 있습니다. 폴더 지정 후 [▶ 자동 감시 시작]을 눌러주세요. (위치 자동 저장)", WS_CHILD | WS_VISIBLE, 0,0,0,0, hwnd, nullptr, g.hInst, nullptr);
             SendMessageW(g.lbl_watch_status, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_small), TRUE);
 
-            // Main Tabs
-            g.tab_main = CreateWindowW(WC_TABCONTROLW, L"", WS_CHILD | WS_VISIBLE | TCS_TABS, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_TAB_MAIN), g.hInst, nullptr);
-            SendMessageW(g.tab_main, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_ui_bold), TRUE);
-            TCITEMW tie{ TCIF_TEXT };
-            tie.pszText = const_cast<wchar_t*>(L"  📤 트레이너 업로드  "); TabCtrl_InsertItem(g.tab_main, 0, &tie);
-            tie.pszText = const_cast<wchar_t*>(L"  🗂 GitHub 등록 목록 조회 / 삭제  "); TabCtrl_InsertItem(g.tab_main, 1, &tie);
+            // 라운드 필 탭 버튼 (기본 Win32 탭 대신 다운로더 스타일 모던 탭)
+            g.btn_tab_upload = CreateWindowW(L"BUTTON", L"📤 트레이너 업로드", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_TAB_BTN_UPLOAD), g.hInst, nullptr);
+            g.btn_tab_remote = CreateWindowW(L"BUTTON", L"🗂 GitHub 등록 목록 조회 / 삭제", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_TAB_BTN_REMOTE), g.hInst, nullptr);
 
             // Tab 0
-            g.btn_add_files = CreateWindowW(L"BUTTON", L"📄 트레이너 파일 추가 (.mc4/.shn/.json)", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_ADD_FILES), g.hInst, nullptr);
+            g.btn_add_files = CreateWindowW(L"BUTTON", L"📄 트레이너 파일 추가 (.mc4/.shn)", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_ADD_FILES), g.hInst, nullptr);
             g.btn_add_folder = CreateWindowW(L"BUTTON", L"📁 폴더 전체 추가", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_ADD_FOLDER), g.hInst, nullptr);
-            g.btn_remove_sel = CreateWindowW(L"BUTTON", L"목록에서 제거", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_REMOVE_SEL), g.hInst, nullptr);
+            g.btn_remove_sel = CreateWindowW(L"BUTTON", L"선택 제거", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_REMOVE_SEL), g.hInst, nullptr);
             g.btn_clear_all = CreateWindowW(L"BUTTON", L"목록 비우기", WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_CLEAR_ALL), g.hInst, nullptr);
             g.lbl_wait_cnt = CreateWindowW(L"STATIC", L"대기 파일: 0개", WS_CHILD | WS_VISIBLE | SS_RIGHT, 0,0,0,0, hwnd, nullptr, g.hInst, nullptr);
-            SendMessageW(g.lbl_wait_cnt, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_ui), TRUE);
+            SendMessageW(g.lbl_wait_cnt, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_ui_bold), TRUE);
 
-            g.btn_drop_zone = CreateWindowW(L"BUTTON", L"📥 .mc4 / .shn / .json / .xml 파일을 드래그 앤 드롭하세요 — 품번(Title ID)·게임 제목·트레이너 항목 누락 파일은 자동 제외됩니다",
+            g.btn_drop_zone = CreateWindowW(L"BUTTON", L"📥 .mc4 / .shn / .json / .xml 파일을 여기에 끌어다 놓으세요 (자동 분석 · 누락 파일 자동 제외)",
                 WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BTN_DROP_ZONE), g.hInst, nullptr);
 
-            g.lv_upload = CreateWindowExW(WS_EX_CLIENTEDGE, WC_LISTVIEWW, L"",
-                WS_CHILD | WS_VISIBLE | LVS_REPORT | LVS_SHOWSELALWAYS, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_LV_UPLOAD), g.hInst, nullptr);
+            g.lv_upload = CreateWindowExW(0, WC_LISTVIEWW, L"",
+                WS_CHILD | WS_VISIBLE | WS_BORDER | LVS_REPORT | LVS_SHOWSELALWAYS, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_LV_UPLOAD), g.hInst, nullptr);
             SendMessageW(g.lv_upload, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_ui), TRUE);
             ListView_SetExtendedListViewStyle(g.lv_upload, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_DOUBLEBUFFER);
             ListView_SetBkColor(g.lv_upload, COL_BG_MAIN);
@@ -1462,6 +1487,12 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                     to_gp_color(COL_BG_CARD), to_gp_color(COL_BORDER), 1.0f);
                 fill_round_rect(gp, 16.0f, 104.0f, static_cast<float>(rc.right - 32), 72.0f, 12.0f,
                     to_gp_color(COL_BG_CARD), to_gp_color(COL_BORDER), 1.0f);
+                // 메인 탭 콘텐츠 라운드 카드
+                int prog_y = rc.bottom - 78 - 12 - 12 - 6;
+                int card_y = 226;
+                int card_h = std::max(240, prog_y - card_y - 8);
+                fill_round_rect(gp, 16.0f, static_cast<float>(card_y), static_cast<float>(rc.right - 32), static_cast<float>(card_h), 12.0f,
+                    to_gp_color(COL_BG_CARD), to_gp_color(COL_BORDER), 1.0f);
             }
             SetBkMode(hdc, TRANSPARENT);
             SetTextColor(hdc, RGB(255, 255, 255));
@@ -1474,8 +1505,9 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             HDC hdc = reinterpret_cast<HDC>(wp);
             HWND ctrl = reinterpret_cast<HWND>(lp);
             if (ctrl == g.lbl_title) { SetBkColor(hdc, COL_BG_MAIN); SetTextColor(hdc, COL_TITLE_BLUE); return reinterpret_cast<LRESULT>(g.br_main); }
-            if (ctrl == g.lbl_sub || ctrl == g.lbl_wait_cnt || ctrl == g.lbl_rem_cnt) { SetBkColor(hdc, COL_BG_MAIN); SetTextColor(hdc, COL_TEXT_MUTED); return reinterpret_cast<LRESULT>(g.br_main); }
-            if (ctrl == g.lbl_rem_search) { SetBkColor(hdc, COL_BG_MAIN); SetTextColor(hdc, COL_TEXT_PRIMARY); return reinterpret_cast<LRESULT>(g.br_main); }
+            if (ctrl == g.lbl_sub) { SetBkColor(hdc, COL_BG_MAIN); SetTextColor(hdc, COL_TEXT_MUTED); return reinterpret_cast<LRESULT>(g.br_main); }
+            if (ctrl == g.lbl_wait_cnt || ctrl == g.lbl_rem_cnt) { SetBkColor(hdc, COL_BG_CARD); SetTextColor(hdc, COL_TEXT_MUTED); return reinterpret_cast<LRESULT>(g.br_card); }
+            if (ctrl == g.lbl_rem_search) { SetBkColor(hdc, COL_BG_CARD); SetTextColor(hdc, COL_TEXT_PRIMARY); return reinterpret_cast<LRESULT>(g.br_card); }
             if (ctrl == g.lbl_rem_notice) { SetBkColor(hdc, COL_BG_CARD); SetTextColor(hdc, COL_WARN_YELLOW); return reinterpret_cast<LRESULT>(g.br_card); }
             if (ctrl == g.lbl_auth_saved) { SetBkColor(hdc, COL_BG_CARD); SetTextColor(hdc, COL_OK_GREEN); return reinterpret_cast<LRESULT>(g.br_card); }
             if (ctrl == g.lbl_watch_status) { SetBkColor(hdc, COL_BG_CARD); SetTextColor(hdc, g.watch_status_fg); return reinterpret_cast<LRESULT>(g.br_card); }
@@ -1493,6 +1525,15 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         case WM_DRAWITEM: {
             auto* dis = reinterpret_cast<DRAWITEMSTRUCT*>(lp);
             int id = dis->CtlID;
+            if (id == IDC_TAB_BTN_UPLOAD || id == IDC_TAB_BTN_REMOTE) {
+                bool sel = (id == IDC_TAB_BTN_UPLOAD && g.active_tab == 0) || (id == IDC_TAB_BTN_REMOTE && g.active_tab == 1);
+                draw_dark_button(dis, {
+                    sel ? COL_ACCENT : COL_BG_CARD, COL_ACCENT_HOV, COL_BORDER,
+                    sel ? RGB(255,255,255) : COL_TEXT_MUTED,
+                    sel ? COL_ACCENT : COL_BORDER, g.f_ui_bold, sel, COL_ACCENT_HOV, 9.0f, false, COL_BG_MAIN
+                });
+                return TRUE;
+            }
             if (id == IDC_BTN_DROP_ZONE) {
                 draw_dark_button(dis, {
                     g.drop_zone_green ? COL_BG_DROP_OK : COL_BG_DROP,
@@ -1501,29 +1542,26 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                     COL_TITLE_BLUE,
                     g.drop_zone_green ? COL_OK_GREEN : COL_ACCENT,
                     g.f_ui_bold,
-                    false, COL_ACCENT_HOV, 10.0f, true, COL_BG_MAIN
+                    false, COL_ACCENT_HOV, 10.0f, true, COL_BG_CARD
                 });
                 return TRUE;
             }
             if (id == IDC_BTN_REMOTE_DEL) {
-                draw_dark_button(dis, { COL_DANGER, COL_DANGER_HOV, COL_BORDER, RGB(255,255,255), COL_DANGER, g.f_ui_bold, false, COL_DANGER_HOV, 8.0f, false, COL_BG_MAIN });
+                draw_dark_button(dis, { COL_DANGER, COL_DANGER_HOV, COL_BORDER, RGB(255,255,255), COL_DANGER, g.f_ui_bold, false, COL_DANGER_HOV, 8.0f, false, COL_BG_CARD });
                 return TRUE;
             }
             if (id == IDC_BTN_VERIFY_TOKEN || id == IDC_BTN_WATCH_TOGGLE || id == IDC_BTN_ADD_FILES ||
                 id == IDC_BTN_APPLY_EDIT || id == IDC_BTN_UPLOAD || id == IDC_BTN_REMOTE_SEARCH) {
-                COLORREF pbg = (id == IDC_BTN_VERIFY_TOKEN || id == IDC_BTN_WATCH_TOGGLE) ? COL_BG_CARD : COL_BG_MAIN;
-                draw_dark_button(dis, { COL_ACCENT, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT, g.f_ui_bold, true, COL_ACCENT_HOV, 8.0f, false, pbg });
+                draw_dark_button(dis, { COL_ACCENT, COL_ACCENT_HOV, COL_BORDER, RGB(255,255,255), COL_ACCENT, g.f_ui_bold, true, COL_ACCENT_HOV, 8.0f, false, COL_BG_CARD });
                 return TRUE;
             }
-            COLORREF pbg = (id == IDC_BTN_TOKEN_HELP || id == IDC_BTN_CHANGE_TOKEN || id == IDC_BTN_SYNC_SAVED || id == IDC_BTN_WATCH_BROWSE || id == IDC_BTN_WATCH_NOW) ? COL_BG_CARD : COL_BG_MAIN;
+            COLORREF pbg = (id == IDC_BTN_OPEN_GH) ? COL_BG_MAIN : COL_BG_CARD;
             draw_dark_button(dis, { COL_SEC_BTN, COL_BORDER, COL_BORDER, COL_TEXT_PRIMARY, COL_BORDER, g.f_ui, false, COL_ACCENT_HOV, 8.0f, false, pbg });
             return TRUE;
         }
         case WM_NOTIFY: {
             auto* nm = reinterpret_cast<NMHDR*>(lp);
-            if (nm->idFrom == IDC_TAB_MAIN && nm->code == TCN_SELCHANGE) {
-                switch_main_tab(TabCtrl_GetCurSel(g.tab_main));
-            } else if (nm->idFrom == IDC_LV_UPLOAD && nm->code == LVN_ITEMCHANGED) {
+            if (nm->idFrom == IDC_LV_UPLOAD && nm->code == LVN_ITEMCHANGED) {
                 auto* nmlv = reinterpret_cast<NMLISTVIEW*>(lp);
                 if ((nmlv->uNewState & LVIS_SELECTED) && !(nmlv->uOldState & LVIS_SELECTED)) load_selected_to_edit();
             } else if (nm->idFrom == IDC_LV_UPLOAD && nm->code == NM_CUSTOMDRAW) {
@@ -1549,7 +1587,11 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         case WM_COMMAND: {
             int id = LOWORD(wp);
             int code = HIWORD(wp);
-            if (id == IDC_BTN_OPEN_GH) {
+            if (id == IDC_TAB_BTN_UPLOAD) {
+                switch_main_tab(0);
+            } else if (id == IDC_TAB_BTN_REMOTE) {
+                switch_main_tab(1);
+            } else if (id == IDC_BTN_OPEN_GH) {
                 ShellExecuteW(nullptr, L"open", utf8_to_wide(repo_html_url()).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
             } else if (id == IDC_CHK_SHOW_TOKEN) {
                 bool show = (SendMessageW(g.chk_show_tok, BM_GETCHECK, 0, 0) == BST_CHECKED);

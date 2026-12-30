@@ -6,7 +6,7 @@ IDI_APP_ICON ICON "downloader_icon.ico"
 #endif
 
 #ifdef HAVE_PAYLOAD_ELF
-IDR_PAYLOAD_ELF RCDATA "PS5_Trainer.elf"
+IDR_PAYLOAD_ELF RCDATA "GDJ_PS5_Trainer_V3.1.elf"
 #endif
 
 1 VERSIONINFO

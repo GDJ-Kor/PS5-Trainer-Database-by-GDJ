@@ -592,7 +592,7 @@ void save_embedded_payload() {
     fs::create_directories(utf8_to_wide(save_dir), ec);
     save_config();
 
-    std::string out_path = save_dir + "\\PS5_Trainer.elf";
+    std::string out_path = save_dir + "\\" + PAYLOAD_FILENAME;
 
     // 1) EXE 내부 리소스(RCDATA) 확인
     HRSRC hr = FindResourceW(g.hInst, MAKEINTRESOURCEW(IDR_PAYLOAD_ELF), RT_RCDATA);
@@ -607,25 +607,25 @@ void save_embedded_payload() {
                 ofs.close();
                 SendMessageW(g.progress, PBM_SETRANGE32, 0, 100);
                 SendMessageW(g.progress, PBM_SETPOS, 100, 0);
-                post_log("[페이로드 저장 완료] PS5_Trainer.elf -> " + out_path + " (" + std::to_string(sz) + " bytes)");
+                post_log(std::string("[페이로드 저장 완료] ") + PAYLOAD_FILENAME + " -> " + out_path + " (" + std::to_string(sz) + " bytes)");
                 post_msgbox(MB_ICONINFORMATION, "페이로드 저장 완료",
-                    "꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: PS5_Trainer.elf (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
+                    std::string("꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: ") + PAYLOAD_FILENAME + " (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
                 return;
             }
         }
     }
 
-    // 2) 실행 폴더 / 상위 폴더의 PS5_Trainer.elf 확인
-    for (const std::string& cand : { g.base_dir + "\\PS5_Trainer.elf", g.base_dir + "\\..\\PS5_Trainer.elf" }) {
+    // 2) 실행 폴더 / 상위 폴더의 GDJ_PS5_Trainer_V3.1.elf 확인
+    for (const std::string& cand : { g.base_dir + "\\" + PAYLOAD_FILENAME, g.base_dir + "\\..\\" + PAYLOAD_FILENAME }) {
         if (fs::is_regular_file(utf8_to_wide(cand), ec)) {
             fs::copy_file(utf8_to_wide(cand), utf8_to_wide(out_path), fs::copy_options::overwrite_existing, ec);
             if (!ec) {
                 auto sz = fs::file_size(utf8_to_wide(out_path), ec);
                 SendMessageW(g.progress, PBM_SETRANGE32, 0, 100);
                 SendMessageW(g.progress, PBM_SETPOS, 100, 0);
-                post_log("[페이로드 저장 완료] PS5_Trainer.elf -> " + out_path);
+                post_log(std::string("[페이로드 저장 완료] ") + PAYLOAD_FILENAME + " -> " + out_path);
                 post_msgbox(MB_ICONINFORMATION, "페이로드 저장 완료",
-                    "꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: PS5_Trainer.elf (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
+                    std::string("꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: ") + PAYLOAD_FILENAME + " (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
                 return;
             }
         }
@@ -635,7 +635,7 @@ void save_embedded_payload() {
     set_busy(true);
     PostMessageW(g.hwnd, WM_APP_PROGRESS_RANGE, 0, 100);
     PostMessageW(g.hwnd, WM_APP_PROGRESS_POS, 0, 0);
-    post_log("[페이로드] GitHub Releases에서 PS5_Trainer.elf 다운로드 중...");
+    post_log(std::string("[페이로드] GitHub Releases에서 ") + PAYLOAD_FILENAME + " 다운로드 중...");
 
     std::thread([out_path]() {
         std::string url = resolve_remote_payload_url();
@@ -650,9 +650,9 @@ void save_embedded_payload() {
             std::error_code ec2;
             auto sz = fs::file_size(utf8_to_wide(out_path), ec2);
             PostMessageW(g.hwnd, WM_APP_PROGRESS_POS, 0, 100);
-            post_log("[페이로드 다운로드 완료] PS5_Trainer.elf -> " + out_path);
+            post_log(std::string("[페이로드 다운로드 완료] ") + PAYLOAD_FILENAME + " -> " + out_path);
             post_msgbox(MB_ICONINFORMATION, "페이로드 다운로드 완료",
-                "꿀딴지(GDJ) PS5_Trainer 페이로드가 다운로드되었습니다.\n\n파일: PS5_Trainer.elf (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
+                std::string("꿀딴지(GDJ) PS5_Trainer 페이로드가 다운로드되었습니다.\n\n파일: ") + PAYLOAD_FILENAME + " (" + std::to_string(sz) + " bytes)\n저장 위치: " + out_path);
         } else {
             post_log("[페이로드 다운로드 실패] " + err);
             post_msgbox(MB_ICONERROR, "페이로드 다운로드 실패", err);
@@ -1325,7 +1325,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             g.edit_log = CreateWindowExW(0, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_EDIT_LOG), g.hInst, nullptr);
             SendMessageW(g.edit_log, WM_SETFONT, reinterpret_cast<WPARAM>(g.f_log), TRUE);
 
-            g.banner_hwnd = CreateWindowW(L"BUTTON", L"💡 꿀딴지(GDJ) PS5 트레이너 페이로드 설치를 권장드립니다.        [ ⬇ PS5_Trainer.elf 바로 다운로드 ]",
+            g.banner_hwnd = CreateWindowW(L"BUTTON", L"💡 꿀딴지(GDJ) PS5 트레이너 페이로드 설치를 권장드립니다.        [ ⬇ GDJ_PS5_Trainer_V3.1.elf 바로 다운로드 ]",
                 WS_CHILD | WS_VISIBLE | BS_OWNERDRAW, 0,0,0,0, hwnd, reinterpret_cast<HMENU>(IDC_BANNER_BTN), g.hInst, nullptr);
 
             switch_bottom_tab(0);

@@ -524,7 +524,7 @@ static std::string GetDefaultSaveDir() {
     bLbl.textColor = HexColor(0xe6edf3);
     [banner addSubview:bLbl];
 
-    NSButton* bBtn = [NSButton buttonWithTitle:@"⬇ PS5_Trainer.elf 바로 다운로드" target:self action:@selector(savePayload:)];
+    NSButton* bBtn = [NSButton buttonWithTitle:@"⬇ GDJ_PS5_Trainer_V3.1.elf 바로 다운로드" target:self action:@selector(savePayload:)];
     bBtn.frame = NSMakeRect(1070, 6, 242, 30);
     bBtn.autoresizingMask = NSViewMinXMargin;
     [banner addSubview:bBtn];
@@ -860,16 +860,17 @@ static std::string GetDefaultSaveDir() {
     fs::create_directories(saveDir, ec);
     [self saveConfig];
 
-    std::string outPath = saveDir + "/PS5_Trainer.elf";
-    NSString* resElf = [[NSBundle mainBundle] pathForResource:@"PS5_Trainer" ofType:@"elf"];
+    std::string outPath = saveDir + "/" + PAYLOAD_FILENAME;
+    NSString* resElf = [[NSBundle mainBundle] pathForResource:@"GDJ_PS5_Trainer_V3.1" ofType:@"elf"];
+    if (!resElf) resElf = [[NSBundle mainBundle] pathForResource:@"PS5_Trainer" ofType:@"elf"];
     if (resElf && fs::is_regular_file([resElf UTF8String], ec)) {
         fs::copy_file([resElf UTF8String], outPath, fs::copy_options::overwrite_existing, ec);
         if (!ec) {
             auto sz = fs::file_size(outPath, ec);
             self.progress.maxValue = 100;
             self.progress.doubleValue = 100;
-            [self appendLog:"[페이로드 저장 완료] PS5_Trainer.elf -> " + outPath];
-            std::string m = "꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: PS5_Trainer.elf (" + std::to_string(sz) + " bytes)\n저장 위치: " + outPath;
+            [self appendLog:std::string("[페이로드 저장 완료] ") + PAYLOAD_FILENAME + " -> " + outPath];
+            std::string m = std::string("꿀딴지(GDJ) PS5_Trainer 페이로드가 저장되었습니다.\n\n파일: ") + PAYLOAD_FILENAME + " (" + std::to_string(sz) + " bytes)\n저장 위치: " + outPath;
             [self showAlert:@"페이로드 저장 완료" message:[NSString stringWithUTF8String:m.c_str()] style:NSAlertStyleInformational];
             return;
         }
@@ -878,7 +879,7 @@ static std::string GetDefaultSaveDir() {
     [self setBusy:true];
     self.progress.maxValue = 100;
     self.progress.doubleValue = 0;
-    [self appendLog:"[페이로드] GitHub Releases에서 PS5_Trainer.elf를 다운로드합니다..."];
+    [self appendLog:std::string("[페이로드] GitHub Releases에서 ") + PAYLOAD_FILENAME + "를 다운로드합니다..."];
     std::thread([self, outPath]() {
         std::string url = resolve_remote_payload_url();
         std::string err;
@@ -886,8 +887,8 @@ static std::string GetDefaultSaveDir() {
             std::error_code ec2;
             auto sz = fs::file_size(outPath, ec2);
             dispatch_async(dispatch_get_main_queue(), ^{ self.progress.doubleValue = 100; });
-            [self appendLog:"[페이로드 다운로드 완료] PS5_Trainer.elf -> " + outPath];
-            std::string m = "꿀딴지(GDJ) PS5_Trainer 페이로드가 다운로드되었습니다.\n\n파일: PS5_Trainer.elf (" + std::to_string(sz) + " bytes)\n저장 위치: " + outPath;
+            [self appendLog:std::string("[페이로드 다운로드 완료] ") + PAYLOAD_FILENAME + " -> " + outPath];
+            std::string m = std::string("꿀딴지(GDJ) PS5_Trainer 페이로드가 다운로드되었습니다.\n\n파일: ") + PAYLOAD_FILENAME + " (" + std::to_string(sz) + " bytes)\n저장 위치: " + outPath;
             [self showAlert:@"페이로드 다운로드 완료" message:[NSString stringWithUTF8String:m.c_str()] style:NSAlertStyleInformational];
         } else {
             [self appendLog:"[페이로드 다운로드 실패] " + err];

@@ -731,20 +731,23 @@ std::vector<uint8_t> fetch_official_icon_bytes(
 }
 
 std::string resolve_remote_payload_url() {
-    std::string fallback = repo_html_url() + "/releases/download/" + PAYLOAD_TAG + "/PS5_Trainer.elf";
+    std::string fallback = repo_html_url() + "/releases/download/" + PAYLOAD_TAG + "/" + PAYLOAD_FILENAME;
     try {
         auto raw = fetch_url_bytes(api_base_url() + "/releases", 10);
         JsonValue rels;
         if (JsonValue::parse(std::string(raw.begin(), raw.end()), rels) && rels.is_array()) {
+            std::string legacy_url;
             for (const auto& rel : rels.as_array()) {
                 if (rel.get_bool("draft", false)) continue;
                 for (const auto& asset : rel.get("assets").as_array()) {
-                    if (to_lower_copy(asset.get_string("name")) == "ps5_trainer.elf") {
-                        std::string u = asset.get_string("browser_download_url");
-                        if (!u.empty()) return u;
-                    }
+                    std::string low = to_lower_copy(asset.get_string("name"));
+                    std::string u = asset.get_string("browser_download_url");
+                    if (u.empty()) continue;
+                    if (low == to_lower_copy(PAYLOAD_FILENAME)) return u;
+                    if (legacy_url.empty() && low == "ps5_trainer.elf") legacy_url = u;
                 }
             }
+            if (!legacy_url.empty()) return legacy_url;
         }
     } catch (...) {}
     return fallback;

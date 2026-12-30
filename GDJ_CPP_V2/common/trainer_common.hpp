@@ -17,7 +17,8 @@ inline constexpr const char* MC4_DIR = "mc4";
 inline constexpr const char* CATALOG_FILE = "catalog.json";
 inline constexpr const char* WIN_VERSION_FILE = "downloader_version.json";
 inline constexpr const char* MAC_VERSION_FILE = "downloader_mac_version.json";
-inline constexpr const char* PAYLOAD_TAG = "ps5-trainer-v2.0";
+inline constexpr const char* PAYLOAD_TAG = "ps5-trainer-v3.1";
+inline constexpr const char* PAYLOAD_FILENAME = "GDJ_PS5_Trainer_V3.1.elf";
 inline constexpr int NEW_DAYS_THRESHOLD = 14;
 
 inline std::string raw_base_url() {
